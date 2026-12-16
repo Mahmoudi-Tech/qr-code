@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بيانات الدفع والباركود</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #0ea5e9;
+      --accent: #10b981;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at top, #1e293b 0%, var(--bg) 70%);
+      color: var(--text);
+      font-family: 'Tajawal', sans-serif;
+    }
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      background: rgba(14, 165, 233, 0.14);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      margin-bottom: 12px;
+    }
+    .shop-name {
+      font-family: 'Cairo', sans-serif;
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .title {
+      font-size: 16px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .data-box {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+      word-break: break-word;
+    }
+    .data-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .data-value {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 20px;
+      font-weight: 700;
+      color: #ffffff;
+      direction: ltr;
+      text-align: center;
+      user-select: all;
+    }
+    .amount {
+      margin-top: 10px;
+      text-align: center;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 17px;
+      color: var(--accent);
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    button, a.btn {
+      flex: 1;
+      min-width: 140px;
+      height: 48px;
+      border-radius: 12px;
+      border: none;
+      font-family: 'Cairo', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: opacity 0.15s ease;
+    }
+    button:active, a.btn:active { opacity: 0.85; }
+    .btn-primary { background: var(--primary); color: #ffffff; }
+    .btn-secondary { background: transparent; color: var(--text); border: 1px solid var(--border); }
+    .status {
+      text-align: center;
+      padding: 28px 10px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+    .status.error { color: #fca5a5; }
+    .toast {
+      margin-top: 12px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent);
+      min-height: 20px;
+    }
+  </style>
+</head>
+<body>
+  <main class="card" id="app">
+    <div class="status" id="loading">جاري تحميل البيانات...</div>
+  </main>
+
+  <script>
+    const PROJECT_ID = "mahmouditech-fef52";
+    const DATABASE_ID = "ai-studio-android-23dd42ac-be3c-4dba-9182-ee3a9a4a9bb0";
+
+    const CATEGORY_LABELS = {
+      vodafone_cash: "فودافون كاش",
+      etisalat_cash: "اتصالات كاش (e&)",
+      orange_cash: "أورانج كاش",
+      we_pay: "وي باي (WE Pay)",
+      other_wallet: "محفظة إلكترونية / بنكية",
+      instapay: "إنستا بي",
+      shop: "نشاط تجاري / محل",
+      url: "رابط إلكتروني",
+      text: "نص مخصص",
+      phone: "رقم هاتف",
+      product: "منتج / تسعيرة"
+    };
+
+    function getCodeId() {
+      const params = new URLSearchParams(window.location.search);
+      let id = params.get("id") || params.get("code") || params.get("q") || "";
+      if (!id) {
+        const parts = window.location.pathname.split("/").filter(Boolean);
+        const last = parts[parts.length - 1] || "";
+        if (last && last !== "index.html") id = last;
+      }
+      id = id.trim();
+      return /^[a-zA-Z0-9_-]{4,64}$/.test(id) ? id : "";
+    }
+
+    function showError(msg) {
+      const app = document.getElementById("app");
+      app.innerHTML = "";
+      const div = document.createElement("div");
+      div.className = "status error";
+      div.textContent = msg;
+      app.appendChild(div);
+    }
+
+    function safeActionHref(value) {
+      const trimmed = (value || "").trim();
+      if (/^https?:\/\//i.test(trimmed) || /^tel:/i.test(trimmed)) return trimmed;
+      if (/^01[0-9]{9}$/.test(trimmed)) return "tel:*9*7*" + trimmed + "#";
+      return "";
+    }
+
+    async function loadDynamicCode() {
+      const codeId = getCodeId();
+      if (!codeId) {
+        showError("الرابط غير مكتمل أو رمز الكود غير صالح.");
+        return;
+      }
+
+      const apiUrl =
+        "https://firestore.googleapis.com/v1/projects/" + PROJECT_ID +
+        "/databases/" + DATABASE_ID +
+        "/documents/dynamic_links/" + encodeURIComponent(codeId);
+
+      try {
+        const res = await fetch(apiUrl);
+        if (!res.ok) {
+          showError("تعذر العثور على هذا الرمز أو تم إيقافه من صاحب المحل.");
+          return;
+        }
+        const doc = await res.json();
+        const f = doc.fields || {};
+        const active = f.active ? f.active.booleanValue !== false : true;
+        if (!active) {
+          showError("تم إيقاف هذا الكود مؤقتًا من صاحب المحل.");
+          return;
+        }
+
+        const shopName = (f.shopName && f.shopName.stringValue) || "";
+        const title = (f.title && f.title.stringValue) || "بيانات الدفع";
+        const category = (f.category && f.category.stringValue) || "text";
+        const targetContent = (f.targetContent && f.targetContent.stringValue) || "";
+        const amount = (f.amount && f.amount.stringValue) || "";
+
+        const app = document.getElementById("app");
+        app.innerHTML = "";
+
+        const badge = document.createElement("div");
+        badge.className = "badge";
+        badge.textContent = CATEGORY_LABELS[category] || "كود رقمي";
+        app.appendChild(badge);
+
+        if (shopName && shopName !== "الإدارة الرئيسية" && shopName !== "Admin Studio") {
+          const shopEl = document.createElement("h1");
+          shopEl.className = "shop-name";
+          shopEl.textContent = shopName;
+          app.appendChild(shopEl);
+        }
+
+        const titleEl = document.createElement("div");
+        titleEl.className = "title";
+        titleEl.textContent = title;
+        app.appendChild(titleEl);
+
+        const box = document.createElement("div");
+        box.className = "data-box";
+
+        const label = document.createElement("div");
+        label.className = "data-label";
+        label.textContent = "البيانات / الرقم المطلوب:";
+        box.appendChild(label);
+
+        const valEl = document.createElement("div");
+        valEl.className = "data-value";
+        valEl.textContent = targetContent;
+        box.appendChild(valEl);
+
+        if (amount) {
+          const amtEl = document.createElement("div");
+          amtEl.className = "amount";
+          amtEl.textContent = /[a-zA-Z]/.test(amount) ? amount : amount + " جنيه";
+          box.appendChild(amtEl);
+        }
+        app.appendChild(box);
+
+        const actions = document.createElement("div");
+        actions.className = "actions";
+
+        const copyBtn = document.createElement("button");
+        copyBtn.className = "btn-primary";
+        copyBtn.textContent = "نسخ البيانات";
+        const toast = document.createElement("div");
+        toast.className = "toast";
+
+        copyBtn.onclick = async () => {
+          try {
+            await navigator.clipboard.writeText(targetContent);
+            toast.textContent = "تم النسخ بنجاح";
+          } catch {
+            toast.textContent = "اضغط مطولًا على الرقم أعلاه للنسخ";
+          }
+        };
+        actions.appendChild(copyBtn);
+
+        const href = safeActionHref(targetContent);
+        if (href) {
+          const openLink = document.createElement("a");
+          openLink.className = "btn btn-secondary";
+          openLink.href = href;
+          if (/^https?:/i.test(href)) {
+            openLink.target = "_blank";
+            openLink.rel = "noopener noreferrer";
+          }
+          openLink.textContent = /^tel:/i.test(href) ? "اتصال / تحويل" : "فتح الرابط";
+          actions.appendChild(openLink);
+        }
+
+        app.appendChild(actions);
+        app.appendChild(toast);
+      } catch (e) {
+        showError("حدث خطأ أثناء الاتصال بالشبكة، يرجى المحاولة مرة أخرى.");
+      }
+    }
+
+    loadDynamicCode();
+  </script>
+</body>
+</html>
