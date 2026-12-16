@@ -1,142 +1,156 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>بيانات الدفع والباركود</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>باركود برو — عرض البيانات المباشرة</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --border: #334155;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --primary: #0ea5e9;
-      --accent: #10b981;
+      --bg: #0f131a;
+      --card: #171c26;
+      --card2: #1f2633;
+      --border: #2c3545;
+      --text: #f3f6fc;
+      --muted: #9aa7bd;
+      --accent: #38bdf8;
+      --accent2: #10b981;
       --danger: #ef4444;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; }
     body {
+      margin: 0;
       min-height: 100vh;
+      font-family: "Cairo", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #182235 0%, var(--bg) 65%);
+      color: var(--text);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 20px;
-      background: radial-gradient(circle at top, #1e293b 0%, var(--bg) 70%);
-      color: var(--text);
-      font-family: 'Tajawal', sans-serif;
     }
     .card {
       width: 100%;
       max-width: 440px;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 22px;
+      border-radius: 24px;
       padding: 24px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, .45);
+      text-align: center;
     }
-    .badge {
-      display: inline-flex;
+    .logo-wrap {
+      display: none;
+      margin: 0 auto 12px;
+      width: 86px;
+      height: 86px;
+      border-radius: 20px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      padding: 6px;
+      overflow: hidden;
       align-items: center;
-      gap: 6px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      background: rgba(14, 165, 233, 0.14);
-      color: #38bdf8;
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      margin-bottom: 12px;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, .25);
     }
-    .shop-name {
-      font-family: 'Cairo', sans-serif;
-      font-size: 24px;
-      font-weight: 800;
-      margin-bottom: 4px;
+    .logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 14px;
+      display: block;
+    }
+    .shop-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, .12);
+      border: 1px solid rgba(56, 189, 248, .35);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 10px;
     }
     .title {
-      font-size: 16px;
+      margin: 4px 0 4px;
+      font-size: 22px;
+      font-weight: 800;
+    }
+    .cat {
       color: var(--muted);
+      font-size: 14px;
       margin-bottom: 18px;
     }
-    .data-box {
-      background: #0f172a;
+    .box {
+      background: var(--card2);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 16px;
       margin-bottom: 16px;
       word-break: break-word;
     }
-    .data-label {
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-    .data-value {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 20px;
+    .value {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 19px;
       font-weight: 700;
-      color: #ffffff;
       direction: ltr;
-      text-align: center;
-      user-select: all;
+      unicode-bidi: plaintext;
     }
     .amount {
-      margin-top: 10px;
-      text-align: center;
-      font-family: 'Cairo', sans-serif;
+      margin-top: 8px;
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, .14);
+      color: #34d399;
+      font-family: "JetBrains Mono", monospace;
       font-weight: 700;
-      font-size: 17px;
-      color: var(--accent);
+      font-size: 14px;
     }
     .actions {
-      display: flex;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 10px;
-      flex-wrap: wrap;
     }
-    button, a.btn {
-      flex: 1;
-      min-width: 140px;
-      height: 48px;
-      border-radius: 12px;
-      border: none;
-      font-family: 'Cairo', sans-serif;
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      font-family: "Cairo", sans-serif;
       font-size: 15px;
       font-weight: 700;
       cursor: pointer;
+      text-decoration: none;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      text-decoration: none;
-      transition: opacity 0.15s ease;
+      color: var(--text);
+      background: var(--card2);
+      transition: transform .12s ease, opacity .15s ease;
     }
-    button:active, a.btn:active { opacity: 0.85; }
-    .btn-primary { background: var(--primary); color: #ffffff; }
-    .btn-secondary { background: transparent; color: var(--text); border: 1px solid var(--border); }
-    .status {
-      text-align: center;
-      padding: 28px 10px;
-      color: var(--muted);
-      font-size: 16px;
-      line-height: 1.7;
+    .btn:active { transform: scale(.98); }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #06131f;
     }
-    .status.error { color: #fca5a5; }
+    .btn.full { grid-column: span 2; }
     .toast {
       margin-top: 12px;
-      text-align: center;
-      font-size: 14px;
+      min-height: 22px;
+      font-size: 13px;
+      color: var(--accent2);
       font-weight: 700;
-      color: var(--accent);
-      min-height: 20px;
     }
+    .error { color: var(--danger); }
   </style>
 </head>
 <body>
   <main class="card" id="app">
-    <div class="status" id="loading">جاري تحميل البيانات...</div>
+    <div id="loading">جاري جلب البيانات المباشرة...</div>
   </main>
 
   <script>
@@ -149,155 +163,164 @@
       orange_cash: "أورانج كاش",
       we_pay: "وي باي (WE Pay)",
       other_wallet: "محفظة إلكترونية / بنكية",
-      instapay: "إنستا بي",
+      instapay: "إنستا بي (InstaPay)",
       shop: "نشاط تجاري / محل",
       url: "رابط إلكتروني",
-      text: "نص مخصص",
+      text: "بيانات مخصصة",
       phone: "رقم هاتف",
       product: "منتج / تسعيرة"
     };
 
-    function getCodeId() {
+    function getDynamicId() {
       const params = new URLSearchParams(window.location.search);
-      let id = params.get("id") || params.get("code") || params.get("q") || "";
-      if (!id) {
-        const parts = window.location.pathname.split("/").filter(Boolean);
-        const last = parts[parts.length - 1] || "";
-        if (last && last !== "index.html") id = last;
-      }
-      id = id.trim();
-      return /^[a-zA-Z0-9_-]{4,64}$/.test(id) ? id : "";
+      const q = (params.get("id") || "").trim();
+      if (q) return q;
+      const hash = (window.location.hash || "").replace(/^#\/?/, "").trim();
+      if (hash) return hash;
+      const parts = window.location.pathname.split("/").filter(Boolean);
+      const last = parts[parts.length - 1] || "";
+      return last && last !== "index.html" ? last : "";
     }
 
-    function showError(msg) {
-      const app = document.getElementById("app");
-      app.innerHTML = "";
-      const div = document.createElement("div");
-      div.className = "status error";
-      div.textContent = msg;
-      app.appendChild(div);
+    function isSafeLogo(url) {
+      return /^(data:image\/(png|jpeg|jpg|webp);base64,[A-Za-z0-9+/=]+|https:\/\/[^\s"'<>]+)$/i.test(url);
     }
 
-    function safeActionHref(value) {
-      const trimmed = (value || "").trim();
-      if (/^https?:\/\//i.test(trimmed) || /^tel:/i.test(trimmed)) return trimmed;
-      if (/^01[0-9]{9}$/.test(trimmed)) return "tel:*9*7*" + trimmed + "#";
+    function resolveActionHref(raw) {
+      const val = (raw || "").trim();
+      if (!val) return "";
+      if (/^https?:\/\//i.test(val)) return val;
+      if (/^tel:[+0-9*#]+$/i.test(val)) return val;
+      if (/^01[0-9]{9}$/.test(val)) return "tel:" + val;
       return "";
     }
 
-    async function loadDynamicCode() {
-      const codeId = getCodeId();
-      if (!codeId) {
-        showError("الرابط غير مكتمل أو رمز الكود غير صالح.");
+    function showError(msg) {
+      const root = document.getElementById("app");
+      root.innerHTML = "";
+      const p = document.createElement("p");
+      p.className = "error";
+      p.textContent = msg;
+      root.appendChild(p);
+    }
+
+    async function init() {
+      const id = getDynamicId();
+      if (!id || !/^[a-zA-Z0-9_-]{4,64}$/.test(id)) {
+        showError("الرابط غير صالح أو لا يحتوي على معرّف كود صحيح.");
         return;
       }
 
-      const apiUrl =
-        "https://firestore.googleapis.com/v1/projects/" + PROJECT_ID +
-        "/databases/" + DATABASE_ID +
-        "/documents/dynamic_links/" + encodeURIComponent(codeId);
-
+      const apiUrl = `https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/${DATABASE_ID}/documents/dynamic_links/${encodeURIComponent(id)}`;
       try {
-        const res = await fetch(apiUrl);
+        const res = await fetch(apiUrl, { cache: "no-store" });
         if (!res.ok) {
-          showError("تعذر العثور على هذا الرمز أو تم إيقافه من صاحب المحل.");
+          showError("الرابط غير موجود أو تم حذفه.");
           return;
         }
-        const doc = await res.json();
-        const f = doc.fields || {};
-        const active = f.active ? f.active.booleanValue !== false : true;
+        const json = await res.json();
+        const f = json.fields || {};
+        const active = f.active?.booleanValue !== false;
         if (!active) {
-          showError("تم إيقاف هذا الكود مؤقتًا من صاحب المحل.");
+          showError("تم إيقاف هذا الكود مؤقتًا من قبل صاحب المحل.");
           return;
         }
 
-        const shopName = (f.shopName && f.shopName.stringValue) || "";
-        const title = (f.title && f.title.stringValue) || "بيانات الدفع";
-        const category = (f.category && f.category.stringValue) || "text";
-        const targetContent = (f.targetContent && f.targetContent.stringValue) || "";
-        const amount = (f.amount && f.amount.stringValue) || "";
+        const shopName = (f.shopName?.stringValue || "").trim();
+        const title = (f.title?.stringValue || "باركود برو").trim();
+        const categoryKey = (f.category?.stringValue || "text").trim();
+        const target = (f.targetContent?.stringValue || "").trim();
+        const amount = (f.amount?.stringValue || "").trim();
+        const logoData = (f.logoData?.stringValue || "").trim();
 
-        const app = document.getElementById("app");
-        app.innerHTML = "";
+        const root = document.getElementById("app");
+        root.innerHTML = "";
 
-        const badge = document.createElement("div");
-        badge.className = "badge";
-        badge.textContent = CATEGORY_LABELS[category] || "كود رقمي";
-        app.appendChild(badge);
+        if (logoData && isSafeLogo(logoData)) {
+          const logoWrap = document.createElement("div");
+          logoWrap.className = "logo-wrap";
+          logoWrap.style.display = "flex";
+          const img = document.createElement("img");
+          img.src = logoData;
+          img.alt = shopName || title;
+          logoWrap.appendChild(img);
+          root.appendChild(logoWrap);
+        }
 
         if (shopName && shopName !== "الإدارة الرئيسية" && shopName !== "Admin Studio") {
-          const shopEl = document.createElement("h1");
-          shopEl.className = "shop-name";
-          shopEl.textContent = shopName;
-          app.appendChild(shopEl);
+          const badge = document.createElement("div");
+          badge.className = "shop-badge";
+          badge.textContent = shopName;
+          root.appendChild(badge);
         }
 
-        const titleEl = document.createElement("div");
-        titleEl.className = "title";
-        titleEl.textContent = title;
-        app.appendChild(titleEl);
+        const h1 = document.createElement("h1");
+        h1.className = "title";
+        h1.textContent = title;
+        root.appendChild(h1);
+
+        const cat = document.createElement("div");
+        cat.className = "cat";
+        cat.textContent = CATEGORY_LABELS[categoryKey] || categoryKey;
+        root.appendChild(cat);
 
         const box = document.createElement("div");
-        box.className = "data-box";
-
-        const label = document.createElement("div");
-        label.className = "data-label";
-        label.textContent = "البيانات / الرقم المطلوب:";
-        box.appendChild(label);
-
+        box.className = "box";
         const valEl = document.createElement("div");
-        valEl.className = "data-value";
-        valEl.textContent = targetContent;
+        valEl.className = "value";
+        valEl.textContent = target;
         box.appendChild(valEl);
-
         if (amount) {
-          const amtEl = document.createElement("div");
-          amtEl.className = "amount";
-          amtEl.textContent = /[a-zA-Z]/.test(amount) ? amount : amount + " جنيه";
-          box.appendChild(amtEl);
+          const amt = document.createElement("div");
+          amt.className = "amount";
+          amt.textContent = `${amount} EGP`;
+          box.appendChild(amt);
         }
-        app.appendChild(box);
+        root.appendChild(box);
 
         const actions = document.createElement("div");
         actions.className = "actions";
 
         const copyBtn = document.createElement("button");
-        copyBtn.className = "btn-primary";
+        copyBtn.type = "button";
+        copyBtn.className = "btn";
         copyBtn.textContent = "نسخ البيانات";
         const toast = document.createElement("div");
         toast.className = "toast";
 
-        copyBtn.onclick = async () => {
+        copyBtn.addEventListener("click", async () => {
           try {
-            await navigator.clipboard.writeText(targetContent);
-            toast.textContent = "تم النسخ بنجاح";
+            await navigator.clipboard.writeText(target);
+            toast.textContent = "تم النسخ بنجاح ✓";
           } catch {
-            toast.textContent = "اضغط مطولًا على الرقم أعلاه للنسخ";
+            toast.textContent = "تعذر النسخ التلقائي — حدد النص يدويًا";
           }
-        };
+        });
         actions.appendChild(copyBtn);
 
-        const href = safeActionHref(targetContent);
+        const href = resolveActionHref(target);
         if (href) {
           const openLink = document.createElement("a");
-          openLink.className = "btn btn-secondary";
+          openLink.className = "btn btn-primary";
           openLink.href = href;
-          if (/^https?:/i.test(href)) {
+          if (/^https?:\/\//i.test(href)) {
             openLink.target = "_blank";
             openLink.rel = "noopener noreferrer";
           }
-          openLink.textContent = /^tel:/i.test(href) ? "اتصال / تحويل" : "فتح الرابط";
+          openLink.textContent = href.startsWith("tel:") ? "اتصال / تحويل" : "فتح الرابط";
           actions.appendChild(openLink);
+        } else {
+          copyBtn.classList.add("full");
         }
 
-        app.appendChild(actions);
-        app.appendChild(toast);
+        root.appendChild(actions);
+        root.appendChild(toast);
       } catch (e) {
-        showError("حدث خطأ أثناء الاتصال بالشبكة، يرجى المحاولة مرة أخرى.");
+        showError("حدث خطأ أثناء الاتصال بالخادم. حاول مرة أخرى.");
       }
     }
 
-    loadDynamicCode();
+    init();
   </script>
 </body>
 </html>
