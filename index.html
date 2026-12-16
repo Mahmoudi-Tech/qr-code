@@ -419,7 +419,6 @@
 
       const FIREBASE_PROJECT = "mahmouditech-fef52";
       const FIRESTORE_DB = "ai-studio-android-23dd42ac-be3c-4dba-9182-ee3a9a4a9bb0";
-      const FIREBASE_API_KEY = "AIzaSyAx2XM7HbHWwUaVTRJcK2Csd9d4HJ_ZuGk";
 
       const I18N = {
         ar: {
@@ -880,8 +879,7 @@
           const endpoint =
             "https://firestore.googleapis.com/v1/projects/" + FIREBASE_PROJECT +
             "/databases/" + encodeURIComponent(FIRESTORE_DB) +
-            "/documents/dynamic_links/" + encodeURIComponent(codeId) +
-            "?key=" + encodeURIComponent(FIREBASE_API_KEY);
+            "/documents/dynamic_links/" + encodeURIComponent(codeId);
 
           const res = await fetch(endpoint, { cache: "no-store" });
           if (!res.ok) {
