@@ -610,6 +610,88 @@
     .price-old { font-family: "JetBrains Mono", "Cairo", sans-serif; font-size: 0.82rem; font-weight: 600; color: var(--text-soft); text-decoration: line-through; }
     .menu-empty { padding: 26px 16px; text-align: center; border-radius: 16px; background: var(--surface-muted); color: var(--text-soft); font-size: 0.9rem; font-weight: 700; }
 
+    /* Menu Ordering & Checkout */
+    .meal-card.in-cart { border-color: var(--accent); box-shadow: 0 8px 22px -12px var(--accent); }
+    .meal-bottom-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+    .meal-add-btn {
+      min-height: 36px; padding: 6px 12px; border-radius: 11px; border: none;
+      background: var(--accent); color: var(--accent-contrast); font-family: inherit;
+      font-size: 0.8rem; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px; transition: transform 0.12s ease;
+    }
+    .meal-add-btn:active { transform: scale(0.96); }
+    .qty-stepper {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
+      border-radius: 11px; padding: 2px 4px;
+    }
+    .qty-btn {
+      width: 32px; height: 32px; border-radius: 8px; border: none;
+      background: var(--surface-solid); color: var(--accent);
+      font-size: 1.05rem; font-weight: 800; cursor: pointer;
+      display: grid; place-items: center;
+    }
+    .qty-val { font-family: "JetBrains Mono", monospace; font-size: 0.88rem; font-weight: 800; color: var(--accent); min-width: 18px; text-align: center; }
+
+    .cart-bar {
+      position: sticky; bottom: 10px; z-index: 25;
+      margin: 12px 0; padding: 12px 14px; border-radius: 18px;
+      background: #0B132B; color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 18px 36px -10px rgba(11, 19, 43, 0.45);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    html[data-theme="dark"] .cart-bar { background: #1E293B; border-color: rgba(243, 196, 99, 0.3); }
+    .cart-bar-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .cart-bar-total { font-family: "JetBrains Mono", "Cairo", sans-serif; font-size: 1rem; font-weight: 800; color: #F3C463; }
+    .cart-bar-sub { font-size: 0.76rem; color: #CBD5E1; font-weight: 700; }
+    .cart-bar-btn {
+      flex-shrink: 0; min-height: 44px; padding: 0 16px; border-radius: 13px; border: none;
+      background: var(--accent); color: #FFFFFF; font-family: inherit;
+      font-size: 0.88rem; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+
+    .order-panel { display: flex; flex-direction: column; gap: 14px; }
+    .order-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .order-back-btn {
+      height: 38px; padding: 0 12px; border-radius: 11px; border: 1px solid var(--border-strong);
+      background: var(--surface-solid); color: var(--text); font-family: inherit;
+      font-size: 0.8rem; font-weight: 700; cursor: pointer;
+    }
+    .cart-items-list { display: flex; flex-direction: column; gap: 8px; }
+    .cart-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 12px; border-radius: 14px; background: var(--surface-muted); border: 1px solid var(--border);
+    }
+    .cart-row-meta { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+    .cart-row-name { font-size: 0.9rem; font-weight: 800; color: var(--text); }
+    .cart-row-price { font-family: "JetBrains Mono", "Cairo", sans-serif; font-size: 0.8rem; font-weight: 700; color: var(--accent); }
+    .order-type-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .order-type-pill {
+      min-height: 42px; padding: 6px 8px; border-radius: 12px;
+      border: 1px solid var(--border-strong); background: var(--surface-solid); color: var(--text-muted);
+      font-family: inherit; font-size: 0.78rem; font-weight: 700; cursor: pointer; text-align: center;
+    }
+    .order-type-pill.active { background: var(--accent); color: #FFFFFF; border-color: var(--accent); }
+    .order-input {
+      width: 100%; min-height: 46px; border-radius: 13px; border: 1px solid var(--border-strong);
+      background: var(--surface-solid); color: var(--text); padding: 10px 13px;
+      font-family: inherit; font-size: 0.9rem; font-weight: 600; outline: none;
+    }
+    .order-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+    textarea.order-input { min-height: 74px; resize: vertical; }
+    .btn-whatsapp {
+      background: linear-gradient(135deg, #16A34A, #15803D);
+      color: #FFFFFF; box-shadow: 0 12px 24px -10px rgba(22, 163, 74, 0.6);
+    }
+    .menu-error-box {
+      padding: 18px 14px; border-radius: 16px; background: var(--danger-soft);
+      border: 1px solid color-mix(in srgb, var(--danger) 30%, transparent);
+      display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center;
+      color: var(--danger); font-weight: 700; font-size: 0.88rem; margin-bottom: 12px;
+    }
+
     /* Portal, Loader & States */
     .portal-form { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
     .input-field {
@@ -851,24 +933,141 @@
           </div>
         </div>
 
-        <div class="menu-controls">
-          <input id="menuSearchInput" class="menu-search" type="search" autocomplete="off" placeholder="ابحث عن وجبة أو مشروب..." />
-          <div class="section-pills" id="menuSectionPills"></div>
-        </div>
-
-        <div id="menuMealsGrid" class="meals-grid"></div>
-        <div id="menuEmptyMeals" class="menu-empty hidden"></div>
-
-        <div class="btn-row" style="margin-top:8px;">
-          <button type="button" class="btn btn-secondary" id="menuShareBtn"><span id="menuShareText">مشاركة المنيو</span></button>
-          <button type="button" class="btn btn-secondary hidden" id="menuToggleQrBtn"><span id="menuToggleQrText">عرض QR المنيو</span></button>
-        </div>
-
-        <div id="menuQrDrawer" class="qr-drawer hidden">
-          <div class="qr-canvas-frame">
-            <canvas id="menuStyledQrCanvas" class="styled-qr-canvas" width="760" height="760"></canvas>
+        <div id="menuBrowsePanel">
+          <div class="menu-controls">
+            <input id="menuSearchInput" class="menu-search" type="search" autocomplete="off" placeholder="ابحث عن وجبة أو مشروب..." />
+            <div class="section-pills" id="menuSectionPills"></div>
           </div>
-          <span class="hint-note" id="menuQrCaption">امسح هذا الرمز من أي هاتف لفتح المنيو فورًا</span>
+
+          <div id="menuItemsErrorBox" class="menu-error-box hidden">
+            <span id="menuItemsErrorText"></span>
+            <button type="button" class="btn btn-secondary btn-compact" id="menuItemsRetryBtn" style="max-width:190px;">إعادة تحميل المنتجات</button>
+          </div>
+          <div id="menuMealsGrid" class="meals-grid"></div>
+          <div id="menuEmptyMeals" class="menu-empty hidden"></div>
+
+          <div id="menuCartBar" class="cart-bar hidden">
+            <div class="cart-bar-info">
+              <span class="cart-bar-total" id="cartBarTotalEl"></span>
+              <span class="cart-bar-sub" id="cartBarSubEl"></span>
+            </div>
+            <button type="button" class="cart-bar-btn" id="openCheckoutBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle>
+                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+              </svg>
+              <span id="openCheckoutText">إتمام الطلب</span>
+            </button>
+          </div>
+
+          <div class="btn-row" style="margin-top:8px;">
+            <button type="button" class="btn btn-secondary" id="menuShareBtn"><span id="menuShareText">مشاركة المنيو</span></button>
+            <button type="button" class="btn btn-secondary hidden" id="menuToggleQrBtn"><span id="menuToggleQrText">عرض QR المنيو</span></button>
+          </div>
+
+          <div id="menuQrDrawer" class="qr-drawer hidden">
+            <div class="qr-canvas-frame">
+              <canvas id="menuStyledQrCanvas" class="styled-qr-canvas" width="760" height="760"></canvas>
+            </div>
+            <span class="hint-note" id="menuQrCaption">امسح هذا الرمز من أي هاتف لفتح المنيو فورًا</span>
+          </div>
+        </div>
+
+        <div id="menuCheckoutPanel" class="order-panel hidden">
+          <div class="order-panel-head">
+            <h2 class="shop-name" id="checkoutTitleEl" style="font-size:1.15rem;">مراجعة وتأكيد الطلب</h2>
+            <button type="button" class="order-back-btn" id="checkoutBackBtn">العودة للمنيو</button>
+          </div>
+          <div id="checkoutItemsList" class="cart-items-list"></div>
+          <div class="order-type-row">
+            <button type="button" class="order-type-pill active" data-otype="dine_in" id="otypeDineIn">داخل المطعم</button>
+            <button type="button" class="order-type-pill" data-otype="takeaway" id="otypeTakeaway">تيك أواي</button>
+            <button type="button" class="order-type-pill" data-otype="delivery" id="otypeDelivery">دليفري</button>
+          </div>
+          <input id="orderNameInput" class="order-input" type="text" placeholder="اسم العميل (اختياري)" maxlength="80" />
+          <input id="orderTableInput" class="order-input" type="text" placeholder="رقم الطاولة أو العنوان" maxlength="160" />
+          <input id="orderCustomerPhoneInput" class="order-input" type="tel" inputmode="tel" placeholder="رقم هاتفك للتواصل (اختياري)" maxlength="30" />
+          <textarea id="orderNotesInput" class="order-input" placeholder="ملاحظات إضافية على الطلب (اختياري)" maxlength="240"></textarea>
+          <div class="amount-box" style="margin-bottom:0;">
+            <span class="amount-label" id="checkoutTotalLabel">الإجمالي النهائي</span>
+            <span class="amount-value" id="checkoutTotalValue"></span>
+          </div>
+          <button type="button" class="btn btn-primary" id="submitOrderBtn">
+            <span id="submitOrderText">تأكيد الطلب وعرض الباركود</span>
+          </button>
+        </div>
+
+        <div id="menuOrderConfirmedPanel" class="order-panel hidden">
+          <div class="amount-box" style="margin-bottom:0;">
+            <div style="display:flex;flex-direction:column;gap:2px;">
+              <span class="amount-label" id="confirmedOrderTitleEl">تم تجهيز طلبك</span>
+              <span class="code-id-pill" id="confirmedOrderIdPill" style="align-self:flex-start;"></span>
+            </div>
+            <span class="amount-value" id="confirmedOrderTotalEl"></span>
+          </div>
+
+          <div class="qr-showcase" style="margin-top:0;">
+            <div class="qr-showcase-head">
+              <span class="qr-showcase-title" id="orderQrBoxTitle">باركود طلبك (للعميل)</span>
+              <span class="qr-style-pill"><span class="swatch-dot" id="orderQrSwatch"></span><span id="orderQrStyleText"></span></span>
+            </div>
+            <div class="qr-canvas-frame">
+              <canvas id="orderStyledQrCanvas" class="styled-qr-canvas" width="760" height="760"></canvas>
+            </div>
+            <span class="hint-note" id="orderQrCaption">أبرز هذا الباركود للكاشير أو النادل لتنفيذ الطلب فورًا</span>
+            <div class="qr-showcase-actions">
+              <button type="button" class="btn btn-secondary btn-compact" id="downloadOrderQrBtn"><span id="downloadOrderQrText">حفظ باركود الطلب</span></button>
+              <button type="button" class="btn btn-secondary btn-compact" id="shareOrderQrBtn"><span id="shareOrderQrText">مشاركة باركود الطلب</span></button>
+            </div>
+          </div>
+
+          <div id="merchantPaymentQrBox" class="qr-showcase hidden" style="margin-top:0;">
+            <div class="qr-showcase-head">
+              <span class="qr-showcase-title" id="merchantPayTitleEl">باركود الدفع الأصلي للمحل</span>
+              <span class="qr-style-pill"><span class="swatch-dot" id="merchantPaySwatch"></span><span id="merchantPayCatText"></span></span>
+            </div>
+            <div class="qr-canvas-frame">
+              <canvas id="merchantPaymentQrCanvas" class="styled-qr-canvas" width="760" height="760"></canvas>
+            </div>
+            <div class="payload-card" style="width:100%;margin-bottom:0;text-align:start;">
+              <div class="payload-head">
+                <span class="payload-label" id="merchantPayLabelEl">بيانات الدفع / المحفظة</span>
+                <button type="button" class="copy-mini" id="copyMerchantPayBtn"><span id="copyMerchantPayText">نسخ</span></button>
+              </div>
+              <p class="payload-value ltr" id="merchantPayTargetEl"></p>
+            </div>
+            <a id="merchantPayActionBtn" class="btn btn-primary hidden" href="#">
+              <span id="merchantPayActionText"></span>
+            </a>
+            <div class="qr-showcase-actions">
+              <button type="button" class="btn btn-secondary btn-compact" id="downloadMerchantPayQrBtn"><span id="downloadMerchantPayQrText">حفظ باركود الدفع</span></button>
+              <button type="button" class="btn btn-secondary btn-compact" id="shareMerchantPayQrBtn"><span id="shareMerchantPayQrText">مشاركة باركود الدفع</span></button>
+            </div>
+          </div>
+
+          <div id="merchantOrigMenuQrBox" class="qr-showcase hidden" style="margin-top:0;">
+            <div class="qr-showcase-head">
+              <span class="qr-showcase-title" id="merchantOrigMenuTitleEl">باركود المنيو الأصلي</span>
+              <span class="qr-style-pill"><span class="swatch-dot" id="merchantOrigMenuSwatch"></span><span id="merchantOrigMenuStyleText"></span></span>
+            </div>
+            <div class="qr-canvas-frame">
+              <canvas id="merchantOrigMenuQrCanvas" class="styled-qr-canvas" width="760" height="760"></canvas>
+            </div>
+            <div class="qr-showcase-actions">
+              <button type="button" class="btn btn-secondary btn-compact" id="downloadOrigMenuQrBtn"><span id="downloadOrigMenuQrText">حفظ باركود المنيو</span></button>
+              <button type="button" class="btn btn-secondary btn-compact" id="shareOrigMenuQrBtn"><span id="shareOrigMenuQrText">مشاركة باركود المنيو</span></button>
+            </div>
+          </div>
+
+          <div class="actions">
+            <a id="sendOrderWhatsappBtn" class="btn btn-whatsapp hidden" href="#" target="_blank" rel="noopener noreferrer">
+              <span id="sendOrderWhatsappText">إرسال الطلب عبر واتساب</span>
+            </a>
+            <div class="btn-row">
+              <button type="button" class="btn btn-secondary" id="copyOrderSummaryBtn"><span id="copyOrderSummaryText">نسخ تفاصيل الطلب</span></button>
+              <button type="button" class="btn btn-secondary" id="newOrderBackBtn"><span id="newOrderBackText">العودة للمنيو</span></button>
+            </div>
+          </div>
         </div>
 
         <div class="meta-footer">
@@ -926,8 +1125,26 @@
           ctaVodafone: "تحويل فودافون كاش الآن", ctaInstaPayLink: "الدفع عبر إنستا بي", ctaOpenWebsite: "فتح الموقع الآن", ctaCall: "اتصال مباشر",
           menuVerified: "منيو رقمي مباشر", menuSearchPlaceholder: "ابحث عن وجبة أو مشروب...",
           menuAll: "الكل", menuOffers: "عروض وخصومات", menuEmpty: "لا توجد وجبات مطابقة حاليًا",
+          menuItemsError: "تعذر تحميل منتجات المنيو حاليًا. اضغط إعادة المحاولة.",
+          menuItemsRetry: "إعادة تحميل المنتجات",
           menuShare: "مشاركة المنيو", menuShowQr: "عرض QR المنيو", menuHideQr: "إخفاء QR المنيو",
           menuQrCaption: "امسح هذا الرمز من أي هاتف لفتح المنيو فورًا",
+          addToOrder: "أضف للطلب", checkoutBtn: "إتمام الطلب", itemsCountSuffix: "أصناف", savedPrefix: "وفّرت ",
+          checkoutTitle: "مراجعة وتأكيد الطلب", backToMenu: "العودة للمنيو",
+          otypeDineIn: "داخل المطعم", otypeTakeaway: "تيك أواي", otypeDelivery: "دليفري",
+          orderNamePh: "اسم العميل (اختياري)", orderTablePh: "رقم الطاولة أو العنوان",
+          orderPhonePh: "رقم هاتفك للتواصل (اختياري)", orderNotesPh: "ملاحظات على الطلب (اختياري)",
+          checkoutTotal: "الإجمالي النهائي", submitOrder: "تأكيد الطلب وعرض الباركود",
+          confirmedTitle: "تم تجهيز طلبك بنجاح",
+          orderQrBoxTitle: "باركود طلبك (للعميل)",
+          orderQrCaption: "أبرز هذا الباركود للكاشير أو النادل لتنفيذ الطلب فورًا",
+          downloadOrderQr: "حفظ باركود الطلب", shareOrderQr: "مشاركة باركود الطلب",
+          merchantPayTitle: "باركود الدفع الأصلي للمحل", merchantPayLabel: "بيانات الدفع / المحفظة",
+          downloadPayQr: "حفظ باركود الدفع", sharePayQr: "مشاركة باركود الدفع",
+          merchantOrigMenuTitle: "باركود المنيو الأصلي للمحل",
+          downloadMenuQr: "حفظ باركود المنيو", shareMenuQr: "مشاركة باركود المنيو",
+          sendWhatsapp: "إرسال الطلب عبر واتساب", copyOrderSummary: "نسخ تفاصيل الطلب",
+          newOrderBack: "طلب جديد من المنيو",
           styles: { square: "كلاسيكي", rounded: "حواف ناعمة", dots: "نقاط عصرية" },
           labels: { walletNumber: "رقم المحفظة", instapayAddr: "عنوان إنستا بي", websiteUrl: "الرابط الإلكتروني", phoneNumber: "رقم الهاتف", data: "البيانات" },
           categories: {
@@ -967,8 +1184,26 @@
           ctaVodafone: "Pay with Vodafone Cash", ctaInstaPayLink: "Pay via InstaPay", ctaOpenWebsite: "Go to Website", ctaCall: "Call Now",
           menuVerified: "Live Digital Menu", menuSearchPlaceholder: "Search meals or drinks...",
           menuAll: "All", menuOffers: "Hot Offers", menuEmpty: "No matching meals found",
+          menuItemsError: "Unable to load menu items right now. Please tap retry.",
+          menuItemsRetry: "Reload Products",
           menuShare: "Share Menu", menuShowQr: "Show Menu QR", menuHideQr: "Hide Menu QR",
           menuQrCaption: "Scan from any phone to open this menu instantly",
+          addToOrder: "Add", checkoutBtn: "Checkout", itemsCountSuffix: "items", savedPrefix: "Saved ",
+          checkoutTitle: "Review & Place Order", backToMenu: "Back to Menu",
+          otypeDineIn: "Dine-in", otypeTakeaway: "Takeaway", otypeDelivery: "Delivery",
+          orderNamePh: "Your Name (optional)", orderTablePh: "Table # or Delivery Address",
+          orderPhonePh: "Your Phone (optional)", orderNotesPh: "Order Notes (optional)",
+          checkoutTotal: "Order Total", submitOrder: "Place Order & Show Barcode",
+          confirmedTitle: "Your Order Is Ready",
+          orderQrBoxTitle: "Customer Order QR Code",
+          orderQrCaption: "Show this barcode to the cashier or waiter to fulfill your order",
+          downloadOrderQr: "Save Order QR", shareOrderQr: "Share Order QR",
+          merchantPayTitle: "Merchant Original Payment QR", merchantPayLabel: "Wallet / Payment Data",
+          downloadPayQr: "Save Payment QR", sharePayQr: "Share Payment QR",
+          merchantOrigMenuTitle: "Merchant Original Menu QR",
+          downloadMenuQr: "Save Menu QR", shareMenuQr: "Share Menu QR",
+          sendWhatsapp: "Send Order via WhatsApp", copyOrderSummary: "Copy Order Details",
+          newOrderBack: "New Order from Menu",
           styles: { square: "Classic", rounded: "Rounded", dots: "Dots" },
           labels: { walletNumber: "Wallet Number", instapayAddr: "InstaPay Address", websiteUrl: "Website URL", phoneNumber: "Phone Number", data: "Details" },
           categories: {
@@ -1010,18 +1245,48 @@
         menuView: $("menuView"), menuHeroEl: $("menuHeroEl"), menuLogoImg: $("menuLogoImg"), menuLogoFallback: $("menuLogoFallback"),
         menuVerifiedText: $("menuVerifiedText"), menuShopNameEl: $("menuShopNameEl"), menuTitleEl: $("menuTitleEl"),
         menuPhoneBtn: $("menuPhoneBtn"), menuPhoneText: $("menuPhoneText"), menuAddressPill: $("menuAddressPill"), menuAddressText: $("menuAddressText"),
-        menuSearchInput: $("menuSearchInput"), menuSectionPills: $("menuSectionPills"), menuMealsGrid: $("menuMealsGrid"),
-        menuEmptyMeals: $("menuEmptyMeals"), menuShareBtn: $("menuShareBtn"), menuShareText: $("menuShareText"),
+        menuBrowsePanel: $("menuBrowsePanel"), menuCheckoutPanel: $("menuCheckoutPanel"), menuOrderConfirmedPanel: $("menuOrderConfirmedPanel"),
+        menuSearchInput: $("menuSearchInput"), menuSectionPills: $("menuSectionPills"),
+        menuItemsErrorBox: $("menuItemsErrorBox"), menuItemsErrorText: $("menuItemsErrorText"), menuItemsRetryBtn: $("menuItemsRetryBtn"),
+        menuMealsGrid: $("menuMealsGrid"), menuEmptyMeals: $("menuEmptyMeals"),
+        menuCartBar: $("menuCartBar"), cartBarTotalEl: $("cartBarTotalEl"), cartBarSubEl: $("cartBarSubEl"),
+        openCheckoutBtn: $("openCheckoutBtn"), openCheckoutText: $("openCheckoutText"),
+        menuShareBtn: $("menuShareBtn"), menuShareText: $("menuShareText"),
         menuToggleQrBtn: $("menuToggleQrBtn"), menuToggleQrText: $("menuToggleQrText"), menuQrDrawer: $("menuQrDrawer"),
         menuStyledQrCanvas: $("menuStyledQrCanvas"), menuQrCaption: $("menuQrCaption"), menuUpdatedAtEl: $("menuUpdatedAtEl"), menuCodeIdPill: $("menuCodeIdPill"),
+        checkoutTitleEl: $("checkoutTitleEl"), checkoutBackBtn: $("checkoutBackBtn"), checkoutItemsList: $("checkoutItemsList"),
+        otypeDineIn: $("otypeDineIn"), otypeTakeaway: $("otypeTakeaway"), otypeDelivery: $("otypeDelivery"),
+        orderNameInput: $("orderNameInput"), orderTableInput: $("orderTableInput"), orderCustomerPhoneInput: $("orderCustomerPhoneInput"), orderNotesInput: $("orderNotesInput"),
+        checkoutTotalLabel: $("checkoutTotalLabel"), checkoutTotalValue: $("checkoutTotalValue"),
+        submitOrderBtn: $("submitOrderBtn"), submitOrderText: $("submitOrderText"),
+        confirmedOrderTitleEl: $("confirmedOrderTitleEl"), confirmedOrderIdPill: $("confirmedOrderIdPill"), confirmedOrderTotalEl: $("confirmedOrderTotalEl"),
+        orderQrBoxTitle: $("orderQrBoxTitle"), orderQrSwatch: $("orderQrSwatch"), orderQrStyleText: $("orderQrStyleText"),
+        orderStyledQrCanvas: $("orderStyledQrCanvas"), orderQrCaption: $("orderQrCaption"),
+        downloadOrderQrBtn: $("downloadOrderQrBtn"), downloadOrderQrText: $("downloadOrderQrText"),
+        shareOrderQrBtn: $("shareOrderQrBtn"), shareOrderQrText: $("shareOrderQrText"),
+        merchantPaymentQrBox: $("merchantPaymentQrBox"), merchantPayTitleEl: $("merchantPayTitleEl"), merchantPaySwatch: $("merchantPaySwatch"), merchantPayCatText: $("merchantPayCatText"),
+        merchantPaymentQrCanvas: $("merchantPaymentQrCanvas"), merchantPayLabelEl: $("merchantPayLabelEl"),
+        copyMerchantPayBtn: $("copyMerchantPayBtn"), copyMerchantPayText: $("copyMerchantPayText"), merchantPayTargetEl: $("merchantPayTargetEl"),
+        merchantPayActionBtn: $("merchantPayActionBtn"), merchantPayActionText: $("merchantPayActionText"),
+        downloadMerchantPayQrBtn: $("downloadMerchantPayQrBtn"), downloadMerchantPayQrText: $("downloadMerchantPayQrText"),
+        shareMerchantPayQrBtn: $("shareMerchantPayQrBtn"), shareMerchantPayQrText: $("shareMerchantPayQrText"),
+        merchantOrigMenuQrBox: $("merchantOrigMenuQrBox"), merchantOrigMenuTitleEl: $("merchantOrigMenuTitleEl"),
+        merchantOrigMenuSwatch: $("merchantOrigMenuSwatch"), merchantOrigMenuStyleText: $("merchantOrigMenuStyleText"),
+        merchantOrigMenuQrCanvas: $("merchantOrigMenuQrCanvas"),
+        downloadOrigMenuQrBtn: $("downloadOrigMenuQrBtn"), downloadOrigMenuQrText: $("downloadOrigMenuQrText"),
+        shareOrigMenuQrBtn: $("shareOrigMenuQrBtn"), shareOrigMenuQrText: $("shareOrigMenuQrText"),
+        sendOrderWhatsappBtn: $("sendOrderWhatsappBtn"), sendOrderWhatsappText: $("sendOrderWhatsappText"),
+        copyOrderSummaryBtn: $("copyOrderSummaryBtn"), copyOrderSummaryText: $("copyOrderSummaryText"),
+        newOrderBackBtn: $("newOrderBackBtn"), newOrderBackText: $("newOrderBackText"),
         footerText: $("footerText"), toastEl: $("toastEl")
       };
 
       let currentLang = localStorage.getItem("bp_lang") === "en" ? "en" : "ar";
       let currentTheme = localStorage.getItem("bp_theme") || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-      let currentRecord = null, currentMenuData = null, currentMenuItems = [], currentMenuQrStyle = null;
+      let currentRecord = null, currentMenuData = null, currentMenuItems = [], currentMenuItemsError = false, currentMenuQrStyle = null;
       let menuActiveSection = "__ALL__", menuSearchTerm = "", currentCodeId = "", currentCopyValue = "", currentShareUrl = "";
       let menuQrVisible = false, toastTimer = null;
+      let cartQuantities = {}, menuStage = "browse", currentOrderType = "dine_in", confirmedOrder = null;
 
       function applyTheme(theme) {
         currentTheme = theme === "dark" ? "dark" : "light";
@@ -1045,9 +1310,26 @@
         el.inlineCopyText.textContent = t.copy; el.qrShowcaseTitle.textContent = t.qrShowcaseTitle;
         el.qrCaption.textContent = t.qrCaption; el.downloadQrText.textContent = t.downloadQr; el.shareQrImgText.textContent = t.shareQrImg;
         el.menuVerifiedText.textContent = t.menuVerified; el.menuSearchInput.placeholder = t.menuSearchPlaceholder;
-        el.menuShareText.textContent = t.menuShare; el.menuQrCaption.textContent = t.menuQrCaption; el.footerText.textContent = t.footer;
+        el.menuItemsRetryBtn.textContent = t.menuItemsRetry;
+        el.menuShareText.textContent = t.menuShare; el.menuQrCaption.textContent = t.menuQrCaption;
+        el.openCheckoutText.textContent = t.checkoutBtn;
+        el.checkoutTitleEl.textContent = t.checkoutTitle; el.checkoutBackBtn.textContent = t.backToMenu;
+        el.otypeDineIn.textContent = t.otypeDineIn; el.otypeTakeaway.textContent = t.otypeTakeaway; el.otypeDelivery.textContent = t.otypeDelivery;
+        el.orderNameInput.placeholder = t.orderNamePh; el.orderTableInput.placeholder = t.orderTablePh;
+        el.orderCustomerPhoneInput.placeholder = t.orderPhonePh; el.orderNotesInput.placeholder = t.orderNotesPh;
+        el.checkoutTotalLabel.textContent = t.checkoutTotal; el.submitOrderText.textContent = t.submitOrder;
+        el.confirmedOrderTitleEl.textContent = t.confirmedTitle; el.orderQrBoxTitle.textContent = t.orderQrBoxTitle;
+        el.orderQrCaption.textContent = t.orderQrCaption; el.downloadOrderQrText.textContent = t.downloadOrderQr; el.shareOrderQrText.textContent = t.shareOrderQr;
+        el.merchantPayTitleEl.textContent = t.merchantPayTitle; el.merchantPayLabelEl.textContent = t.merchantPayLabel;
+        el.copyMerchantPayText.textContent = t.copy;
+        el.downloadMerchantPayQrText.textContent = t.downloadPayQr; el.shareMerchantPayQrText.textContent = t.sharePayQr;
+        el.merchantOrigMenuTitleEl.textContent = t.merchantOrigMenuTitle;
+        el.downloadOrigMenuQrText.textContent = t.downloadMenuQr; el.shareOrigMenuQrText.textContent = t.shareMenuQr;
+        el.sendOrderWhatsappText.textContent = t.sendWhatsapp; el.copyOrderSummaryText.textContent = t.copyOrderSummary;
+        el.newOrderBackText.textContent = t.newOrderBack;
+        el.footerText.textContent = t.footer;
         localStorage.setItem("bp_lang", currentLang);
-        if (currentMenuData) renderMenu(currentMenuData, currentMenuItems);
+        if (currentMenuData) renderMenu(currentMenuData, currentMenuItems, currentMenuItemsError);
         else if (currentRecord) renderRecord(currentRecord);
       }
 
@@ -1082,8 +1364,18 @@
         const s = img.trim();
         return s.length <= (maxLen || 90000) && (/^data:image\/(png|jpeg|jpg|webp);base64,[A-Za-z0-9+/=]+$/i.test(s) || /^https:\/\/[^\s]+$/i.test(s));
       }
-      function readNum(f) { return !f ? 0 : (f.doubleValue !== undefined ? Number(f.doubleValue) || 0 : (f.integerValue !== undefined ? Number(f.integerValue) || 0 : 0)); }
+      function readNum(f) {
+        if (!f) return 0;
+        if (f.doubleValue !== undefined) return Number(f.doubleValue) || 0;
+        if (f.integerValue !== undefined) return Number(f.integerValue) || 0;
+        if (typeof f.stringValue === "string") {
+          const clean = extractDigits(f.stringValue).replace(/[^0-9.]/g, "");
+          return Number(clean) || 0;
+        }
+        return 0;
+      }
       function readStr(f) { return (f && typeof f.stringValue === "string") ? f.stringValue : ""; }
+      function readBool(f, defVal) { return (f && f.booleanValue !== undefined) ? Boolean(f.booleanValue) : defVal; }
       function readHexColor(f, fallback) {
         const v = readStr(f).trim();
         if (/^#[0-9A-Fa-f]{6}$/.test(v)) return v.toUpperCase();
@@ -1445,7 +1737,210 @@
         }
       }
 
-      function renderMenu(menu, items) {
+      function itemCartKey(meal, idx) {
+        return meal.id || ("meal_" + idx + "_" + (meal.name || ""));
+      }
+
+      function getCartEntries() {
+        const availableItems = currentMenuItems.filter(function (it) { return it.available !== false; });
+        const out = [];
+        availableItems.forEach(function (it, idx) {
+          const k = itemCartKey(it, idx);
+          const qty = cartQuantities[k] || 0;
+          if (qty > 0) out.push({ item: it, key: k, qty: qty });
+        });
+        return out;
+      }
+
+      function adjustCartQty(key, delta) {
+        const cur = cartQuantities[key] || 0;
+        const next = Math.max(0, Math.min(99, cur + delta));
+        if (next === 0) delete cartQuantities[key];
+        else cartQuantities[key] = next;
+        if (currentMenuData) renderMenu(currentMenuData, currentMenuItems, currentMenuItemsError);
+      }
+
+      function updateCartBarAndStage() {
+        const t = I18N[currentLang];
+        const entries = getCartEntries();
+        const currency = (currentMenuData && currentMenuData.currency) ? currentMenuData.currency : "EGP";
+        let totalCount = 0, totalAmount = 0, totalSaved = 0;
+        entries.forEach(function (e) {
+          totalCount += e.qty;
+          totalAmount += e.item.discountedPrice * e.qty;
+          if (e.item.originalPrice > e.item.discountedPrice && e.item.originalPrice > 0) {
+            totalSaved += (e.item.originalPrice - e.item.discountedPrice) * e.qty;
+          }
+        });
+
+        el.menuBrowsePanel.classList.toggle("hidden", menuStage !== "browse");
+        el.menuCheckoutPanel.classList.toggle("hidden", menuStage !== "checkout");
+        el.menuOrderConfirmedPanel.classList.toggle("hidden", menuStage !== "confirmed");
+
+        if (menuStage === "browse") {
+          el.menuCartBar.classList.toggle("hidden", totalCount === 0);
+          if (totalCount > 0) {
+            el.cartBarTotalEl.textContent = formatPrice(totalAmount) + " " + currency;
+            el.cartBarSubEl.textContent = totalCount + " " + t.itemsCountSuffix + (totalSaved > 0 ? (" • " + t.savedPrefix + formatPrice(totalSaved) + " " + currency) : "");
+          }
+        } else if (menuStage === "checkout") {
+          el.checkoutItemsList.innerHTML = "";
+          if (entries.length === 0) {
+            menuStage = "browse";
+            updateCartBarAndStage();
+            return;
+          }
+          entries.forEach(function (entry) {
+            const row = document.createElement("div");
+            row.className = "cart-row";
+            const meta = document.createElement("div");
+            meta.className = "cart-row-meta";
+            const nameEl = document.createElement("span");
+            nameEl.className = "cart-row-name";
+            nameEl.textContent = entry.item.name;
+            const priceEl = document.createElement("span");
+            priceEl.className = "cart-row-price";
+            priceEl.textContent = formatPrice(entry.item.discountedPrice * entry.qty) + " " + currency;
+            meta.appendChild(nameEl);
+            meta.appendChild(priceEl);
+
+            const stepper = document.createElement("div");
+            stepper.className = "qty-stepper";
+            const dec = document.createElement("button");
+            dec.type = "button"; dec.className = "qty-btn"; dec.textContent = "−";
+            dec.addEventListener("click", function () { adjustCartQty(entry.key, -1); });
+            const qv = document.createElement("span");
+            qv.className = "qty-val"; qv.textContent = String(entry.qty);
+            const inc = document.createElement("button");
+            inc.type = "button"; inc.className = "qty-btn"; inc.textContent = "+";
+            inc.addEventListener("click", function () { adjustCartQty(entry.key, 1); });
+            stepper.appendChild(dec); stepper.appendChild(qv); stepper.appendChild(inc);
+
+            row.appendChild(meta);
+            row.appendChild(stepper);
+            el.checkoutItemsList.appendChild(row);
+          });
+          el.checkoutTotalValue.textContent = formatPrice(totalAmount) + " " + currency;
+        } else if (menuStage === "confirmed" && confirmedOrder) {
+          renderConfirmedOrderView();
+        }
+      }
+
+      function renderConfirmedOrderView() {
+        if (!confirmedOrder || !currentMenuData) return;
+        const t = I18N[currentLang];
+        const menu = currentMenuData;
+        const st = currentMenuQrStyle || {};
+        const themeCfg = MENU_THEMES[menu.themeKey] || MENU_THEMES.bistro_gold;
+
+        el.confirmedOrderIdPill.textContent = "#" + confirmedOrder.orderId;
+        el.confirmedOrderTotalEl.textContent = formatPrice(confirmedOrder.total) + " " + confirmedOrder.currency;
+
+        const orderFg = st.fgColorHex || themeCfg.color;
+        const orderBg = st.bgColorHex || "#FFFFFF";
+        const orderStyle = st.qrDesignStyle || "rounded";
+        const orderFrame = st.frameStyle || "card";
+        el.orderQrSwatch.style.backgroundColor = orderFg;
+        el.orderQrStyleText.textContent = t.styles[orderStyle] || t.styles.square;
+
+        renderStyledQrToCanvas(el.orderStyledQrCanvas, {
+          encodedContent: confirmedOrder.qrPayload,
+          shopName: menu.shopName,
+          title: confirmedOrder.orderId,
+          amount: formatPrice(confirmedOrder.total) + " " + confirmedOrder.currency,
+          logoData: menu.logoData,
+          fgColorHex: orderFg,
+          bgColorHex: orderBg,
+          qrDesignStyle: orderStyle,
+          frameStyle: orderFrame,
+          showTitleInCode: true
+        });
+
+        // Merchant Original Payment Barcode (if linked)
+        const hasPayment = Boolean(menu.paymentTarget && menu.paymentTarget.trim());
+        el.merchantPaymentQrBox.classList.toggle("hidden", !hasPayment);
+        if (hasPayment) {
+          const payFg = menu.paymentFgColorHex || "#121419";
+          const payBg = menu.paymentBgColorHex || "#FFFFFF";
+          const payDesign = menu.paymentQrDesignStyle || "square";
+          const payFrame = menu.paymentFrameStyle || "pay_banner";
+          const payCat = t.categories[menu.paymentCategory] || t.categories.other_wallet;
+          el.merchantPaySwatch.style.backgroundColor = payFg;
+          el.merchantPayCatText.textContent = payCat.name;
+          el.merchantPayTargetEl.textContent = menu.paymentTarget;
+
+          renderStyledQrToCanvas(el.merchantPaymentQrCanvas, {
+            encodedContent: menu.paymentEncodedValue || menu.paymentTarget,
+            shopName: menu.shopName,
+            title: menu.paymentShowTitleInCode !== false ? (menu.paymentTitle || payCat.name) : "",
+            amount: formatPrice(confirmedOrder.total) + " " + confirmedOrder.currency,
+            logoData: menu.logoData,
+            fgColorHex: payFg,
+            bgColorHex: payBg,
+            qrDesignStyle: payDesign,
+            frameStyle: payFrame,
+            showTitleInCode: menu.paymentShowTitleInCode !== false
+          });
+
+          const rawPay = menu.paymentTarget.trim();
+          const webPay = normalizeWebUrl(rawPay);
+          if (menu.paymentCategory === "vodafone_cash") {
+            const vfPhone = extractVodafoneDigits(rawPay);
+            const amtInt = Math.max(0, Math.round(confirmedOrder.total));
+            if (/^01[0-9]{9}$/.test(vfPhone)) {
+              el.merchantPayActionBtn.href = "tel:" + (amtInt > 0 ? ("*9*7*" + vfPhone + "*" + amtInt + "%23") : ("*9*7*" + vfPhone + "%23"));
+              el.merchantPayActionText.textContent = t.ctaVodafone + (amtInt > 0 ? (" (" + amtInt + " " + confirmedOrder.currency + ")") : "");
+              el.merchantPayActionBtn.removeAttribute("target");
+              el.merchantPayActionBtn.removeAttribute("rel");
+              el.merchantPayActionBtn.classList.remove("hidden");
+            } else {
+              el.merchantPayActionBtn.classList.add("hidden");
+            }
+          } else if (webPay) {
+            el.merchantPayActionBtn.href = webPay;
+            el.merchantPayActionText.textContent = menu.paymentCategory === "instapay" ? t.ctaInstaPayLink : t.ctaOpenWebsite;
+            el.merchantPayActionBtn.target = "_blank";
+            el.merchantPayActionBtn.rel = "noopener noreferrer";
+            el.merchantPayActionBtn.classList.remove("hidden");
+          } else {
+            el.merchantPayActionBtn.classList.add("hidden");
+          }
+        }
+
+        // Merchant Original Menu QR Barcode
+        const canQr = typeof window.qrcode === "function";
+        el.merchantOrigMenuQrBox.classList.toggle("hidden", !canQr);
+        if (canQr) {
+          el.merchantOrigMenuSwatch.style.backgroundColor = orderFg;
+          el.merchantOrigMenuStyleText.textContent = t.styles[orderStyle] || t.styles.square;
+          renderStyledQrToCanvas(el.merchantOrigMenuQrCanvas, {
+            encodedContent: window.location.href,
+            shopName: menu.shopName,
+            title: menu.menuTitle,
+            amount: menu.phone,
+            logoData: menu.logoData,
+            fgColorHex: orderFg,
+            bgColorHex: orderBg,
+            qrDesignStyle: orderStyle,
+            frameStyle: orderFrame,
+            showTitleInCode: st.showTitleInCode !== false
+          });
+        }
+
+        // WhatsApp Order CTA
+        const rawPhone = extractDigits(menu.phone || "").replace(/\+/g, "");
+        let waPhone = rawPhone;
+        if (/^01[0-9]{9}$/.test(rawPhone)) waPhone = "2" + rawPhone;
+        else if (rawPhone.startsWith("00")) waPhone = rawPhone.slice(2);
+        if (waPhone && waPhone.length >= 8) {
+          el.sendOrderWhatsappBtn.href = "https://wa.me/" + encodeURIComponent(waPhone) + "?text=" + encodeURIComponent(confirmedOrder.summary);
+          el.sendOrderWhatsappBtn.classList.remove("hidden");
+        } else {
+          el.sendOrderWhatsappBtn.classList.add("hidden");
+        }
+      }
+
+      function renderMenu(menu, items, itemsError) {
         const t = I18N[currentLang];
         const themeCfg = MENU_THEMES[menu.themeKey] || MENU_THEMES.bistro_gold;
         el.html.style.setProperty("--accent", themeCfg.color);
@@ -1480,6 +1975,11 @@
         if (addressClean) { el.menuAddressText.textContent = addressClean; el.menuAddressPill.classList.remove("hidden"); }
         else { el.menuAddressPill.classList.add("hidden"); }
 
+        el.menuItemsErrorBox.classList.toggle("hidden", !itemsError);
+        if (itemsError) {
+          el.menuItemsErrorText.textContent = t.menuItemsError;
+        }
+
         const availableItems = items.filter(function (it) { return it.available !== false; });
         const hasOffers = availableItems.some(function (it) { return it.originalPrice > it.discountedPrice && it.originalPrice > 0; });
         const sections = [];
@@ -1494,7 +1994,7 @@
           btn.type = "button";
           btn.className = "sec-pill" + (isOffer ? " offer" : "") + (menuActiveSection === key ? " active" : "");
           btn.textContent = label;
-          btn.addEventListener("click", function () { menuActiveSection = key; renderMenu(currentMenuData, currentMenuItems); });
+          btn.addEventListener("click", function () { menuActiveSection = key; renderMenu(currentMenuData, currentMenuItems, currentMenuItemsError); });
           el.menuSectionPills.appendChild(btn);
         }
         addPill("__ALL__", t.menuAll + " (" + availableItems.length + ")", false);
@@ -1502,7 +2002,11 @@
         sections.forEach(function (sec) { addPill(sec, sec, false); });
 
         const q = (menuSearchTerm || "").trim().toLowerCase();
-        const filtered = availableItems.filter(function (it) {
+        const indexedAvailable = availableItems.map(function (it, idx) {
+          return { meal: it, key: itemCartKey(it, idx) };
+        });
+        const filtered = indexedAvailable.filter(function (entry) {
+          const it = entry.meal;
           const hasDiscount = it.originalPrice > it.discountedPrice && it.originalPrice > 0;
           const matchSec = menuActiveSection === "__ALL__" || (menuActiveSection === "__OFFERS__" ? hasDiscount : (it.section || "").trim() === menuActiveSection);
           const matchSearch = !q || it.name.toLowerCase().indexOf(q) !== -1 || (it.description || "").toLowerCase().indexOf(q) !== -1 || (it.section || "").toLowerCase().indexOf(q) !== -1;
@@ -1512,15 +2016,23 @@
         el.menuMealsGrid.innerHTML = "";
         const currency = (menu.currency || "EGP").trim() || "EGP";
         if (filtered.length === 0) {
-          el.menuEmptyMeals.textContent = t.menuEmpty; el.menuEmptyMeals.classList.remove("hidden");
+          if (itemsError) {
+            el.menuEmptyMeals.classList.add("hidden");
+          } else {
+            el.menuEmptyMeals.textContent = t.menuEmpty;
+            el.menuEmptyMeals.classList.remove("hidden");
+          }
         } else {
           el.menuEmptyMeals.classList.add("hidden");
-          filtered.forEach(function (meal) {
+          filtered.forEach(function (entry) {
+            const meal = entry.meal;
+            const cKey = entry.key;
+            const qty = cartQuantities[cKey] || 0;
             const hasOffer = meal.originalPrice > meal.discountedPrice && meal.originalPrice > 0;
             const pct = hasOffer ? Math.max(1, Math.min(99, Math.round(((meal.originalPrice - meal.discountedPrice) / meal.originalPrice) * 100))) : 0;
 
             const card = document.createElement("article");
-            card.className = "meal-card" + (hasOffer ? " has-offer" : "");
+            card.className = "meal-card" + (hasOffer ? " has-offer" : "") + (qty > 0 ? " in-cart" : "");
 
             const photoBox = document.createElement("div");
             photoBox.className = "meal-photo-box";
@@ -1556,6 +2068,9 @@
               body.appendChild(descEl);
             }
 
+            const bottomRow = document.createElement("div");
+            bottomRow.className = "meal-bottom-row";
+
             const pricesEl = document.createElement("div");
             pricesEl.className = "meal-prices";
             const nowEl = document.createElement("span");
@@ -1566,8 +2081,30 @@
               oldEl.className = "price-old"; oldEl.textContent = formatPrice(meal.originalPrice) + " " + currency;
               pricesEl.appendChild(oldEl);
             }
-            body.appendChild(pricesEl);
+            bottomRow.appendChild(pricesEl);
 
+            if (qty > 0) {
+              const stepper = document.createElement("div");
+              stepper.className = "qty-stepper";
+              const decBtn = document.createElement("button");
+              decBtn.type = "button"; decBtn.className = "qty-btn"; decBtn.textContent = "−";
+              decBtn.addEventListener("click", function () { adjustCartQty(cKey, -1); });
+              const qSpan = document.createElement("span");
+              qSpan.className = "qty-val"; qSpan.textContent = String(qty);
+              const incBtn = document.createElement("button");
+              incBtn.type = "button"; incBtn.className = "qty-btn"; incBtn.textContent = "+";
+              incBtn.addEventListener("click", function () { adjustCartQty(cKey, 1); });
+              stepper.appendChild(decBtn); stepper.appendChild(qSpan); stepper.appendChild(incBtn);
+              bottomRow.appendChild(stepper);
+            } else {
+              const addBtn = document.createElement("button");
+              addBtn.type = "button"; addBtn.className = "meal-add-btn";
+              addBtn.textContent = "+ " + t.addToOrder;
+              addBtn.addEventListener("click", function () { adjustCartQty(cKey, 1); });
+              bottomRow.appendChild(addBtn);
+            }
+
+            body.appendChild(bottomRow);
             card.appendChild(photoBox); card.appendChild(body);
             el.menuMealsGrid.appendChild(card);
           });
@@ -1577,6 +2114,7 @@
         el.menuUpdatedAtEl.textContent = formattedTime ? (t.updatedPrefix + formattedTime) : "";
         el.menuCodeIdPill.textContent = "#" + currentCodeId;
         renderMenuQrDrawer();
+        updateCartBarAndStage();
         showView("menu");
       }
 
@@ -1698,6 +2236,84 @@
         showView("content");
       }
 
+      function mapMenuItemFields(docObj) {
+        const f = (docObj && docObj.fields) || {};
+        return {
+          id: docObj.name || "",
+          name: readStr(f.name),
+          section: readStr(f.section),
+          description: readStr(f.description),
+          originalPrice: readNum(f.originalPrice),
+          discountedPrice: readNum(f.discountedPrice),
+          imageData: readStr(f.imageData),
+          sortOrder: readNum(f.sortOrder),
+          available: readBool(f.available, true)
+        };
+      }
+
+      async function fetchMenuItemsWithFallback(codeId) {
+        const items = [];
+        let listOk = false;
+        let pageToken = "";
+        try {
+          do {
+            let url = FS_BASE + "/menus/" + encodeURIComponent(codeId) + "/items?pageSize=50";
+            if (pageToken) url += "&pageToken=" + encodeURIComponent(pageToken);
+            const res = await fetch(url, { cache: "no-store" });
+            if (!res.ok) { listOk = false; break; }
+            listOk = true;
+            const json = await res.json();
+            ((json && json.documents) || []).forEach(function (d) {
+              items.push(mapMenuItemFields(d));
+            });
+            pageToken = json && json.nextPageToken ? json.nextPageToken : "";
+          } while (pageToken);
+        } catch (_) { listOk = false; }
+
+        if (!listOk) {
+          items.length = 0;
+          try {
+            const plainRes = await fetch(FS_BASE + "/menus/" + encodeURIComponent(codeId) + "/items", { cache: "no-store" });
+            if (plainRes.ok) {
+              listOk = true;
+              const plainJson = await plainRes.json();
+              ((plainJson && plainJson.documents) || []).forEach(function (d) {
+                items.push(mapMenuItemFields(d));
+              });
+            }
+          } catch (_) { listOk = false; }
+        }
+
+        if (!listOk) {
+          items.length = 0;
+          try {
+            const rqRes = await fetch(FS_BASE + "/menus/" + encodeURIComponent(codeId) + ":runQuery", {
+              method: "POST",
+              cache: "no-store",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                structuredQuery: {
+                  from: [{ collectionId: "items" }],
+                  limit: 200
+                }
+              })
+            });
+            if (rqRes.ok) {
+              listOk = true;
+              const rqArr = await rqRes.json();
+              if (Array.isArray(rqArr)) {
+                rqArr.forEach(function (row) {
+                  if (row && row.document) items.push(mapMenuItemFields(row.document));
+                });
+              }
+            }
+          } catch (_) { listOk = false; }
+        }
+
+        items.sort(function (a, b) { return a.sortOrder - b.sortOrder; });
+        return { items: items, error: !listOk };
+      }
+
       async function fetchMenuBundle(codeId) {
         const menuRes = await fetch(FS_BASE + "/menus/" + encodeURIComponent(codeId), { cache: "no-store" });
         if (!menuRes.ok) return null;
@@ -1705,39 +2321,33 @@
         const mf = (menuJson && menuJson.fields) || {};
         if (mf.active && mf.active.booleanValue === false) return null;
 
-        const items = []; let pageToken = "";
-        do {
-          let url = FS_BASE + "/menus/" + encodeURIComponent(codeId) + "/items?pageSize=200";
-          if (pageToken) url += "&pageToken=" + encodeURIComponent(pageToken);
-          const res = await fetch(url, { cache: "no-store" });
-          if (!res.ok) break;
-          const json = await res.json();
-          ((json && json.documents) || []).forEach(function (d) {
-            const f = d.fields || {};
-            items.push({
-              id: d.name || "", name: readStr(f.name), section: readStr(f.section), description: readStr(f.description),
-              originalPrice: readNum(f.originalPrice), discountedPrice: readNum(f.discountedPrice),
-              imageData: readStr(f.imageData), sortOrder: readNum(f.sortOrder),
-              available: f.available ? f.available.booleanValue !== false : true
-            });
-          });
-          pageToken = json && json.nextPageToken ? json.nextPageToken : "";
-        } while (pageToken);
-
-        items.sort(function (a, b) { return a.sortOrder - b.sortOrder; });
+        const itemsRes = await fetchMenuItemsWithFallback(codeId);
         return {
           menu: {
             shopName: readStr(mf.shopName), menuTitle: readStr(mf.menuTitle), phone: readStr(mf.phone),
             address: readStr(mf.address), logoData: readStr(mf.logoData),
             themeKey: readStr(mf.themeKey) || "bistro_gold", currency: readStr(mf.currency) || "EGP",
+            paymentBarcodeId: readStr(mf.paymentBarcodeId),
+            paymentCategory: readStr(mf.paymentCategory),
+            paymentTitle: readStr(mf.paymentTitle),
+            paymentTarget: readStr(mf.paymentTarget),
+            paymentEncodedValue: readStr(mf.paymentEncodedValue),
+            paymentAmount: readStr(mf.paymentAmount),
+            paymentFgColorHex: readHexColor(mf.paymentFgColorHex, "#121419"),
+            paymentBgColorHex: readHexColor(mf.paymentBgColorHex, "#FFFFFF"),
+            paymentQrDesignStyle: readStr(mf.paymentQrDesignStyle) || "square",
+            paymentFrameStyle: readStr(mf.paymentFrameStyle) || "pay_banner",
+            paymentShowTitleInCode: readBool(mf.paymentShowTitleInCode, true),
             updatedAt: (mf.updatedAt && mf.updatedAt.timestampValue) || ""
           },
-          items: items
+          items: itemsRes.items,
+          itemsError: itemsRes.error
         };
       }
 
       async function loadDynamicLink(codeId) {
-        showView("loading"); currentRecord = null; currentMenuData = null; currentMenuItems = []; currentMenuQrStyle = null;
+        showView("loading"); currentRecord = null; currentMenuData = null; currentMenuItems = []; currentMenuItemsError = false; currentMenuQrStyle = null;
+        cartQuantities = {}; menuStage = "browse"; confirmedOrder = null;
         try {
           const res = await fetch(FS_BASE + "/dynamic_links/" + encodeURIComponent(codeId), { cache: "no-store" });
           if (res.ok) {
@@ -1759,7 +2369,13 @@
             if (category === "menu") {
               currentMenuQrStyle = styleCfg;
               const bundle = await fetchMenuBundle(codeId);
-              if (bundle) { currentMenuData = bundle.menu; currentMenuItems = bundle.items; renderMenu(currentMenuData, currentMenuItems); return; }
+              if (bundle) {
+                currentMenuData = bundle.menu;
+                currentMenuItems = bundle.items;
+                currentMenuItemsError = bundle.itemsError;
+                renderMenu(currentMenuData, currentMenuItems, currentMenuItemsError);
+                return;
+              }
             }
             if (!targetContent) { el.errorDesc.textContent = I18N[currentLang].errorNotFound; showView("error"); return; }
             currentRecord = {
@@ -1773,7 +2389,13 @@
             renderRecord(currentRecord); return;
           }
           const bundle = await fetchMenuBundle(codeId);
-          if (bundle) { currentMenuData = bundle.menu; currentMenuItems = bundle.items; renderMenu(currentMenuData, currentMenuItems); return; }
+          if (bundle) {
+            currentMenuData = bundle.menu;
+            currentMenuItems = bundle.items;
+            currentMenuItemsError = bundle.itemsError;
+            renderMenu(currentMenuData, currentMenuItems, currentMenuItemsError);
+            return;
+          }
           el.errorDesc.textContent = I18N[currentLang].errorNotFound; showView("error");
         } catch (_) {
           el.errorDesc.textContent = I18N[currentLang].errorNetwork; showView("error");
@@ -1848,8 +2470,115 @@
       });
       el.menuSearchInput.addEventListener("input", function () {
         menuSearchTerm = el.menuSearchInput.value || "";
-        if (currentMenuData) renderMenu(currentMenuData, currentMenuItems);
+        if (currentMenuData) renderMenu(currentMenuData, currentMenuItems, currentMenuItemsError);
       });
+      el.menuItemsRetryBtn.addEventListener("click", async function () {
+        if (!currentCodeId || !currentMenuData) return;
+        const itemsRes = await fetchMenuItemsWithFallback(currentCodeId);
+        currentMenuItems = itemsRes.items;
+        currentMenuItemsError = itemsRes.error;
+        renderMenu(currentMenuData, currentMenuItems, currentMenuItemsError);
+      });
+
+      el.openCheckoutBtn.addEventListener("click", function () {
+        if (getCartEntries().length === 0) return;
+        menuStage = "checkout";
+        updateCartBarAndStage();
+      });
+      el.checkoutBackBtn.addEventListener("click", function () {
+        menuStage = "browse";
+        updateCartBarAndStage();
+      });
+      [el.otypeDineIn, el.otypeTakeaway, el.otypeDelivery].forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          currentOrderType = btn.getAttribute("data-otype") || "dine_in";
+          [el.otypeDineIn, el.otypeTakeaway, el.otypeDelivery].forEach(function (b) {
+            b.classList.toggle("active", b === btn);
+          });
+        });
+      });
+
+      el.submitOrderBtn.addEventListener("click", function () {
+        const entries = getCartEntries();
+        if (!entries.length || !currentMenuData) return;
+        const t = I18N[currentLang];
+        const currency = currentMenuData.currency || "EGP";
+        const orderId = "ORD-" + (1000 + Math.floor(Math.random() * 9000));
+        const modeLabel = currentOrderType === "delivery" ? t.otypeDelivery : (currentOrderType === "takeaway" ? t.otypeTakeaway : t.otypeDineIn);
+        const custName = (el.orderNameInput.value || "").trim();
+        const tableAddr = (el.orderTableInput.value || "").trim();
+        const custPhone = (el.orderCustomerPhoneInput.value || "").trim();
+        const notes = (el.orderNotesInput.value || "").trim();
+
+        let total = 0;
+        const itemLines = [];
+        const compactParts = [];
+        entries.forEach(function (e) {
+          const lineTotal = e.item.discountedPrice * e.qty;
+          total += lineTotal;
+          itemLines.push("• " + e.item.name + " × " + e.qty + " = " + formatPrice(lineTotal) + " " + currency);
+          compactParts.push(e.item.name + " x" + e.qty);
+        });
+
+        const summaryLines = [
+          (currentMenuData.shopName || t.brand) + " • #" + orderId,
+          modeLabel + (tableAddr ? (" (" + tableAddr + ")") : "")
+        ];
+        if (custName) summaryLines.push(custName + (custPhone ? (" • " + custPhone) : ""));
+        else if (custPhone) summaryLines.push(custPhone);
+        summaryLines.push("---");
+        itemLines.forEach(function (l) { summaryLines.push(l); });
+        summaryLines.push("---");
+        summaryLines.push((currentLang === "ar" ? "الإجمالي: " : "Total: ") + formatPrice(total) + " " + currency);
+        if (notes) summaryLines.push((currentLang === "ar" ? "ملاحظات: " : "Notes: ") + notes);
+
+        let qrPayload = "ORDER #" + orderId + " | " + (currentMenuData.shopName || "Menu") + " | " + modeLabel;
+        if (tableAddr) qrPayload += " (" + tableAddr + ")";
+        qrPayload += " | " + compactParts.join(", ") + " | Total: " + formatPrice(total) + " " + currency;
+        if (custName) qrPayload += " | " + custName;
+
+        confirmedOrder = {
+          orderId: orderId,
+          total: total,
+          currency: currency,
+          summary: summaryLines.join("\n"),
+          qrPayload: qrPayload.slice(0, 620)
+        };
+        menuStage = "confirmed";
+        updateCartBarAndStage();
+      });
+
+      el.downloadOrderQrBtn.addEventListener("click", function () {
+        downloadCanvasPng(el.orderStyledQrCanvas, confirmedOrder ? confirmedOrder.orderId : "Order_QR");
+      });
+      el.shareOrderQrBtn.addEventListener("click", function () {
+        shareCanvasImage(el.orderStyledQrCanvas, confirmedOrder ? confirmedOrder.orderId : I18N[currentLang].brand);
+      });
+      el.copyMerchantPayBtn.addEventListener("click", function () {
+        if (currentMenuData && currentMenuData.paymentTarget) copyText(currentMenuData.paymentTarget);
+      });
+      el.downloadMerchantPayQrBtn.addEventListener("click", function () {
+        downloadCanvasPng(el.merchantPaymentQrCanvas, (currentMenuData && currentMenuData.paymentTitle) || "Payment_QR");
+      });
+      el.shareMerchantPayQrBtn.addEventListener("click", function () {
+        shareCanvasImage(el.merchantPaymentQrCanvas, (currentMenuData && currentMenuData.paymentTitle) || I18N[currentLang].brand);
+      });
+      el.downloadOrigMenuQrBtn.addEventListener("click", function () {
+        downloadCanvasPng(el.merchantOrigMenuQrCanvas, (currentMenuData && currentMenuData.shopName) || "Menu_QR");
+      });
+      el.shareOrigMenuQrBtn.addEventListener("click", function () {
+        shareCanvasImage(el.merchantOrigMenuQrCanvas, (currentMenuData && currentMenuData.shopName) || I18N[currentLang].brand);
+      });
+      el.copyOrderSummaryBtn.addEventListener("click", function () {
+        if (confirmedOrder) copyText(confirmedOrder.summary);
+      });
+      el.newOrderBackBtn.addEventListener("click", function () {
+        cartQuantities = {};
+        confirmedOrder = null;
+        menuStage = "browse";
+        if (currentMenuData) renderMenu(currentMenuData, currentMenuItems, currentMenuItemsError);
+      });
+
       el.retryBtn.addEventListener("click", function () { if (currentCodeId) loadDynamicLink(currentCodeId); });
       el.portalForm.addEventListener("submit", function (e) {
         e.preventDefault();
@@ -1858,8 +2587,12 @@
         else showToast(currentLang === "ar" ? "أدخل رمزًا صحيحًا (4 أحرف أو أرقام على الأقل)" : "Enter a valid code ID (min 4 chars)");
       });
       window.addEventListener("load", function () {
-        if (currentMenuData) renderMenuQrDrawer();
-        else if (currentRecord) renderShowcaseQr(currentRecord);
+        if (currentMenuData) {
+          renderMenuQrDrawer();
+          if (menuStage === "confirmed") renderConfirmedOrderView();
+        } else if (currentRecord) {
+          renderShowcaseQr(currentRecord);
+        }
       });
 
       applyTheme(currentTheme); applyLang(currentLang);
