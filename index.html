@@ -893,6 +893,31 @@
       font-weight: 800;
       text-align: start;
     }
+    .checkout-breakdown {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 13px 15px;
+      border-radius: 16px;
+      background: var(--accent-soft);
+      border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+    }
+    .checkout-breakdown-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .checkout-breakdown-row.grand {
+      padding-top: 7px;
+      border-top: 1px dashed var(--border-strong);
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--text);
+    }
     .btn-whatsapp {
       background: linear-gradient(135deg, #16A34A, #15803D);
       color: #FFFFFF; box-shadow: 0 12px 24px -10px rgba(22, 163, 74, 0.6);
@@ -1290,9 +1315,19 @@
             <textarea id="orderNotesInput" class="order-input" placeholder="ملاحظات إضافية على الطلب (اختياري)" maxlength="240"></textarea>
           </div>
           <div id="checkoutErrorBox" class="checkout-error-box hidden" role="alert"></div>
-          <div class="amount-box" style="margin-bottom:0;">
-            <span class="amount-label" id="checkoutTotalLabel">الإجمالي النهائي</span>
-            <span class="amount-value" id="checkoutTotalValue"></span>
+          <div class="checkout-breakdown">
+            <div class="checkout-breakdown-row">
+              <span id="checkoutSubtotalLabel">حساب الأصناف</span>
+              <span id="checkoutSubtotalValue" style="font-family:'JetBrains Mono','Cairo',sans-serif;"></span>
+            </div>
+            <div class="checkout-breakdown-row hidden" id="checkoutDeliveryRow">
+              <span id="checkoutDeliveryLabel">رسوم الدليفري</span>
+              <span id="checkoutDeliveryValue" style="font-family:'JetBrains Mono','Cairo',sans-serif;"></span>
+            </div>
+            <div class="checkout-breakdown-row grand">
+              <span id="checkoutTotalLabel">الإجمالي النهائي</span>
+              <span class="amount-value" id="checkoutTotalValue"></span>
+            </div>
           </div>
           <button type="button" class="btn btn-primary" id="submitOrderBtn">
             <span id="submitOrderText">تأكيد الطلب وعرض الباركود</span>
@@ -1522,6 +1557,7 @@
           orderPhonePh: "أدخل رقم الهاتف للتواصل (مطلوب)", orderNotesPh: "ملاحظات إضافية على الطلب (اختياري)",
           checkoutRequiredError: "يرجى إدخال الاسم والعنوان ورقم الهاتف بشكل صحيح لإتمام الطلب.",
           menuDishesCount: "أصناف متاحة", menuOffersCount: "عروض نشطة",
+          checkoutSubtotal: "حساب الأصناف", checkoutDeliveryFee: "رسوم الدليفري", deliveryFreeLabel: "مجاني",
           checkoutTotal: "الإجمالي النهائي", submitOrder: "تأكيد الطلب وعرض الباركود", submittingOrder: "جاري إرسال الطلب للمطعم...",
           orderSyncedMsg: "تم إرسال الطلب مباشرةً إلى تطبيق المطعم ✓",
           orderSyncPendingMsg: "تم تجهيز الطلب محليًا (تعذر الإرسال المباشر — أرسله عبر واتساب أو أظهر الباركود)",
@@ -1588,6 +1624,7 @@
           orderPhonePh: "Enter your phone number (required)", orderNotesPh: "Extra notes (optional)",
           checkoutRequiredError: "Please enter valid Name, Address/Table, and Phone Number to place your order.",
           menuDishesCount: "Dishes", menuOffersCount: "Active Offers",
+          checkoutSubtotal: "Items Subtotal", checkoutDeliveryFee: "Delivery Fee", deliveryFreeLabel: "Free",
           checkoutTotal: "Order Total", submitOrder: "Place Order & Show Barcode", submittingOrder: "Sending order to restaurant...",
           orderSyncedMsg: "Order sent live to the restaurant app ✓",
           orderSyncPendingMsg: "Order prepared locally (live sync offline — send via WhatsApp or show QR)",
@@ -1663,6 +1700,8 @@
         orderNameLabelEl: $("orderNameLabelEl"), orderAddressLabelEl: $("orderAddressLabelEl"), orderPhoneLabelEl: $("orderPhoneLabelEl"), orderNotesLabelEl: $("orderNotesLabelEl"),
         orderNameInput: $("orderNameInput"), orderTableInput: $("orderTableInput"), orderCustomerPhoneInput: $("orderCustomerPhoneInput"), orderNotesInput: $("orderNotesInput"),
         checkoutErrorBox: $("checkoutErrorBox"),
+        checkoutSubtotalLabel: $("checkoutSubtotalLabel"), checkoutSubtotalValue: $("checkoutSubtotalValue"),
+        checkoutDeliveryRow: $("checkoutDeliveryRow"), checkoutDeliveryLabel: $("checkoutDeliveryLabel"), checkoutDeliveryValue: $("checkoutDeliveryValue"),
         checkoutTotalLabel: $("checkoutTotalLabel"), checkoutTotalValue: $("checkoutTotalValue"),
         submitOrderBtn: $("submitOrderBtn"), submitOrderText: $("submitOrderText"),
         confirmedOrderTitleEl: $("confirmedOrderTitleEl"), confirmedOrderIdPill: $("confirmedOrderIdPill"), confirmedOrderTotalEl: $("confirmedOrderTotalEl"),
@@ -1734,6 +1773,7 @@
         el.orderPhoneLabelEl.textContent = t.orderPhoneLabel; el.orderNotesLabelEl.textContent = t.orderNotesLabel;
         el.orderNameInput.placeholder = t.orderNamePh; el.orderTableInput.placeholder = t.orderTablePh;
         el.orderCustomerPhoneInput.placeholder = t.orderPhonePh; el.orderNotesInput.placeholder = t.orderNotesPh;
+        el.checkoutSubtotalLabel.textContent = t.checkoutSubtotal; el.checkoutDeliveryLabel.textContent = t.checkoutDeliveryFee;
         el.checkoutTotalLabel.textContent = t.checkoutTotal; el.submitOrderText.textContent = t.submitOrder;
         el.confirmedOrderTitleEl.textContent = t.confirmedTitle;
         el.orderQrCaption.textContent = t.orderQrCaption; el.downloadOrderQrText.textContent = t.downloadOrderQr; el.shareOrderQrText.textContent = t.shareOrderQr;
@@ -2252,7 +2292,17 @@
             row.appendChild(stepper);
             el.checkoutItemsList.appendChild(row);
           });
-          el.checkoutTotalValue.textContent = formatPrice(totalAmount) + " " + currency;
+          const configuredFee = Math.max(0, Number((currentMenuData && currentMenuData.deliveryFee) || 0));
+          const appliedDelivery = (currentOrderType === "delivery" && configuredFee > 0) ? configuredFee : 0;
+          const grandTotal = totalAmount + appliedDelivery;
+          el.otypeDelivery.textContent = configuredFee > 0 ? (t.otypeDelivery + " (+" + formatPrice(configuredFee) + ")") : t.otypeDelivery;
+          el.checkoutSubtotalValue.textContent = formatPrice(totalAmount) + " " + currency;
+          const showDeliveryRow = currentOrderType === "delivery";
+          el.checkoutDeliveryRow.classList.toggle("hidden", !showDeliveryRow);
+          if (showDeliveryRow) {
+            el.checkoutDeliveryValue.textContent = appliedDelivery > 0 ? ("+" + formatPrice(appliedDelivery) + " " + currency) : t.deliveryFreeLabel;
+          }
+          el.checkoutTotalValue.textContent = formatPrice(grandTotal) + " " + currency;
           const hasPay = Boolean(currentMenuData && currentMenuData.paymentTarget && currentMenuData.paymentTarget.trim());
           el.checkoutPayMethodWrap.classList.toggle("hidden", !hasPay);
           if (hasPay) {
@@ -2830,6 +2880,7 @@
             shopName: readStr(mf.shopName), menuTitle: readStr(mf.menuTitle), phone: readStr(mf.phone),
             address: readStr(mf.address), logoData: readStr(mf.logoData),
             themeKey: readStr(mf.themeKey) || "bistro_gold", currency: readStr(mf.currency) || "EGP",
+            deliveryFee: Math.max(0, readNum(mf.deliveryFee)),
             paymentBarcodeId: readStr(mf.paymentBarcodeId),
             paymentCategory: readStr(mf.paymentCategory),
             paymentTitle: readStr(mf.paymentTitle),
@@ -3019,6 +3070,7 @@
           [el.otypeDineIn, el.otypeTakeaway, el.otypeDelivery].forEach(function (b) {
             b.classList.toggle("active", b === btn);
           });
+          updateCartBarAndStage();
         });
       });
       [el.pmCashBtn, el.pmWalletBtn].forEach(function (btn) {
@@ -3046,6 +3098,8 @@
           itemsCompact: { stringValue: payload.itemsCompact.slice(0, 600) },
           itemsSummary: { stringValue: payload.itemsSummary.slice(0, 1800) },
           itemCount: { integerValue: String(Math.max(1, Math.min(500, payload.itemCount))) },
+          subtotalAmount: { doubleValue: Math.round(payload.subtotal * 100) / 100 },
+          deliveryFee: { doubleValue: Math.round(payload.deliveryFee * 100) / 100 },
           totalAmount: { doubleValue: Math.round(payload.total * 100) / 100 },
           currency: { stringValue: (payload.currency || "EGP").slice(0, 16) },
           status: { stringValue: "pending" }
@@ -3107,17 +3161,20 @@
         const payCat = t.categories[currentMenuData.paymentCategory] || t.categories.other_wallet;
         const payLabel = effectivePm === "wallet" ? payCat.name : t.payCashLabel;
 
-        let total = 0;
+        let subtotal = 0;
         let totalItemCount = 0;
         const itemLines = [];
         const compactParts = [];
         entries.forEach(function (e) {
           const lineTotal = e.item.discountedPrice * e.qty;
-          total += lineTotal;
+          subtotal += lineTotal;
           totalItemCount += e.qty;
           itemLines.push("• " + e.item.name + " × " + e.qty + " = " + formatPrice(lineTotal) + " " + currency);
           compactParts.push(e.item.name + " × " + e.qty);
         });
+        const configuredFee = Math.max(0, Number(currentMenuData.deliveryFee) || 0);
+        const deliveryFee = (currentOrderType === "delivery" && configuredFee > 0) ? configuredFee : 0;
+        const total = subtotal + deliveryFee;
 
         const itemsCompact = compactParts.join("، ").slice(0, 580);
         const summaryLines = [
@@ -3129,14 +3186,20 @@
         summaryLines.push("---");
         itemLines.forEach(function (l) { summaryLines.push(l); });
         summaryLines.push("---");
-        summaryLines.push((currentLang === "ar" ? "الإجمالي: " : "Total: ") + formatPrice(total) + " " + currency);
+        if (deliveryFee > 0) {
+          summaryLines.push(t.checkoutSubtotal + ": " + formatPrice(subtotal) + " " + currency);
+          summaryLines.push(t.checkoutDeliveryFee + ": " + formatPrice(deliveryFee) + " " + currency);
+        }
+        summaryLines.push((currentLang === "ar" ? "الإجمالي النهائي: " : "Total: ") + formatPrice(total) + " " + currency);
         if (notes) summaryLines.push((currentLang === "ar" ? "ملاحظات: " : "Notes: ") + notes);
         const itemsSummaryText = summaryLines.join("\n").slice(0, 1780);
 
         let qrPayload = "ORDER #" + orderId + " | " + (currentMenuData.shopName || "Menu") + " | " + modeLabel;
         qrPayload += " (" + tableAddr + ")";
         qrPayload += " | " + payLabel;
-        qrPayload += " | " + compactParts.join(", ") + " | Total: " + formatPrice(total) + " " + currency;
+        qrPayload += " | " + compactParts.join(", ");
+        if (deliveryFee > 0) qrPayload += " | Delivery: " + formatPrice(deliveryFee);
+        qrPayload += " | Total: " + formatPrice(total) + " " + currency;
         qrPayload += " | " + custName + " | " + custPhone;
 
         el.submitOrderBtn.disabled = true;
@@ -3155,6 +3218,8 @@
             itemsCompact: itemsCompact,
             itemsSummary: itemsSummaryText,
             itemCount: totalItemCount,
+            subtotal: subtotal,
+            deliveryFee: deliveryFee,
             total: total,
             currency: currency
           });
