@@ -410,16 +410,151 @@
     }
 
     .qr-drawer {
-      margin-top: 14px;
-      padding: 16px;
-      border-radius: var(--radius-lg);
-      background: var(--surface-muted);
-      border: 1px dashed var(--border-strong);
+      padding: 14px;
+      border-top: 1px solid var(--border);
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 10px;
       text-align: center;
+    }
+
+    .qr-accordion {
+      margin-top: 12px;
+      border-radius: 18px;
+      background: var(--surface-solid);
+      border: 1px solid var(--border-strong);
+      overflow: hidden;
+      width: 100%;
+      box-shadow: 0 6px 18px -12px rgba(11, 19, 43, 0.16);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .qr-accordion.open {
+      border-color: color-mix(in srgb, var(--accent) 48%, var(--border-strong));
+      box-shadow: 0 12px 26px -14px var(--accent);
+    }
+    .qr-accordion-toggle {
+      width: 100%;
+      min-height: 52px;
+      padding: 12px 16px;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      text-align: start;
+      transition: background 0.15s ease;
+    }
+    .qr-accordion.open .qr-accordion-toggle {
+      background: color-mix(in srgb, var(--accent) 7%, transparent);
+    }
+    .qr-accordion-toggle:hover { background: color-mix(in srgb, var(--accent) 8%, transparent); }
+    .qr-accordion-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+    .qr-accordion-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .qr-accordion-chevron {
+      flex-shrink: 0;
+      transition: transform 0.22s ease;
+      color: var(--accent);
+    }
+    .qr-accordion.open .qr-accordion-chevron {
+      transform: rotate(180deg);
+    }
+    .qr-accordion-body {
+      padding: 14px 16px 16px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      text-align: center;
+    }
+    .qr-showcase-toggle {
+      width: 100%;
+      min-height: 48px;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font-family: inherit;
+      padding: 4px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+    }
+    .qr-showcase.collapsed { padding-top: 10px; padding-bottom: 10px; }
+    .qr-showcase.collapsed .qr-showcase-body { display: none; }
+    .qr-showcase.collapsed .qr-accordion-chevron { transform: rotate(0deg); }
+    .qr-showcase:not(.collapsed) .qr-accordion-chevron { transform: rotate(180deg); color: var(--accent); }
+    .qr-showcase-body {
+      width: 100%;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .cash-summary-card {
+      width: 100%;
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      background: var(--surface-muted);
+      border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--border));
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .cash-summary-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .cash-summary-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .cash-summary-sub {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .order-summary-pre {
+      width: 100%;
+      margin: 0;
+      text-align: start;
+      white-space: pre-wrap;
+      font-family: inherit;
+      font-size: 0.82rem;
+      line-height: 1.6;
+      color: var(--text-muted);
     }
 
     .meta-footer {
@@ -445,38 +580,60 @@
 
     /* Culinary Digital Menu View */
     .menu-hero {
-      border-radius: 22px;
-      padding: 20px 18px;
-      background: linear-gradient(145deg, var(--accent-soft), var(--gold-soft));
-      border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+      position: relative;
+      overflow: hidden;
+      border-radius: 24px;
+      padding: 22px 18px;
+      background:
+        radial-gradient(circle at top left, color-mix(in srgb, var(--accent) 22%, transparent), transparent 58%),
+        linear-gradient(145deg, var(--accent-soft), var(--gold-soft));
+      border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
+      box-shadow: 0 18px 38px -22px color-mix(in srgb, var(--accent) 45%, transparent);
       display: flex;
       flex-direction: column;
       gap: 14px;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
     .menu-hero.midnight {
-      background: linear-gradient(145deg, #090E1A, #162033);
+      background:
+        radial-gradient(circle at top right, rgba(243, 196, 99, 0.22), transparent 55%),
+        linear-gradient(145deg, #090E1A, #162033);
       color: #F8FAFC;
-      border-color: rgba(243, 196, 99, 0.42);
+      border-color: rgba(243, 196, 99, 0.45);
     }
     .menu-hero.midnight .code-title,
     .menu-hero.midnight .menu-info-pill { color: #CBD5E1; }
     .menu-hero.midnight .menu-info-pill {
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.09);
       border-color: rgba(255, 255, 255, 0.16);
     }
     .menu-hero-top { display: flex; align-items: center; gap: 14px; }
     .menu-logo-box {
-      width: 78px;
-      height: 78px;
-      border-radius: 22px;
+      width: 82px;
+      height: 82px;
+      border-radius: 24px;
       flex-shrink: 0;
       padding: 3px;
       background: linear-gradient(135deg, var(--accent), var(--gold));
-      box-shadow: 0 12px 26px -8px rgba(11, 19, 43, 0.30);
+      box-shadow: 0 14px 28px -10px rgba(11, 19, 43, 0.34);
       overflow: hidden;
     }
-    .menu-hero-titles { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+    .menu-hero-titles { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+    .menu-stats-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .menu-stat-chip {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 10px; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 800;
+      background: color-mix(in srgb, var(--surface-solid) 86%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--border));
+      color: var(--text-muted);
+    }
+    .menu-hero.midnight .menu-stat-chip {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(243, 196, 99, 0.32);
+      color: #FDE68A;
+    }
+    .menu-stat-chip.offer { background: rgba(220, 38, 38, 0.12); color: #DC2626; border-color: rgba(220, 38, 38, 0.25); }
     .menu-contact-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .menu-info-pill {
       display: inline-flex;
@@ -494,7 +651,8 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      padding: 8px 14px;
+      min-height: 36px;
+      padding: 7px 14px;
       border-radius: 12px;
       background: var(--accent);
       color: #FFFFFF;
@@ -502,18 +660,22 @@
       font-family: "JetBrains Mono", "Cairo", sans-serif;
       font-size: 0.84rem;
       font-weight: 700;
-      box-shadow: 0 8px 18px -6px var(--accent);
+      box-shadow: 0 10px 20px -8px var(--accent);
     }
 
-    .menu-controls { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+    .menu-controls { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+    .menu-search-wrap { position: relative; display: flex; align-items: center; }
+    .menu-search-icon {
+      position: absolute; inset-inline-start: 14px; color: var(--text-soft); pointer-events: none;
+    }
     .menu-search {
       width: 100%;
-      height: 46px;
-      border-radius: 14px;
+      height: 48px;
+      border-radius: 15px;
       border: 1px solid var(--border-strong);
       background: var(--surface-solid);
       color: var(--text);
-      padding: 0 14px;
+      padding-inline: 40px 14px;
       font-family: inherit;
       font-size: 0.9rem;
       font-weight: 600;
@@ -525,10 +687,10 @@
     .section-pills::-webkit-scrollbar { display: none; }
     .sec-pill {
       flex-shrink: 0;
-      height: 36px;
-      padding: 0 14px;
+      height: 38px;
+      padding: 0 15px;
       border-radius: 999px;
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
       background: var(--surface-solid);
       color: var(--text-muted);
       font-family: inherit;
@@ -548,53 +710,63 @@
     }
     .sec-pill.offer.active { background: #DC2626; border-color: #DC2626; }
 
-    .meals-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 16px; }
+    .meals-grid { display: grid; grid-template-columns: 1fr; gap: 13px; margin-bottom: 18px; }
     @media (min-width: 580px) { .meals-grid { grid-template-columns: 1fr 1fr; } }
 
     .meal-card {
       background: var(--surface-solid);
       border: 1px solid var(--border);
-      border-radius: 20px;
+      border-radius: 22px;
       overflow: hidden;
       display: flex;
-      gap: 12px;
-      padding: 10px;
+      gap: 13px;
+      padding: 12px;
       align-items: center;
-      transition: transform 0.14s ease, border-color 0.14s ease;
+      box-shadow: 0 10px 24px -18px rgba(11, 19, 43, 0.25);
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
     }
     .meal-card.has-offer { border-color: color-mix(in srgb, var(--accent) 44%, transparent); }
-    .meal-card:hover { transform: translateY(-2px); }
+    .meal-card:hover { transform: translateY(-2px); box-shadow: 0 16px 32px -18px rgba(11, 19, 43, 0.3); }
 
     .meal-photo-box {
       position: relative;
-      width: 98px;
-      height: 98px;
-      border-radius: 15px;
-      background: var(--surface-muted);
+      width: 106px;
+      height: 106px;
+      border-radius: 17px;
+      background: linear-gradient(135deg, var(--surface-muted), var(--accent-soft));
       flex-shrink: 0;
       overflow: hidden;
       display: grid;
       place-items: center;
     }
     .meal-photo-img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .meal-photo-fallback { color: var(--accent); opacity: 0.72; }
+    .meal-photo-fallback { color: var(--accent); opacity: 0.78; }
     .discount-ribbon {
       position: absolute;
       top: 6px;
       inset-inline-start: 6px;
-      background: #DC2626;
+      background: linear-gradient(135deg, #EF4444, #B91C1C);
       color: #FFFFFF;
       font-family: "JetBrains Mono", monospace;
       font-size: 0.7rem;
       font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 8px;
+      padding: 3px 8px;
+      border-radius: 9px;
+      box-shadow: 0 4px 10px rgba(185, 28, 28, 0.4);
       direction: ltr;
     }
 
     .meal-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
-    .meal-section-tag { font-size: 0.72rem; font-weight: 800; color: var(--accent); }
-    .meal-name { margin: 0; font-size: 1rem; font-weight: 800; line-height: 1.3; color: var(--text); }
+    .meal-section-tag {
+      align-self: flex-start;
+      padding: 2px 8px;
+      border-radius: 7px;
+      background: var(--accent-soft);
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .meal-name { margin: 0; font-size: 1.02rem; font-weight: 800; line-height: 1.32; color: var(--text); }
     .meal-desc {
       margin: 0;
       font-size: 0.78rem;
@@ -605,28 +777,34 @@
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
-    .meal-prices { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
-    .price-now { font-family: "JetBrains Mono", "Cairo", sans-serif; font-size: 1.1rem; font-weight: 800; color: var(--accent); }
+    .meal-prices { display: flex; align-items: baseline; flex-wrap: wrap; gap: 7px; margin-top: 2px; }
+    .price-now { font-family: "JetBrains Mono", "Cairo", sans-serif; font-size: 1.12rem; font-weight: 800; color: var(--accent); }
     .price-old { font-family: "JetBrains Mono", "Cairo", sans-serif; font-size: 0.82rem; font-weight: 600; color: var(--text-soft); text-decoration: line-through; }
     .menu-empty { padding: 26px 16px; text-align: center; border-radius: 16px; background: var(--surface-muted); color: var(--text-soft); font-size: 0.9rem; font-weight: 700; }
 
     /* Menu Ordering & Checkout */
-    .meal-card.in-cart { border-color: var(--accent); box-shadow: 0 8px 22px -12px var(--accent); }
+    .meal-card.in-cart {
+      border-color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 4%, var(--surface-solid));
+      box-shadow: 0 12px 26px -14px var(--accent);
+    }
     .meal-bottom-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
     .meal-add-btn {
-      min-height: 36px; padding: 6px 12px; border-radius: 11px; border: none;
+      min-height: 40px; padding: 6px 14px; border-radius: 12px; border: none;
       background: var(--accent); color: var(--accent-contrast); font-family: inherit;
-      font-size: 0.8rem; font-weight: 800; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 5px; transition: transform 0.12s ease;
+      font-size: 0.82rem; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px;
+      box-shadow: 0 8px 18px -10px var(--accent);
+      transition: transform 0.12s ease;
     }
     .meal-add-btn:active { transform: scale(0.96); }
     .qty-stepper {
       display: inline-flex; align-items: center; gap: 6px;
-      background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
-      border-radius: 11px; padding: 2px 4px;
+      background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 34%, transparent);
+      border-radius: 12px; padding: 3px 5px;
     }
     .qty-btn {
-      width: 32px; height: 32px; border-radius: 8px; border: none;
+      width: 34px; height: 34px; border-radius: 9px; border: none;
       background: var(--surface-solid); color: var(--accent);
       font-size: 1.05rem; font-weight: 800; cursor: pointer;
       display: grid; place-items: center;
@@ -635,52 +813,86 @@
 
     .cart-bar {
       position: sticky; bottom: 10px; z-index: 25;
-      margin: 12px 0; padding: 12px 14px; border-radius: 18px;
-      background: #0B132B; color: #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 18px 36px -10px rgba(11, 19, 43, 0.45);
+      margin: 12px 0; padding: 13px 16px; border-radius: 20px;
+      background: rgba(11, 19, 43, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 20px 40px -10px rgba(11, 19, 43, 0.5);
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
     }
-    html[data-theme="dark"] .cart-bar { background: #1E293B; border-color: rgba(243, 196, 99, 0.3); }
+    html[data-theme="dark"] .cart-bar { background: rgba(30, 41, 59, 0.95); border-color: rgba(243, 196, 99, 0.36); }
     .cart-bar-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-    .cart-bar-total { font-family: "JetBrains Mono", "Cairo", sans-serif; font-size: 1rem; font-weight: 800; color: #F3C463; }
-    .cart-bar-sub { font-size: 0.76rem; color: #CBD5E1; font-weight: 700; }
+    .cart-bar-total { font-family: "JetBrains Mono", "Cairo", sans-serif; font-size: 1.06rem; font-weight: 800; color: #F3C463; }
+    .cart-bar-sub { font-size: 0.78rem; color: #CBD5E1; font-weight: 700; }
     .cart-bar-btn {
-      flex-shrink: 0; min-height: 44px; padding: 0 16px; border-radius: 13px; border: none;
+      flex-shrink: 0; min-height: 46px; padding: 0 18px; border-radius: 14px; border: none;
       background: var(--accent); color: #FFFFFF; font-family: inherit;
       font-size: 0.88rem; font-weight: 800; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 6px;
+      display: inline-flex; align-items: center; gap: 7px;
+      box-shadow: 0 8px 18px -6px var(--accent);
     }
 
     .order-panel { display: flex; flex-direction: column; gap: 14px; }
     .order-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .order-back-btn {
-      height: 38px; padding: 0 12px; border-radius: 11px; border: 1px solid var(--border-strong);
+      min-height: 40px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--border-strong);
       background: var(--surface-solid); color: var(--text); font-family: inherit;
-      font-size: 0.8rem; font-weight: 700; cursor: pointer;
+      font-size: 0.82rem; font-weight: 700; cursor: pointer;
     }
     .cart-items-list { display: flex; flex-direction: column; gap: 8px; }
     .cart-row {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 10px 12px; border-radius: 14px; background: var(--surface-muted); border: 1px solid var(--border);
+      padding: 10px 12px; border-radius: 15px; background: var(--surface-muted); border: 1px solid var(--border);
     }
     .cart-row-meta { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
     .cart-row-name { font-size: 0.9rem; font-weight: 800; color: var(--text); }
     .cart-row-price { font-family: "JetBrains Mono", "Cairo", sans-serif; font-size: 0.8rem; font-weight: 700; color: var(--accent); }
     .order-type-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .order-type-pill {
-      min-height: 42px; padding: 6px 8px; border-radius: 12px;
+      min-height: 44px; padding: 6px 8px; border-radius: 13px;
       border: 1px solid var(--border-strong); background: var(--surface-solid); color: var(--text-muted);
-      font-family: inherit; font-size: 0.78rem; font-weight: 700; cursor: pointer; text-align: center;
+      font-family: inherit; font-size: 0.8rem; font-weight: 700; cursor: pointer; text-align: center;
+      transition: all 0.14s ease;
     }
-    .order-type-pill.active { background: var(--accent); color: #FFFFFF; border-color: var(--accent); }
+    .order-type-pill.active {
+      background: var(--accent); color: #FFFFFF; border-color: var(--accent);
+      box-shadow: 0 8px 18px -10px var(--accent);
+    }
+    .field-group { display: flex; flex-direction: column; gap: 5px; }
+    .field-label {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .field-req-star { color: var(--danger); font-weight: 900; }
     .order-input {
-      width: 100%; min-height: 46px; border-radius: 13px; border: 1px solid var(--border-strong);
-      background: var(--surface-solid); color: var(--text); padding: 10px 13px;
+      width: 100%; min-height: 48px; border-radius: 14px; border: 1.5px solid var(--border-strong);
+      background: var(--surface-solid); color: var(--text); padding: 10px 14px;
       font-family: inherit; font-size: 0.9rem; font-weight: 600; outline: none;
+      transition: border-color 0.14s ease, box-shadow 0.14s ease;
     }
     .order-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
-    textarea.order-input { min-height: 74px; resize: vertical; }
+    .order-input.invalid {
+      border-color: var(--danger);
+      background: color-mix(in srgb, var(--danger) 5%, var(--surface-solid));
+      box-shadow: 0 0 0 3px var(--danger-soft);
+    }
+    textarea.order-input { min-height: 76px; resize: vertical; }
+    .checkout-error-box {
+      padding: 11px 14px;
+      border-radius: 13px;
+      background: var(--danger-soft);
+      border: 1px solid color-mix(in srgb, var(--danger) 36%, transparent);
+      color: var(--danger);
+      font-size: 0.84rem;
+      font-weight: 800;
+      text-align: start;
+    }
     .btn-whatsapp {
       background: linear-gradient(135deg, #16A34A, #15803D);
       color: #FFFFFF; box-shadow: 0 12px 24px -10px rgba(22, 163, 74, 0.6);
@@ -859,38 +1071,47 @@
           </div>
         </div>
 
-        <div id="qrShowcase" class="qr-showcase hidden">
-          <div class="qr-showcase-head">
+        <div id="qrShowcase" class="qr-showcase collapsed hidden">
+          <button type="button" class="qr-showcase-toggle" id="qrShowcaseToggleBtn" aria-expanded="false">
             <span class="qr-showcase-title">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect>
-                <rect x="3" y="14" width="7" height="7" rx="1"></rect><path d="M14 14h3v3h-3zM20 14v3M14 20h7"></path>
-              </svg>
+              <span class="qr-accordion-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                  <rect x="3" y="14" width="7" height="7" rx="1"></rect><path d="M14 14h3v3h-3zM20 14v3M14 20h7"></path>
+                </svg>
+              </span>
               <span id="qrShowcaseTitle">الباركود الأصلي بنفس الشكل واللون</span>
             </span>
-            <span class="qr-style-pill">
-              <span class="swatch-dot" id="qrFgSwatch"></span>
-              <span id="qrStyleLabelEl">كلاسيكي</span>
+            <span style="display:inline-flex;align-items:center;gap:8px;">
+              <span class="qr-style-pill">
+                <span class="swatch-dot" id="qrFgSwatch"></span>
+                <span id="qrStyleLabelEl">كلاسيكي</span>
+              </span>
+              <svg class="qr-accordion-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
             </span>
-          </div>
-          <div class="qr-canvas-frame">
-            <canvas id="styledQrCanvas" class="styled-qr-canvas" width="760" height="760"></canvas>
-          </div>
-          <span class="hint-note" id="qrCaption">يعرض هذا الباركود بنفس الألوان والتصميم والإطار المُعد في التطبيق</span>
-          <div class="qr-showcase-actions">
-            <button type="button" class="btn btn-secondary btn-compact" id="downloadQrBtn">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-              <span id="downloadQrText">حفظ الصورة PNG</span>
-            </button>
-            <button type="button" class="btn btn-secondary btn-compact" id="shareQrImgBtn">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle>
-                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
-              </svg>
-              <span id="shareQrImgText">مشاركة الباركود</span>
-            </button>
+          </button>
+          <div class="qr-showcase-body">
+            <div class="qr-canvas-frame">
+              <canvas id="styledQrCanvas" class="styled-qr-canvas" width="760" height="760"></canvas>
+            </div>
+            <span class="hint-note" id="qrCaption">يعرض هذا الباركود بنفس الألوان والتصميم والإطار المُعد في التطبيق</span>
+            <div class="qr-showcase-actions">
+              <button type="button" class="btn btn-secondary btn-compact" id="downloadQrBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span id="downloadQrText">حفظ الصورة PNG</span>
+              </button>
+              <button type="button" class="btn btn-secondary btn-compact" id="shareQrImgBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle>
+                  <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                </svg>
+                <span id="shareQrImgText">مشاركة الباركود</span>
+              </button>
+            </div>
           </div>
         </div>
 
@@ -917,6 +1138,7 @@
               <p class="code-title" id="menuTitleEl"></p>
             </div>
           </div>
+          <div class="menu-stats-row" id="menuHeroStats"></div>
           <div class="menu-contact-row">
             <a id="menuPhoneBtn" class="menu-call-pill hidden" href="#">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -935,7 +1157,12 @@
 
         <div id="menuBrowsePanel">
           <div class="menu-controls">
-            <input id="menuSearchInput" class="menu-search" type="search" autocomplete="off" placeholder="ابحث عن وجبة أو مشروب..." />
+            <div class="menu-search-wrap">
+              <svg class="menu-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input id="menuSearchInput" class="menu-search" type="search" autocomplete="off" placeholder="ابحث عن وجبة أو مشروب..." />
+            </div>
             <div class="section-pills" id="menuSectionPills"></div>
           </div>
 
@@ -960,16 +1187,35 @@
             </button>
           </div>
 
-          <div class="btn-row" style="margin-top:8px;">
+          <div style="margin-top:10px;">
             <button type="button" class="btn btn-secondary" id="menuShareBtn"><span id="menuShareText">مشاركة المنيو</span></button>
-            <button type="button" class="btn btn-secondary hidden" id="menuToggleQrBtn"><span id="menuToggleQrText">عرض QR المنيو</span></button>
           </div>
 
-          <div id="menuQrDrawer" class="qr-drawer hidden">
-            <div class="qr-canvas-frame">
-              <canvas id="menuStyledQrCanvas" class="styled-qr-canvas" width="760" height="760"></canvas>
+          <div id="menuOrigQrAccordion" class="qr-accordion hidden">
+            <button type="button" class="qr-accordion-toggle" id="menuOrigQrToggleBtn" aria-expanded="false">
+              <span class="qr-accordion-left">
+                <span class="qr-accordion-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect>
+                    <path d="M14 14h3v3h-3z"></path><path d="M17 17h4v4h-4z"></path>
+                  </svg>
+                </span>
+                <span id="menuToggleQrText">باركود المنيو الأصلي للمحل</span>
+              </span>
+              <svg class="qr-accordion-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div id="menuQrDrawer" class="qr-accordion-body hidden">
+              <div class="qr-canvas-frame">
+                <canvas id="menuStyledQrCanvas" class="styled-qr-canvas" width="760" height="760"></canvas>
+              </div>
+              <span class="hint-note" id="menuQrCaption">امسح هذا الرمز من أي هاتف لفتح المنيو فورًا</span>
+              <div class="qr-showcase-actions">
+                <button type="button" class="btn btn-secondary btn-compact" id="downloadBrowseMenuQrBtn"><span id="downloadBrowseMenuQrText">حفظ باركود المنيو</span></button>
+                <button type="button" class="btn btn-secondary btn-compact" id="shareBrowseMenuQrBtn"><span id="shareBrowseMenuQrText">مشاركة باركود المنيو</span></button>
+              </div>
             </div>
-            <span class="hint-note" id="menuQrCaption">امسح هذا الرمز من أي هاتف لفتح المنيو فورًا</span>
           </div>
         </div>
 
@@ -984,10 +1230,30 @@
             <button type="button" class="order-type-pill" data-otype="takeaway" id="otypeTakeaway">تيك أواي</button>
             <button type="button" class="order-type-pill" data-otype="delivery" id="otypeDelivery">دليفري</button>
           </div>
-          <input id="orderNameInput" class="order-input" type="text" placeholder="اسم العميل (اختياري)" maxlength="80" />
-          <input id="orderTableInput" class="order-input" type="text" placeholder="رقم الطاولة أو العنوان" maxlength="160" />
-          <input id="orderCustomerPhoneInput" class="order-input" type="tel" inputmode="tel" placeholder="رقم هاتفك للتواصل (اختياري)" maxlength="30" />
-          <textarea id="orderNotesInput" class="order-input" placeholder="ملاحظات إضافية على الطلب (اختياري)" maxlength="240"></textarea>
+          <div id="checkoutPayMethodWrap" class="hidden" style="display:flex;flex-direction:column;gap:6px;">
+            <span class="amount-label" id="checkoutPayMethodLabel">طريقة الدفع</span>
+            <div class="order-type-row" style="grid-template-columns:1fr 1fr;">
+              <button type="button" class="order-type-pill active" data-pm="cash" id="pmCashBtn">كاش (عند الاستلام / الكاشير)</button>
+              <button type="button" class="order-type-pill" data-pm="wallet" id="pmWalletBtn">دفع إلكتروني / محفظة</button>
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="orderNameInput"><span id="orderNameLabelEl">الاسم الكامل</span><span class="field-req-star">*</span></label>
+            <input id="orderNameInput" class="order-input" type="text" required placeholder="أدخل الاسم بالكامل (مطلوب)" maxlength="80" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="orderTableInput"><span id="orderAddressLabelEl">العنوان بالتفصيل / رقم الطاولة</span><span class="field-req-star">*</span></label>
+            <input id="orderTableInput" class="order-input" type="text" required placeholder="العنوان بالتفصيل أو رقم الطاولة (مطلوب)" maxlength="160" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="orderCustomerPhoneInput"><span id="orderPhoneLabelEl">رقم الهاتف للتواصل</span><span class="field-req-star">*</span></label>
+            <input id="orderCustomerPhoneInput" class="order-input" type="tel" inputmode="tel" required placeholder="أدخل رقم الهاتف للتواصل (مطلوب)" maxlength="30" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="orderNotesInput"><span id="orderNotesLabelEl">ملاحظات على الطلب (اختياري)</span></label>
+            <textarea id="orderNotesInput" class="order-input" placeholder="ملاحظات إضافية على الطلب (اختياري)" maxlength="240"></textarea>
+          </div>
+          <div id="checkoutErrorBox" class="checkout-error-box hidden" role="alert"></div>
           <div class="amount-box" style="margin-bottom:0;">
             <span class="amount-label" id="checkoutTotalLabel">الإجمالي النهائي</span>
             <span class="amount-value" id="checkoutTotalValue"></span>
@@ -1006,56 +1272,129 @@
             <span class="amount-value" id="confirmedOrderTotalEl"></span>
           </div>
 
-          <div class="qr-showcase" style="margin-top:0;">
-            <div class="qr-showcase-head">
-              <span class="qr-showcase-title" id="orderQrBoxTitle">باركود طلبك (للعميل)</span>
-              <span class="qr-style-pill"><span class="swatch-dot" id="orderQrSwatch"></span><span id="orderQrStyleText"></span></span>
-            </div>
-            <div class="qr-canvas-frame">
-              <canvas id="orderStyledQrCanvas" class="styled-qr-canvas" width="760" height="760"></canvas>
-            </div>
-            <span class="hint-note" id="orderQrCaption">أبرز هذا الباركود للكاشير أو النادل لتنفيذ الطلب فورًا</span>
-            <div class="qr-showcase-actions">
-              <button type="button" class="btn btn-secondary btn-compact" id="downloadOrderQrBtn"><span id="downloadOrderQrText">حفظ باركود الطلب</span></button>
-              <button type="button" class="btn btn-secondary btn-compact" id="shareOrderQrBtn"><span id="shareOrderQrText">مشاركة باركود الطلب</span></button>
-            </div>
-          </div>
-
-          <div id="merchantPaymentQrBox" class="qr-showcase hidden" style="margin-top:0;">
-            <div class="qr-showcase-head">
-              <span class="qr-showcase-title" id="merchantPayTitleEl">باركود الدفع الأصلي للمحل</span>
-              <span class="qr-style-pill"><span class="swatch-dot" id="merchantPaySwatch"></span><span id="merchantPayCatText"></span></span>
-            </div>
-            <div class="qr-canvas-frame">
-              <canvas id="merchantPaymentQrCanvas" class="styled-qr-canvas" width="760" height="760"></canvas>
-            </div>
-            <div class="payload-card" style="width:100%;margin-bottom:0;text-align:start;">
-              <div class="payload-head">
-                <span class="payload-label" id="merchantPayLabelEl">بيانات الدفع / المحفظة</span>
-                <button type="button" class="copy-mini" id="copyMerchantPayBtn"><span id="copyMerchantPayText">نسخ</span></button>
+          <!-- 1) Title-only by default: tap arrow to drop down Customer Order QR -->
+          <div id="orderQrAccordion" class="qr-accordion" style="margin-top:0;">
+            <button type="button" class="qr-accordion-toggle" id="orderQrToggleBtn" aria-expanded="false">
+              <span class="qr-accordion-left">
+                <span class="qr-accordion-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect>
+                    <path d="M14 14h3v3h-3z"></path><path d="M17 17h4v4h-4z"></path>
+                  </svg>
+                </span>
+                <span id="orderQrBoxTitle">باركود طلبك (للعميل)</span>
+                <span class="qr-style-pill"><span class="swatch-dot" id="orderQrSwatch"></span><span id="orderQrStyleText"></span></span>
+              </span>
+              <svg class="qr-accordion-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div id="orderQrAccordionBody" class="qr-accordion-body hidden">
+              <div class="qr-canvas-frame">
+                <canvas id="orderStyledQrCanvas" class="styled-qr-canvas" width="760" height="760"></canvas>
               </div>
-              <p class="payload-value ltr" id="merchantPayTargetEl"></p>
-            </div>
-            <a id="merchantPayActionBtn" class="btn btn-primary hidden" href="#">
-              <span id="merchantPayActionText"></span>
-            </a>
-            <div class="qr-showcase-actions">
-              <button type="button" class="btn btn-secondary btn-compact" id="downloadMerchantPayQrBtn"><span id="downloadMerchantPayQrText">حفظ باركود الدفع</span></button>
-              <button type="button" class="btn btn-secondary btn-compact" id="shareMerchantPayQrBtn"><span id="shareMerchantPayQrText">مشاركة باركود الدفع</span></button>
+              <span class="hint-note" id="orderQrCaption">أبرز هذا الباركود للكاشير أو النادل لتنفيذ الطلب فورًا</span>
+              <div class="qr-showcase-actions">
+                <button type="button" class="btn btn-secondary btn-compact" id="downloadOrderQrBtn"><span id="downloadOrderQrText">حفظ باركود الطلب</span></button>
+                <button type="button" class="btn btn-secondary btn-compact" id="shareOrderQrBtn"><span id="shareOrderQrText">مشاركة باركود الطلب</span></button>
+              </div>
             </div>
           </div>
 
-          <div id="merchantOrigMenuQrBox" class="qr-showcase hidden" style="margin-top:0;">
-            <div class="qr-showcase-head">
-              <span class="qr-showcase-title" id="merchantOrigMenuTitleEl">باركود المنيو الأصلي</span>
-              <span class="qr-style-pill"><span class="swatch-dot" id="merchantOrigMenuSwatch"></span><span id="merchantOrigMenuStyleText"></span></span>
+          <!-- 2) Cash & Payment Summary -->
+          <div id="cashPaymentBox" class="cash-summary-card">
+            <div class="cash-summary-row">
+              <div style="display:flex;flex-direction:column;gap:2px;">
+                <span class="cash-summary-title" id="cashSummaryTitleEl">الكاش والمبلغ المطلوب</span>
+                <span class="cash-summary-sub" id="cashSummaryModeEl">كاش (عند الكاشير / الاستلام)</span>
+              </div>
+              <span class="amount-value" id="cashSummaryTotalEl"></span>
             </div>
-            <div class="qr-canvas-frame">
-              <canvas id="merchantOrigMenuQrCanvas" class="styled-qr-canvas" width="760" height="760"></canvas>
+          </div>
+
+          <!-- 3) Title-only by default: tap arrow to drop down Merchant Original Payment QR -->
+          <div id="merchantPayAccordion" class="qr-accordion hidden" style="margin-top:0;">
+            <button type="button" class="qr-accordion-toggle" id="merchantPayToggleBtn" aria-expanded="false">
+              <span class="qr-accordion-left">
+                <span class="qr-accordion-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line>
+                  </svg>
+                </span>
+                <span id="merchantPayAccordionTitleEl">باركود الدفع الأصلي للمحل</span>
+                <span class="qr-style-pill"><span class="swatch-dot" id="merchantPaySwatch"></span><span id="merchantPayCatText"></span></span>
+              </span>
+              <svg class="qr-accordion-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div id="merchantPayAccordionBody" class="qr-accordion-body hidden">
+              <div class="qr-canvas-frame">
+                <canvas id="merchantPaymentQrCanvas" class="styled-qr-canvas" width="760" height="760"></canvas>
+              </div>
+              <div class="payload-card" style="width:100%;margin-bottom:0;text-align:start;">
+                <div class="payload-head">
+                  <span class="payload-label" id="merchantPayLabelEl">بيانات الدفع / المحفظة</span>
+                  <button type="button" class="copy-mini" id="copyMerchantPayBtn"><span id="copyMerchantPayText">نسخ</span></button>
+                </div>
+                <p class="payload-value ltr" id="merchantPayTargetEl"></p>
+              </div>
+              <a id="merchantPayActionBtn" class="btn btn-primary hidden" href="#">
+                <span id="merchantPayActionText"></span>
+              </a>
+              <div class="qr-showcase-actions">
+                <button type="button" class="btn btn-secondary btn-compact" id="downloadMerchantPayQrBtn"><span id="downloadMerchantPayQrText">حفظ باركود الدفع</span></button>
+                <button type="button" class="btn btn-secondary btn-compact" id="shareMerchantPayQrBtn"><span id="shareMerchantPayQrText">مشاركة باركود الدفع</span></button>
+              </div>
             </div>
-            <div class="qr-showcase-actions">
-              <button type="button" class="btn btn-secondary btn-compact" id="downloadOrigMenuQrBtn"><span id="downloadOrigMenuQrText">حفظ باركود المنيو</span></button>
-              <button type="button" class="btn btn-secondary btn-compact" id="shareOrigMenuQrBtn"><span id="shareOrigMenuQrText">مشاركة باركود المنيو</span></button>
+          </div>
+
+          <!-- 4) Title-only by default: tap arrow to drop down Merchant Original Menu QR -->
+          <div id="merchantOrigMenuAccordion" class="qr-accordion hidden" style="margin-top:0;">
+            <button type="button" class="qr-accordion-toggle" id="merchantOrigMenuToggleBtn" aria-expanded="false">
+              <span class="qr-accordion-left">
+                <span class="qr-accordion-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect>
+                    <path d="M14 14h3v3h-3z"></path><path d="M17 17h4v4h-4z"></path>
+                  </svg>
+                </span>
+                <span id="merchantOrigMenuTitleEl">باركود المنيو الأصلي للمحل</span>
+                <span class="qr-style-pill"><span class="swatch-dot" id="merchantOrigMenuSwatch"></span><span id="merchantOrigMenuStyleText"></span></span>
+              </span>
+              <svg class="qr-accordion-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div id="merchantOrigMenuBody" class="qr-accordion-body hidden">
+              <div class="qr-canvas-frame">
+                <canvas id="merchantOrigMenuQrCanvas" class="styled-qr-canvas" width="760" height="760"></canvas>
+              </div>
+              <div class="qr-showcase-actions">
+                <button type="button" class="btn btn-secondary btn-compact" id="downloadOrigMenuQrBtn"><span id="downloadOrigMenuQrText">حفظ باركود المنيو</span></button>
+                <button type="button" class="btn btn-secondary btn-compact" id="shareOrigMenuQrBtn"><span id="shareOrigMenuQrText">مشاركة باركود المنيو</span></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5) Title-only by default: tap arrow to drop down Order Items -->
+          <div id="orderItemsAccordion" class="qr-accordion" style="margin-top:0;">
+            <button type="button" class="qr-accordion-toggle" id="orderItemsToggleBtn" aria-expanded="false">
+              <span class="qr-accordion-left">
+                <span class="qr-accordion-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line>
+                  </svg>
+                </span>
+                <span id="orderItemsAccordionTitleEl">تفاصيل الأصناف المطلوبة</span>
+              </span>
+              <svg class="qr-accordion-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div id="orderItemsAccordionBody" class="qr-accordion-body hidden">
+              <pre id="orderSummaryPreEl" class="order-summary-pre"></pre>
             </div>
           </div>
 
@@ -1127,13 +1466,17 @@
           menuAll: "الكل", menuOffers: "عروض وخصومات", menuEmpty: "لا توجد وجبات مطابقة حاليًا",
           menuItemsError: "تعذر تحميل منتجات المنيو حاليًا. اضغط إعادة المحاولة.",
           menuItemsRetry: "إعادة تحميل المنتجات",
-          menuShare: "مشاركة المنيو", menuShowQr: "عرض QR المنيو", menuHideQr: "إخفاء QR المنيو",
+          menuShare: "مشاركة المنيو", menuShowQr: "باركود المنيو الأصلي للمحل", menuHideQr: "باركود المنيو الأصلي للمحل",
           menuQrCaption: "امسح هذا الرمز من أي هاتف لفتح المنيو فورًا",
           addToOrder: "أضف للطلب", checkoutBtn: "إتمام الطلب", itemsCountSuffix: "أصناف", savedPrefix: "وفّرت ",
           checkoutTitle: "مراجعة وتأكيد الطلب", backToMenu: "العودة للمنيو",
           otypeDineIn: "داخل المطعم", otypeTakeaway: "تيك أواي", otypeDelivery: "دليفري",
-          orderNamePh: "اسم العميل (اختياري)", orderTablePh: "رقم الطاولة أو العنوان",
-          orderPhonePh: "رقم هاتفك للتواصل (اختياري)", orderNotesPh: "ملاحظات على الطلب (اختياري)",
+          payMethodLabel: "طريقة الدفع", payCashLabel: "كاش (عند الكاشير / الاستلام)", cashSummaryTitle: "الكاش والمبلغ المطلوب",
+          orderNameLabel: "الاسم الكامل", orderAddressLabel: "العنوان بالتفصيل / رقم الطاولة", orderPhoneLabel: "رقم الهاتف للتواصل", orderNotesLabel: "ملاحظات على الطلب (اختياري)",
+          orderNamePh: "أدخل الاسم بالكامل (مطلوب)", orderTablePh: "العنوان بالتفصيل أو رقم الطاولة (مطلوب)",
+          orderPhonePh: "أدخل رقم الهاتف للتواصل (مطلوب)", orderNotesPh: "ملاحظات إضافية على الطلب (اختياري)",
+          checkoutRequiredError: "يرجى إدخال الاسم والعنوان ورقم الهاتف بشكل صحيح لإتمام الطلب.",
+          menuDishesCount: "أصناف متاحة", menuOffersCount: "عروض نشطة",
           checkoutTotal: "الإجمالي النهائي", submitOrder: "تأكيد الطلب وعرض الباركود",
           confirmedTitle: "تم تجهيز طلبك بنجاح",
           orderQrBoxTitle: "باركود طلبك (للعميل)",
@@ -1142,6 +1485,7 @@
           merchantPayTitle: "باركود الدفع الأصلي للمحل", merchantPayLabel: "بيانات الدفع / المحفظة",
           downloadPayQr: "حفظ باركود الدفع", sharePayQr: "مشاركة باركود الدفع",
           merchantOrigMenuTitle: "باركود المنيو الأصلي للمحل",
+          orderItemsTitle: "تفاصيل الأصناف المطلوبة",
           downloadMenuQr: "حفظ باركود المنيو", shareMenuQr: "مشاركة باركود المنيو",
           sendWhatsapp: "إرسال الطلب عبر واتساب", copyOrderSummary: "نسخ تفاصيل الطلب",
           newOrderBack: "طلب جديد من المنيو",
@@ -1186,13 +1530,17 @@
           menuAll: "All", menuOffers: "Hot Offers", menuEmpty: "No matching meals found",
           menuItemsError: "Unable to load menu items right now. Please tap retry.",
           menuItemsRetry: "Reload Products",
-          menuShare: "Share Menu", menuShowQr: "Show Menu QR", menuHideQr: "Hide Menu QR",
+          menuShare: "Share Menu", menuShowQr: "Shop Original Menu QR", menuHideQr: "Shop Original Menu QR",
           menuQrCaption: "Scan from any phone to open this menu instantly",
           addToOrder: "Add", checkoutBtn: "Checkout", itemsCountSuffix: "items", savedPrefix: "Saved ",
           checkoutTitle: "Review & Place Order", backToMenu: "Back to Menu",
           otypeDineIn: "Dine-in", otypeTakeaway: "Takeaway", otypeDelivery: "Delivery",
-          orderNamePh: "Your Name (optional)", orderTablePh: "Table # or Delivery Address",
-          orderPhonePh: "Your Phone (optional)", orderNotesPh: "Order Notes (optional)",
+          payMethodLabel: "Payment Method", payCashLabel: "Cash (Cashier / On Delivery)", cashSummaryTitle: "Cash & Amount Due",
+          orderNameLabel: "Full Name", orderAddressLabel: "Delivery Address / Table #", orderPhoneLabel: "Phone Number", orderNotesLabel: "Order Notes (optional)",
+          orderNamePh: "Enter your full name (required)", orderTablePh: "Full address or table number (required)",
+          orderPhonePh: "Enter your phone number (required)", orderNotesPh: "Extra notes (optional)",
+          checkoutRequiredError: "Please enter valid Name, Address/Table, and Phone Number to place your order.",
+          menuDishesCount: "Dishes", menuOffersCount: "Active Offers",
           checkoutTotal: "Order Total", submitOrder: "Place Order & Show Barcode",
           confirmedTitle: "Your Order Is Ready",
           orderQrBoxTitle: "Customer Order QR Code",
@@ -1200,7 +1548,8 @@
           downloadOrderQr: "Save Order QR", shareOrderQr: "Share Order QR",
           merchantPayTitle: "Merchant Original Payment QR", merchantPayLabel: "Wallet / Payment Data",
           downloadPayQr: "Save Payment QR", sharePayQr: "Share Payment QR",
-          merchantOrigMenuTitle: "Merchant Original Menu QR",
+          merchantOrigMenuTitle: "Shop Original Menu QR",
+          orderItemsTitle: "Order Items Summary",
           downloadMenuQr: "Save Menu QR", shareMenuQr: "Share Menu QR",
           sendWhatsapp: "Send Order via WhatsApp", copyOrderSummary: "Copy Order Details",
           newOrderBack: "New Order from Menu",
@@ -1237,13 +1586,13 @@
         payloadValueEl: $("payloadValueEl"), hintNoteEl: $("hintNoteEl"), primaryActionBtn: $("primaryActionBtn"),
         primaryActionIcon: $("primaryActionIcon"), primaryActionText: $("primaryActionText"),
         copyMainBtn: $("copyMainBtn"), copyMainText: $("copyMainText"), shareBtn: $("shareBtn"), shareText: $("shareText"),
-        qrShowcase: $("qrShowcase"), qrShowcaseTitle: $("qrShowcaseTitle"), qrFgSwatch: $("qrFgSwatch"), qrStyleLabelEl: $("qrStyleLabelEl"),
+        qrShowcase: $("qrShowcase"), qrShowcaseToggleBtn: $("qrShowcaseToggleBtn"), qrShowcaseTitle: $("qrShowcaseTitle"), qrFgSwatch: $("qrFgSwatch"), qrStyleLabelEl: $("qrStyleLabelEl"),
         styledQrCanvas: $("styledQrCanvas"), qrCaption: $("qrCaption"),
         downloadQrBtn: $("downloadQrBtn"), downloadQrText: $("downloadQrText"),
         shareQrImgBtn: $("shareQrImgBtn"), shareQrImgText: $("shareQrImgText"),
         updatedAtEl: $("updatedAtEl"), codeIdPill: $("codeIdPill"),
         menuView: $("menuView"), menuHeroEl: $("menuHeroEl"), menuLogoImg: $("menuLogoImg"), menuLogoFallback: $("menuLogoFallback"),
-        menuVerifiedText: $("menuVerifiedText"), menuShopNameEl: $("menuShopNameEl"), menuTitleEl: $("menuTitleEl"),
+        menuVerifiedText: $("menuVerifiedText"), menuShopNameEl: $("menuShopNameEl"), menuTitleEl: $("menuTitleEl"), menuHeroStats: $("menuHeroStats"),
         menuPhoneBtn: $("menuPhoneBtn"), menuPhoneText: $("menuPhoneText"), menuAddressPill: $("menuAddressPill"), menuAddressText: $("menuAddressText"),
         menuBrowsePanel: $("menuBrowsePanel"), menuCheckoutPanel: $("menuCheckoutPanel"), menuOrderConfirmedPanel: $("menuOrderConfirmedPanel"),
         menuSearchInput: $("menuSearchInput"), menuSectionPills: $("menuSectionPills"),
@@ -1252,29 +1601,43 @@
         menuCartBar: $("menuCartBar"), cartBarTotalEl: $("cartBarTotalEl"), cartBarSubEl: $("cartBarSubEl"),
         openCheckoutBtn: $("openCheckoutBtn"), openCheckoutText: $("openCheckoutText"),
         menuShareBtn: $("menuShareBtn"), menuShareText: $("menuShareText"),
-        menuToggleQrBtn: $("menuToggleQrBtn"), menuToggleQrText: $("menuToggleQrText"), menuQrDrawer: $("menuQrDrawer"),
-        menuStyledQrCanvas: $("menuStyledQrCanvas"), menuQrCaption: $("menuQrCaption"), menuUpdatedAtEl: $("menuUpdatedAtEl"), menuCodeIdPill: $("menuCodeIdPill"),
+        menuOrigQrAccordion: $("menuOrigQrAccordion"), menuOrigQrToggleBtn: $("menuOrigQrToggleBtn"),
+        menuToggleQrText: $("menuToggleQrText"), menuQrDrawer: $("menuQrDrawer"),
+        menuStyledQrCanvas: $("menuStyledQrCanvas"), menuQrCaption: $("menuQrCaption"),
+        downloadBrowseMenuQrBtn: $("downloadBrowseMenuQrBtn"), downloadBrowseMenuQrText: $("downloadBrowseMenuQrText"),
+        shareBrowseMenuQrBtn: $("shareBrowseMenuQrBtn"), shareBrowseMenuQrText: $("shareBrowseMenuQrText"),
+        menuUpdatedAtEl: $("menuUpdatedAtEl"), menuCodeIdPill: $("menuCodeIdPill"),
         checkoutTitleEl: $("checkoutTitleEl"), checkoutBackBtn: $("checkoutBackBtn"), checkoutItemsList: $("checkoutItemsList"),
         otypeDineIn: $("otypeDineIn"), otypeTakeaway: $("otypeTakeaway"), otypeDelivery: $("otypeDelivery"),
+        checkoutPayMethodWrap: $("checkoutPayMethodWrap"), checkoutPayMethodLabel: $("checkoutPayMethodLabel"),
+        pmCashBtn: $("pmCashBtn"), pmWalletBtn: $("pmWalletBtn"),
+        orderNameLabelEl: $("orderNameLabelEl"), orderAddressLabelEl: $("orderAddressLabelEl"), orderPhoneLabelEl: $("orderPhoneLabelEl"), orderNotesLabelEl: $("orderNotesLabelEl"),
         orderNameInput: $("orderNameInput"), orderTableInput: $("orderTableInput"), orderCustomerPhoneInput: $("orderCustomerPhoneInput"), orderNotesInput: $("orderNotesInput"),
+        checkoutErrorBox: $("checkoutErrorBox"),
         checkoutTotalLabel: $("checkoutTotalLabel"), checkoutTotalValue: $("checkoutTotalValue"),
         submitOrderBtn: $("submitOrderBtn"), submitOrderText: $("submitOrderText"),
         confirmedOrderTitleEl: $("confirmedOrderTitleEl"), confirmedOrderIdPill: $("confirmedOrderIdPill"), confirmedOrderTotalEl: $("confirmedOrderTotalEl"),
+        orderQrAccordion: $("orderQrAccordion"), orderQrToggleBtn: $("orderQrToggleBtn"), orderQrAccordionBody: $("orderQrAccordionBody"),
         orderQrBoxTitle: $("orderQrBoxTitle"), orderQrSwatch: $("orderQrSwatch"), orderQrStyleText: $("orderQrStyleText"),
         orderStyledQrCanvas: $("orderStyledQrCanvas"), orderQrCaption: $("orderQrCaption"),
         downloadOrderQrBtn: $("downloadOrderQrBtn"), downloadOrderQrText: $("downloadOrderQrText"),
         shareOrderQrBtn: $("shareOrderQrBtn"), shareOrderQrText: $("shareOrderQrText"),
-        merchantPaymentQrBox: $("merchantPaymentQrBox"), merchantPayTitleEl: $("merchantPayTitleEl"), merchantPaySwatch: $("merchantPaySwatch"), merchantPayCatText: $("merchantPayCatText"),
+        cashPaymentBox: $("cashPaymentBox"), cashSummaryTitleEl: $("cashSummaryTitleEl"), cashSummaryModeEl: $("cashSummaryModeEl"), cashSummaryTotalEl: $("cashSummaryTotalEl"),
+        merchantPaySwatch: $("merchantPaySwatch"), merchantPayCatText: $("merchantPayCatText"),
         merchantPaymentQrCanvas: $("merchantPaymentQrCanvas"), merchantPayLabelEl: $("merchantPayLabelEl"),
         copyMerchantPayBtn: $("copyMerchantPayBtn"), copyMerchantPayText: $("copyMerchantPayText"), merchantPayTargetEl: $("merchantPayTargetEl"),
         merchantPayActionBtn: $("merchantPayActionBtn"), merchantPayActionText: $("merchantPayActionText"),
         downloadMerchantPayQrBtn: $("downloadMerchantPayQrBtn"), downloadMerchantPayQrText: $("downloadMerchantPayQrText"),
         shareMerchantPayQrBtn: $("shareMerchantPayQrBtn"), shareMerchantPayQrText: $("shareMerchantPayQrText"),
-        merchantOrigMenuQrBox: $("merchantOrigMenuQrBox"), merchantOrigMenuTitleEl: $("merchantOrigMenuTitleEl"),
-        merchantOrigMenuSwatch: $("merchantOrigMenuSwatch"), merchantOrigMenuStyleText: $("merchantOrigMenuStyleText"),
-        merchantOrigMenuQrCanvas: $("merchantOrigMenuQrCanvas"),
+        merchantPayAccordion: $("merchantPayAccordion"), merchantPayToggleBtn: $("merchantPayToggleBtn"),
+        merchantPayAccordionTitleEl: $("merchantPayAccordionTitleEl"), merchantPayAccordionBody: $("merchantPayAccordionBody"),
+        merchantOrigMenuAccordion: $("merchantOrigMenuAccordion"), merchantOrigMenuToggleBtn: $("merchantOrigMenuToggleBtn"),
+        merchantOrigMenuTitleEl: $("merchantOrigMenuTitleEl"), merchantOrigMenuSwatch: $("merchantOrigMenuSwatch"), merchantOrigMenuStyleText: $("merchantOrigMenuStyleText"),
+        merchantOrigMenuBody: $("merchantOrigMenuBody"), merchantOrigMenuQrCanvas: $("merchantOrigMenuQrCanvas"),
         downloadOrigMenuQrBtn: $("downloadOrigMenuQrBtn"), downloadOrigMenuQrText: $("downloadOrigMenuQrText"),
         shareOrigMenuQrBtn: $("shareOrigMenuQrBtn"), shareOrigMenuQrText: $("shareOrigMenuQrText"),
+        orderItemsAccordion: $("orderItemsAccordion"), orderItemsToggleBtn: $("orderItemsToggleBtn"),
+        orderItemsAccordionTitleEl: $("orderItemsAccordionTitleEl"), orderItemsAccordionBody: $("orderItemsAccordionBody"), orderSummaryPreEl: $("orderSummaryPreEl"),
         sendOrderWhatsappBtn: $("sendOrderWhatsappBtn"), sendOrderWhatsappText: $("sendOrderWhatsappText"),
         copyOrderSummaryBtn: $("copyOrderSummaryBtn"), copyOrderSummaryText: $("copyOrderSummaryText"),
         newOrderBackBtn: $("newOrderBackBtn"), newOrderBackText: $("newOrderBackText"),
@@ -1285,8 +1648,8 @@
       let currentTheme = localStorage.getItem("bp_theme") || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
       let currentRecord = null, currentMenuData = null, currentMenuItems = [], currentMenuItemsError = false, currentMenuQrStyle = null;
       let menuActiveSection = "__ALL__", menuSearchTerm = "", currentCodeId = "", currentCopyValue = "", currentShareUrl = "";
-      let menuQrVisible = false, toastTimer = null;
-      let cartQuantities = {}, menuStage = "browse", currentOrderType = "dine_in", confirmedOrder = null;
+      let menuQrVisible = false, orderQrOpen = false, origMenuConfirmedOpen = false, payAccordionOpen = false, orderItemsOpen = false, toastTimer = null;
+      let cartQuantities = {}, menuStage = "browse", currentOrderType = "dine_in", currentPaymentMethod = "cash", confirmedOrder = null;
 
       function applyTheme(theme) {
         currentTheme = theme === "dark" ? "dark" : "light";
@@ -1312,18 +1675,24 @@
         el.menuVerifiedText.textContent = t.menuVerified; el.menuSearchInput.placeholder = t.menuSearchPlaceholder;
         el.menuItemsRetryBtn.textContent = t.menuItemsRetry;
         el.menuShareText.textContent = t.menuShare; el.menuQrCaption.textContent = t.menuQrCaption;
+        el.downloadBrowseMenuQrText.textContent = t.downloadMenuQr; el.shareBrowseMenuQrText.textContent = t.shareMenuQr;
         el.openCheckoutText.textContent = t.checkoutBtn;
         el.checkoutTitleEl.textContent = t.checkoutTitle; el.checkoutBackBtn.textContent = t.backToMenu;
         el.otypeDineIn.textContent = t.otypeDineIn; el.otypeTakeaway.textContent = t.otypeTakeaway; el.otypeDelivery.textContent = t.otypeDelivery;
+        el.checkoutPayMethodLabel.textContent = t.payMethodLabel; el.pmCashBtn.textContent = t.payCashLabel;
+        el.orderNameLabelEl.textContent = t.orderNameLabel; el.orderAddressLabelEl.textContent = t.orderAddressLabel;
+        el.orderPhoneLabelEl.textContent = t.orderPhoneLabel; el.orderNotesLabelEl.textContent = t.orderNotesLabel;
         el.orderNameInput.placeholder = t.orderNamePh; el.orderTableInput.placeholder = t.orderTablePh;
         el.orderCustomerPhoneInput.placeholder = t.orderPhonePh; el.orderNotesInput.placeholder = t.orderNotesPh;
         el.checkoutTotalLabel.textContent = t.checkoutTotal; el.submitOrderText.textContent = t.submitOrder;
-        el.confirmedOrderTitleEl.textContent = t.confirmedTitle; el.orderQrBoxTitle.textContent = t.orderQrBoxTitle;
+        el.confirmedOrderTitleEl.textContent = t.confirmedTitle;
         el.orderQrCaption.textContent = t.orderQrCaption; el.downloadOrderQrText.textContent = t.downloadOrderQr; el.shareOrderQrText.textContent = t.shareOrderQr;
-        el.merchantPayTitleEl.textContent = t.merchantPayTitle; el.merchantPayLabelEl.textContent = t.merchantPayLabel;
+        el.cashSummaryTitleEl.textContent = t.cashSummaryTitle;
+        el.merchantPayLabelEl.textContent = t.merchantPayLabel;
         el.copyMerchantPayText.textContent = t.copy;
         el.downloadMerchantPayQrText.textContent = t.downloadPayQr; el.shareMerchantPayQrText.textContent = t.sharePayQr;
         el.merchantOrigMenuTitleEl.textContent = t.merchantOrigMenuTitle;
+        el.orderItemsAccordionTitleEl.textContent = t.orderItemsTitle;
         el.downloadOrigMenuQrText.textContent = t.downloadMenuQr; el.shareOrigMenuQrText.textContent = t.shareMenuQr;
         el.sendOrderWhatsappText.textContent = t.sendWhatsapp; el.copyOrderSummaryText.textContent = t.copyOrderSummary;
         el.newOrderBackText.textContent = t.newOrderBack;
@@ -1716,9 +2085,11 @@
       function renderMenuQrDrawer() {
         const t = I18N[currentLang];
         const canQr = typeof window.qrcode === "function";
-        el.menuToggleQrBtn.classList.toggle("hidden", !canQr);
+        el.menuOrigQrAccordion.classList.toggle("hidden", !canQr);
         if (!canQr) return;
-        el.menuToggleQrText.textContent = menuQrVisible ? t.menuHideQr : t.menuShowQr;
+        el.menuToggleQrText.textContent = t.menuShowQr;
+        el.menuOrigQrAccordion.classList.toggle("open", menuQrVisible);
+        el.menuOrigQrToggleBtn.setAttribute("aria-expanded", menuQrVisible ? "true" : "false");
         el.menuQrDrawer.classList.toggle("hidden", !menuQrVisible);
         if (menuQrVisible && currentMenuData) {
           const st = currentMenuQrStyle || {};
@@ -1821,9 +2192,43 @@
             el.checkoutItemsList.appendChild(row);
           });
           el.checkoutTotalValue.textContent = formatPrice(totalAmount) + " " + currency;
+          const hasPay = Boolean(currentMenuData && currentMenuData.paymentTarget && currentMenuData.paymentTarget.trim());
+          el.checkoutPayMethodWrap.classList.toggle("hidden", !hasPay);
+          if (hasPay) {
+            const pCat = t.categories[currentMenuData.paymentCategory] || t.categories.other_wallet;
+            el.pmWalletBtn.textContent = pCat.name;
+          } else {
+            currentPaymentMethod = "cash";
+          }
+          el.pmCashBtn.classList.toggle("active", currentPaymentMethod !== "wallet");
+          el.pmWalletBtn.classList.toggle("active", currentPaymentMethod === "wallet");
         } else if (menuStage === "confirmed" && confirmedOrder) {
           renderConfirmedOrderView();
         }
+      }
+
+      function renderConfirmedMenuOrigQr() {
+        if (!currentMenuData || typeof window.qrcode !== "function") return;
+        const t = I18N[currentLang];
+        const menu = currentMenuData;
+        const st = currentMenuQrStyle || {};
+        const themeCfg = MENU_THEMES[menu.themeKey] || MENU_THEMES.bistro_gold;
+        const orderFg = st.fgColorHex || themeCfg.color;
+        const orderBg = st.bgColorHex || "#FFFFFF";
+        const orderStyle = st.qrDesignStyle || "rounded";
+        const orderFrame = st.frameStyle || "card";
+        renderStyledQrToCanvas(el.merchantOrigMenuQrCanvas, {
+          encodedContent: window.location.href,
+          shopName: menu.shopName,
+          title: menu.menuTitle,
+          amount: menu.phone,
+          logoData: menu.logoData,
+          fgColorHex: orderFg,
+          bgColorHex: orderBg,
+          qrDesignStyle: orderStyle,
+          frameStyle: orderFrame,
+          showTitleInCode: st.showTitleInCode !== false
+        });
       }
 
       function renderConfirmedOrderView() {
@@ -1842,7 +2247,12 @@
         const orderFrame = st.frameStyle || "card";
         el.orderQrSwatch.style.backgroundColor = orderFg;
         el.orderQrStyleText.textContent = t.styles[orderStyle] || t.styles.square;
+        el.orderQrBoxTitle.textContent = t.orderQrBoxTitle + " #" + confirmedOrder.orderId;
 
+        // 1) Title-only by default: Customer Order QR opens when arrow is tapped
+        el.orderQrAccordion.classList.toggle("open", orderQrOpen);
+        el.orderQrToggleBtn.setAttribute("aria-expanded", orderQrOpen ? "true" : "false");
+        el.orderQrAccordionBody.classList.toggle("hidden", !orderQrOpen);
         renderStyledQrToCanvas(el.orderStyledQrCanvas, {
           encodedContent: confirmedOrder.qrPayload,
           shopName: menu.shopName,
@@ -1856,18 +2266,28 @@
           showTitleInCode: true
         });
 
-        // Merchant Original Payment Barcode (if linked)
+        // 2) Visible immediately: Cash & Payment Summary Card
         const hasPayment = Boolean(menu.paymentTarget && menu.paymentTarget.trim());
-        el.merchantPaymentQrBox.classList.toggle("hidden", !hasPayment);
+        const payCat = t.categories[menu.paymentCategory] || t.categories.other_wallet;
+        const chosenWallet = hasPayment && confirmedOrder.paymentMethod === "wallet";
+        el.cashSummaryModeEl.textContent = chosenWallet ? payCat.name : t.payCashLabel;
+        el.cashSummaryTotalEl.textContent = formatPrice(confirmedOrder.total) + " " + confirmedOrder.currency;
+
+        // 3) Title-only by default: Merchant Original Payment QR opens when arrow is tapped
         if (hasPayment) {
           const payFg = menu.paymentFgColorHex || "#121419";
           const payBg = menu.paymentBgColorHex || "#FFFFFF";
           const payDesign = menu.paymentQrDesignStyle || "square";
           const payFrame = menu.paymentFrameStyle || "pay_banner";
-          const payCat = t.categories[menu.paymentCategory] || t.categories.other_wallet;
           el.merchantPaySwatch.style.backgroundColor = payFg;
           el.merchantPayCatText.textContent = payCat.name;
           el.merchantPayTargetEl.textContent = menu.paymentTarget;
+          el.merchantPayAccordionTitleEl.textContent = t.merchantPayTitle;
+
+          el.merchantPayAccordion.classList.remove("hidden");
+          el.merchantPayAccordion.classList.toggle("open", payAccordionOpen);
+          el.merchantPayToggleBtn.setAttribute("aria-expanded", payAccordionOpen ? "true" : "false");
+          el.merchantPayAccordionBody.classList.toggle("hidden", !payAccordionOpen);
 
           renderStyledQrToCanvas(el.merchantPaymentQrCanvas, {
             encodedContent: menu.paymentEncodedValue || menu.paymentTarget,
@@ -1905,27 +2325,27 @@
           } else {
             el.merchantPayActionBtn.classList.add("hidden");
           }
+        } else {
+          el.merchantPayAccordion.classList.add("hidden");
         }
 
-        // Merchant Original Menu QR Barcode
+        // 4) Collapsed behind arrow: Merchant Original Menu QR
         const canQr = typeof window.qrcode === "function";
-        el.merchantOrigMenuQrBox.classList.toggle("hidden", !canQr);
+        el.merchantOrigMenuAccordion.classList.toggle("hidden", !canQr);
         if (canQr) {
           el.merchantOrigMenuSwatch.style.backgroundColor = orderFg;
           el.merchantOrigMenuStyleText.textContent = t.styles[orderStyle] || t.styles.square;
-          renderStyledQrToCanvas(el.merchantOrigMenuQrCanvas, {
-            encodedContent: window.location.href,
-            shopName: menu.shopName,
-            title: menu.menuTitle,
-            amount: menu.phone,
-            logoData: menu.logoData,
-            fgColorHex: orderFg,
-            bgColorHex: orderBg,
-            qrDesignStyle: orderStyle,
-            frameStyle: orderFrame,
-            showTitleInCode: st.showTitleInCode !== false
-          });
+          el.merchantOrigMenuAccordion.classList.toggle("open", origMenuConfirmedOpen);
+          el.merchantOrigMenuToggleBtn.setAttribute("aria-expanded", origMenuConfirmedOpen ? "true" : "false");
+          el.merchantOrigMenuBody.classList.toggle("hidden", !origMenuConfirmedOpen);
+          if (origMenuConfirmedOpen) renderConfirmedMenuOrigQr();
         }
+
+        // 5) Collapsed behind arrow: Order items summary
+        el.orderSummaryPreEl.textContent = confirmedOrder.summary;
+        el.orderItemsAccordion.classList.toggle("open", orderItemsOpen);
+        el.orderItemsToggleBtn.setAttribute("aria-expanded", orderItemsOpen ? "true" : "false");
+        el.orderItemsAccordionBody.classList.toggle("hidden", !orderItemsOpen);
 
         // WhatsApp Order CTA
         const rawPhone = extractDigits(menu.phone || "").replace(/\+/g, "");
@@ -1981,7 +2401,23 @@
         }
 
         const availableItems = items.filter(function (it) { return it.available !== false; });
-        const hasOffers = availableItems.some(function (it) { return it.originalPrice > it.discountedPrice && it.originalPrice > 0; });
+        const offersCount = availableItems.filter(function (it) { return it.originalPrice > it.discountedPrice && it.originalPrice > 0; }).length;
+        const hasOffers = offersCount > 0;
+
+        el.menuHeroStats.innerHTML = "";
+        if (availableItems.length > 0) {
+          const countChip = document.createElement("span");
+          countChip.className = "menu-stat-chip";
+          countChip.textContent = availableItems.length + " " + t.menuDishesCount;
+          el.menuHeroStats.appendChild(countChip);
+        }
+        if (offersCount > 0) {
+          const offerChip = document.createElement("span");
+          offerChip.className = "menu-stat-chip offer";
+          offerChip.textContent = "🔥 " + offersCount + " " + t.menuOffersCount;
+          el.menuHeroStats.appendChild(offerChip);
+        }
+
         const sections = [];
         availableItems.forEach(function (it) {
           const sec = (it.section || "").trim();
@@ -2140,6 +2576,8 @@
           frameStyle: doc.frameStyle,
           showTitleInCode: doc.showTitleInCode
         });
+        el.qrShowcase.classList.add("collapsed");
+        el.qrShowcaseToggleBtn.setAttribute("aria-expanded", "false");
         el.qrShowcase.classList.toggle("hidden", !ok);
       }
 
@@ -2348,6 +2786,7 @@
       async function loadDynamicLink(codeId) {
         showView("loading"); currentRecord = null; currentMenuData = null; currentMenuItems = []; currentMenuItemsError = false; currentMenuQrStyle = null;
         cartQuantities = {}; menuStage = "browse"; confirmedOrder = null;
+        menuQrVisible = false; orderQrOpen = false; origMenuConfirmedOpen = false; payAccordionOpen = false; orderItemsOpen = false;
         try {
           const res = await fetch(FS_BASE + "/dynamic_links/" + encodeURIComponent(codeId), { cache: "no-store" });
           if (res.ok) {
@@ -2459,14 +2898,25 @@
         shareCanvasImage(el.styledQrCanvas, el.shopNameEl.textContent || I18N[currentLang].brand);
       });
 
+      el.qrShowcaseToggleBtn.addEventListener("click", function () {
+        const nextCollapsed = !el.qrShowcase.classList.contains("collapsed");
+        el.qrShowcase.classList.toggle("collapsed", nextCollapsed);
+        el.qrShowcaseToggleBtn.setAttribute("aria-expanded", nextCollapsed ? "false" : "true");
+      });
       el.menuShareBtn.addEventListener("click", function () {
         const titleText = el.menuShopNameEl.textContent || I18N[currentLang].brand;
         if (navigator.share) navigator.share({ title: titleText, url: window.location.href }).catch(function () {});
         else copyText(window.location.href);
       });
-      el.menuToggleQrBtn.addEventListener("click", function () {
+      el.menuOrigQrToggleBtn.addEventListener("click", function () {
         menuQrVisible = !menuQrVisible;
         renderMenuQrDrawer();
+      });
+      el.downloadBrowseMenuQrBtn.addEventListener("click", function () {
+        downloadCanvasPng(el.menuStyledQrCanvas, (currentMenuData && currentMenuData.shopName) || "Menu_QR");
+      });
+      el.shareBrowseMenuQrBtn.addEventListener("click", function () {
+        shareCanvasImage(el.menuStyledQrCanvas, (currentMenuData && currentMenuData.shopName) || I18N[currentLang].brand);
       });
       el.menuSearchInput.addEventListener("input", function () {
         menuSearchTerm = el.menuSearchInput.value || "";
@@ -2482,12 +2932,20 @@
 
       el.openCheckoutBtn.addEventListener("click", function () {
         if (getCartEntries().length === 0) return;
+        el.checkoutErrorBox.classList.add("hidden");
+        [el.orderNameInput, el.orderTableInput, el.orderCustomerPhoneInput].forEach(function (inp) { inp.classList.remove("invalid"); });
         menuStage = "checkout";
         updateCartBarAndStage();
       });
       el.checkoutBackBtn.addEventListener("click", function () {
         menuStage = "browse";
         updateCartBarAndStage();
+      });
+      [el.orderNameInput, el.orderTableInput, el.orderCustomerPhoneInput].forEach(function (inp) {
+        inp.addEventListener("input", function () {
+          inp.classList.remove("invalid");
+          el.checkoutErrorBox.classList.add("hidden");
+        });
       });
       [el.otypeDineIn, el.otypeTakeaway, el.otypeDelivery].forEach(function (btn) {
         btn.addEventListener("click", function () {
@@ -2497,18 +2955,51 @@
           });
         });
       });
+      [el.pmCashBtn, el.pmWalletBtn].forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          currentPaymentMethod = btn.getAttribute("data-pm") || "cash";
+          [el.pmCashBtn, el.pmWalletBtn].forEach(function (b) {
+            b.classList.toggle("active", b === btn);
+          });
+        });
+      });
 
       el.submitOrderBtn.addEventListener("click", function () {
         const entries = getCartEntries();
         if (!entries.length || !currentMenuData) return;
         const t = I18N[currentLang];
-        const currency = currentMenuData.currency || "EGP";
-        const orderId = "ORD-" + (1000 + Math.floor(Math.random() * 9000));
-        const modeLabel = currentOrderType === "delivery" ? t.otypeDelivery : (currentOrderType === "takeaway" ? t.otypeTakeaway : t.otypeDineIn);
         const custName = (el.orderNameInput.value || "").trim();
         const tableAddr = (el.orderTableInput.value || "").trim();
         const custPhone = (el.orderCustomerPhoneInput.value || "").trim();
         const notes = (el.orderNotesInput.value || "").trim();
+
+        const nameValid = custName.length >= 2;
+        const addrValid = tableAddr.length >= 2;
+        const phoneDigits = extractDigits(custPhone).replace(/\D/g, "");
+        const phoneValid = phoneDigits.length >= 8;
+
+        el.orderNameInput.classList.toggle("invalid", !nameValid);
+        el.orderTableInput.classList.toggle("invalid", !addrValid);
+        el.orderCustomerPhoneInput.classList.toggle("invalid", !phoneValid);
+
+        if (!nameValid || !addrValid || !phoneValid) {
+          el.checkoutErrorBox.textContent = t.checkoutRequiredError;
+          el.checkoutErrorBox.classList.remove("hidden");
+          showToast(t.checkoutRequiredError);
+          if (!nameValid) el.orderNameInput.focus();
+          else if (!addrValid) el.orderTableInput.focus();
+          else el.orderCustomerPhoneInput.focus();
+          return;
+        }
+        el.checkoutErrorBox.classList.add("hidden");
+
+        const currency = currentMenuData.currency || "EGP";
+        const orderId = "ORD-" + (1000 + Math.floor(Math.random() * 9000));
+        const modeLabel = currentOrderType === "delivery" ? t.otypeDelivery : (currentOrderType === "takeaway" ? t.otypeTakeaway : t.otypeDineIn);
+        const hasPay = Boolean(currentMenuData.paymentTarget && currentMenuData.paymentTarget.trim());
+        const effectivePm = (hasPay && currentPaymentMethod === "wallet") ? "wallet" : "cash";
+        const payCat = t.categories[currentMenuData.paymentCategory] || t.categories.other_wallet;
+        const payLabel = effectivePm === "wallet" ? payCat.name : t.payCashLabel;
 
         let total = 0;
         const itemLines = [];
@@ -2522,10 +3013,10 @@
 
         const summaryLines = [
           (currentMenuData.shopName || t.brand) + " • #" + orderId,
-          modeLabel + (tableAddr ? (" (" + tableAddr + ")") : "")
+          modeLabel + " (" + tableAddr + ")",
+          t.payMethodLabel + ": " + payLabel,
+          custName + " • " + custPhone
         ];
-        if (custName) summaryLines.push(custName + (custPhone ? (" • " + custPhone) : ""));
-        else if (custPhone) summaryLines.push(custPhone);
         summaryLines.push("---");
         itemLines.forEach(function (l) { summaryLines.push(l); });
         summaryLines.push("---");
@@ -2533,19 +3024,51 @@
         if (notes) summaryLines.push((currentLang === "ar" ? "ملاحظات: " : "Notes: ") + notes);
 
         let qrPayload = "ORDER #" + orderId + " | " + (currentMenuData.shopName || "Menu") + " | " + modeLabel;
-        if (tableAddr) qrPayload += " (" + tableAddr + ")";
+        qrPayload += " (" + tableAddr + ")";
+        qrPayload += " | " + payLabel;
         qrPayload += " | " + compactParts.join(", ") + " | Total: " + formatPrice(total) + " " + currency;
-        if (custName) qrPayload += " | " + custName;
+        qrPayload += " | " + custName + " | " + custPhone;
 
+        orderQrOpen = false;
+        origMenuConfirmedOpen = false;
+        payAccordionOpen = false;
+        orderItemsOpen = false;
         confirmedOrder = {
           orderId: orderId,
           total: total,
           currency: currency,
+          paymentMethod: effectivePm,
           summary: summaryLines.join("\n"),
           qrPayload: qrPayload.slice(0, 620)
         };
         menuStage = "confirmed";
         updateCartBarAndStage();
+      });
+
+      el.orderQrToggleBtn.addEventListener("click", function () {
+        orderQrOpen = !orderQrOpen;
+        el.orderQrAccordion.classList.toggle("open", orderQrOpen);
+        el.orderQrToggleBtn.setAttribute("aria-expanded", orderQrOpen ? "true" : "false");
+        el.orderQrAccordionBody.classList.toggle("hidden", !orderQrOpen);
+      });
+      el.merchantPayToggleBtn.addEventListener("click", function () {
+        payAccordionOpen = !payAccordionOpen;
+        el.merchantPayAccordion.classList.toggle("open", payAccordionOpen);
+        el.merchantPayToggleBtn.setAttribute("aria-expanded", payAccordionOpen ? "true" : "false");
+        el.merchantPayAccordionBody.classList.toggle("hidden", !payAccordionOpen);
+      });
+      el.merchantOrigMenuToggleBtn.addEventListener("click", function () {
+        origMenuConfirmedOpen = !origMenuConfirmedOpen;
+        el.merchantOrigMenuAccordion.classList.toggle("open", origMenuConfirmedOpen);
+        el.merchantOrigMenuToggleBtn.setAttribute("aria-expanded", origMenuConfirmedOpen ? "true" : "false");
+        el.merchantOrigMenuBody.classList.toggle("hidden", !origMenuConfirmedOpen);
+        if (origMenuConfirmedOpen) renderConfirmedMenuOrigQr();
+      });
+      el.orderItemsToggleBtn.addEventListener("click", function () {
+        orderItemsOpen = !orderItemsOpen;
+        el.orderItemsAccordion.classList.toggle("open", orderItemsOpen);
+        el.orderItemsToggleBtn.setAttribute("aria-expanded", orderItemsOpen ? "true" : "false");
+        el.orderItemsAccordionBody.classList.toggle("hidden", !orderItemsOpen);
       });
 
       el.downloadOrderQrBtn.addEventListener("click", function () {
@@ -2575,6 +3098,10 @@
       el.newOrderBackBtn.addEventListener("click", function () {
         cartQuantities = {};
         confirmedOrder = null;
+        orderQrOpen = false;
+        origMenuConfirmedOpen = false;
+        payAccordionOpen = false;
+        orderItemsOpen = false;
         menuStage = "browse";
         if (currentMenuData) renderMenu(currentMenuData, currentMenuItems, currentMenuItemsError);
       });
