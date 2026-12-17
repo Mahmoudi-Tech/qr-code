@@ -956,6 +956,41 @@
     }
     html[data-theme="dark"] .toast { background: #F8FAFC; color: #0B132B; }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .order-sync-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      font-size: 0.83rem;
+      font-weight: 800;
+      border: 1px solid rgba(5, 150, 105, 0.35);
+      background: rgba(5, 150, 105, 0.12);
+      color: #047857;
+    }
+    html[data-theme="dark"] .order-sync-banner { color: #34D399; }
+    .order-sync-banner.warn {
+      border-color: rgba(217, 119, 6, 0.45);
+      background: rgba(217, 119, 6, 0.12);
+      color: #B45309;
+    }
+    html[data-theme="dark"] .order-sync-banner.warn { color: #FBBF24; }
+    .qr-url-link {
+      display: inline-block;
+      max-width: 100%;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+      direction: ltr;
+      word-break: break-all;
+    }
+    .qr-url-link:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
@@ -1211,6 +1246,7 @@
                 <canvas id="menuStyledQrCanvas" class="styled-qr-canvas" width="760" height="760"></canvas>
               </div>
               <span class="hint-note" id="menuQrCaption">امسح هذا الرمز من أي هاتف لفتح المنيو فورًا</span>
+              <a id="menuQrUrlLink" class="qr-url-link hidden" href="#" target="_blank" rel="noopener noreferrer"></a>
               <div class="qr-showcase-actions">
                 <button type="button" class="btn btn-secondary btn-compact" id="downloadBrowseMenuQrBtn"><span id="downloadBrowseMenuQrText">حفظ باركود المنيو</span></button>
                 <button type="button" class="btn btn-secondary btn-compact" id="shareBrowseMenuQrBtn"><span id="shareBrowseMenuQrText">مشاركة باركود المنيو</span></button>
@@ -1270,6 +1306,13 @@
               <span class="code-id-pill" id="confirmedOrderIdPill" style="align-self:flex-start;"></span>
             </div>
             <span class="amount-value" id="confirmedOrderTotalEl"></span>
+          </div>
+
+          <div id="orderSyncStatusBanner" class="order-sync-banner hidden" role="status">
+            <span style="display:inline-flex;align-items:center;gap:8px;">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span id="orderSyncStatusText"></span>
+            </span>
           </div>
 
           <!-- 1) Title-only by default: tap arrow to drop down Customer Order QR -->
@@ -1430,8 +1473,10 @@
   <script>
     (function () {
       "use strict";
-      const FS_BASE = "https://firestore.googleapis.com/v1/projects/mahmouditech-fef52/databases/" +
+      const FS_DOC_PATH = "projects/mahmouditech-fef52/databases/" +
         encodeURIComponent("ai-studio-android-23dd42ac-be3c-4dba-9182-ee3a9a4a9bb0") + "/documents";
+      const FS_DOC_RESOURCE_PREFIX = "projects/mahmouditech-fef52/databases/ai-studio-android-23dd42ac-be3c-4dba-9182-ee3a9a4a9bb0/documents";
+      const FS_BASE = "https://firestore.googleapis.com/v1/" + FS_DOC_PATH;
 
       const MENU_THEMES = {
         bistro_gold: { color: "#B45309", soft: "rgba(180, 83, 9, 0.13)", midnight: false },
@@ -1477,7 +1522,9 @@
           orderPhonePh: "أدخل رقم الهاتف للتواصل (مطلوب)", orderNotesPh: "ملاحظات إضافية على الطلب (اختياري)",
           checkoutRequiredError: "يرجى إدخال الاسم والعنوان ورقم الهاتف بشكل صحيح لإتمام الطلب.",
           menuDishesCount: "أصناف متاحة", menuOffersCount: "عروض نشطة",
-          checkoutTotal: "الإجمالي النهائي", submitOrder: "تأكيد الطلب وعرض الباركود",
+          checkoutTotal: "الإجمالي النهائي", submitOrder: "تأكيد الطلب وعرض الباركود", submittingOrder: "جاري إرسال الطلب للمطعم...",
+          orderSyncedMsg: "تم إرسال الطلب مباشرةً إلى تطبيق المطعم ✓",
+          orderSyncPendingMsg: "تم تجهيز الطلب محليًا (تعذر الإرسال المباشر — أرسله عبر واتساب أو أظهر الباركود)",
           confirmedTitle: "تم تجهيز طلبك بنجاح",
           orderQrBoxTitle: "باركود طلبك (للعميل)",
           orderQrCaption: "أبرز هذا الباركود للكاشير أو النادل لتنفيذ الطلب فورًا",
@@ -1541,7 +1588,9 @@
           orderPhonePh: "Enter your phone number (required)", orderNotesPh: "Extra notes (optional)",
           checkoutRequiredError: "Please enter valid Name, Address/Table, and Phone Number to place your order.",
           menuDishesCount: "Dishes", menuOffersCount: "Active Offers",
-          checkoutTotal: "Order Total", submitOrder: "Place Order & Show Barcode",
+          checkoutTotal: "Order Total", submitOrder: "Place Order & Show Barcode", submittingOrder: "Sending order to restaurant...",
+          orderSyncedMsg: "Order sent live to the restaurant app ✓",
+          orderSyncPendingMsg: "Order prepared locally (live sync offline — send via WhatsApp or show QR)",
           confirmedTitle: "Your Order Is Ready",
           orderQrBoxTitle: "Customer Order QR Code",
           orderQrCaption: "Show this barcode to the cashier or waiter to fulfill your order",
@@ -1603,7 +1652,7 @@
         menuShareBtn: $("menuShareBtn"), menuShareText: $("menuShareText"),
         menuOrigQrAccordion: $("menuOrigQrAccordion"), menuOrigQrToggleBtn: $("menuOrigQrToggleBtn"),
         menuToggleQrText: $("menuToggleQrText"), menuQrDrawer: $("menuQrDrawer"),
-        menuStyledQrCanvas: $("menuStyledQrCanvas"), menuQrCaption: $("menuQrCaption"),
+        menuStyledQrCanvas: $("menuStyledQrCanvas"), menuQrCaption: $("menuQrCaption"), menuQrUrlLink: $("menuQrUrlLink"),
         downloadBrowseMenuQrBtn: $("downloadBrowseMenuQrBtn"), downloadBrowseMenuQrText: $("downloadBrowseMenuQrText"),
         shareBrowseMenuQrBtn: $("shareBrowseMenuQrBtn"), shareBrowseMenuQrText: $("shareBrowseMenuQrText"),
         menuUpdatedAtEl: $("menuUpdatedAtEl"), menuCodeIdPill: $("menuCodeIdPill"),
@@ -1617,6 +1666,7 @@
         checkoutTotalLabel: $("checkoutTotalLabel"), checkoutTotalValue: $("checkoutTotalValue"),
         submitOrderBtn: $("submitOrderBtn"), submitOrderText: $("submitOrderText"),
         confirmedOrderTitleEl: $("confirmedOrderTitleEl"), confirmedOrderIdPill: $("confirmedOrderIdPill"), confirmedOrderTotalEl: $("confirmedOrderTotalEl"),
+        orderSyncStatusBanner: $("orderSyncStatusBanner"), orderSyncStatusText: $("orderSyncStatusText"),
         orderQrAccordion: $("orderQrAccordion"), orderQrToggleBtn: $("orderQrToggleBtn"), orderQrAccordionBody: $("orderQrAccordionBody"),
         orderQrBoxTitle: $("orderQrBoxTitle"), orderQrSwatch: $("orderQrSwatch"), orderQrStyleText: $("orderQrStyleText"),
         orderStyledQrCanvas: $("orderStyledQrCanvas"), orderQrCaption: $("orderQrCaption"),
@@ -2082,19 +2132,30 @@
         return true;
       }
 
+      function getCanonicalQrUrl() {
+        if (!currentCodeId) return (window.location.href || "https://qr-code.wasmer.app/").split("#")[0];
+        const rawOrigin = (window.location && typeof window.location.origin === "string") ? window.location.origin : "";
+        const baseOrigin = /^https?:\/\//i.test(rawOrigin) ? rawOrigin.replace(/\/+$/, "") : "https://qr-code.wasmer.app";
+        return baseOrigin + "/?id=" + encodeURIComponent(currentCodeId);
+      }
+
       function renderMenuQrDrawer() {
         const t = I18N[currentLang];
         const canQr = typeof window.qrcode === "function";
         el.menuOrigQrAccordion.classList.toggle("hidden", !canQr);
         if (!canQr) return;
+        const canonicalUrl = getCanonicalQrUrl();
         el.menuToggleQrText.textContent = t.menuShowQr;
         el.menuOrigQrAccordion.classList.toggle("open", menuQrVisible);
         el.menuOrigQrToggleBtn.setAttribute("aria-expanded", menuQrVisible ? "true" : "false");
         el.menuQrDrawer.classList.toggle("hidden", !menuQrVisible);
+        el.menuQrUrlLink.href = canonicalUrl;
+        el.menuQrUrlLink.textContent = canonicalUrl;
+        el.menuQrUrlLink.classList.toggle("hidden", !canonicalUrl);
         if (menuQrVisible && currentMenuData) {
           const st = currentMenuQrStyle || {};
           renderStyledQrToCanvas(el.menuStyledQrCanvas, {
-            encodedContent: window.location.href,
+            encodedContent: canonicalUrl,
             shopName: currentMenuData.shopName,
             title: currentMenuData.menuTitle,
             amount: currentMenuData.phone,
@@ -2218,7 +2279,7 @@
         const orderStyle = st.qrDesignStyle || "rounded";
         const orderFrame = st.frameStyle || "card";
         renderStyledQrToCanvas(el.merchantOrigMenuQrCanvas, {
-          encodedContent: window.location.href,
+          encodedContent: getCanonicalQrUrl(),
           shopName: menu.shopName,
           title: menu.menuTitle,
           amount: menu.phone,
@@ -2240,6 +2301,9 @@
 
         el.confirmedOrderIdPill.textContent = "#" + confirmedOrder.orderId;
         el.confirmedOrderTotalEl.textContent = formatPrice(confirmedOrder.total) + " " + confirmedOrder.currency;
+        el.orderSyncStatusBanner.classList.remove("hidden");
+        el.orderSyncStatusBanner.classList.toggle("warn", !confirmedOrder.syncedToApp);
+        el.orderSyncStatusText.textContent = confirmedOrder.syncedToApp ? t.orderSyncedMsg : t.orderSyncPendingMsg;
 
         const orderFg = st.fgColorHex || themeCfg.color;
         const orderBg = st.bgColorHex || "#FFFFFF";
@@ -2565,7 +2629,7 @@
         el.qrStyleLabelEl.textContent = t.styles[styleKey] || t.styles.square;
 
         const ok = renderStyledQrToCanvas(el.styledQrCanvas, {
-          encodedContent: window.location.href,
+          encodedContent: getCanonicalQrUrl(),
           shopName: doc.shopName,
           title: doc.title,
           amount: doc.amount,
@@ -2762,6 +2826,7 @@
         const itemsRes = await fetchMenuItemsWithFallback(codeId);
         return {
           menu: {
+            ownerUid: readStr(mf.ownerUid),
             shopName: readStr(mf.shopName), menuTitle: readStr(mf.menuTitle), phone: readStr(mf.phone),
             address: readStr(mf.address), logoData: readStr(mf.logoData),
             themeKey: readStr(mf.themeKey) || "bistro_gold", currency: readStr(mf.currency) || "EGP",
@@ -2905,8 +2970,9 @@
       });
       el.menuShareBtn.addEventListener("click", function () {
         const titleText = el.menuShopNameEl.textContent || I18N[currentLang].brand;
-        if (navigator.share) navigator.share({ title: titleText, url: window.location.href }).catch(function () {});
-        else copyText(window.location.href);
+        const shareUrl = getCanonicalQrUrl();
+        if (navigator.share) navigator.share({ title: titleText, url: shareUrl }).catch(function () {});
+        else copyText(shareUrl);
       });
       el.menuOrigQrToggleBtn.addEventListener("click", function () {
         menuQrVisible = !menuQrVisible;
@@ -2964,7 +3030,46 @@
         });
       });
 
-      el.submitOrderBtn.addEventListener("click", function () {
+      async function submitOrderToFirestore(payload) {
+        if (!currentCodeId || !currentMenuData || !currentMenuData.ownerUid) return false;
+        const docName = FS_DOC_RESOURCE_PREFIX + "/menus/" + currentCodeId + "/orders/" + payload.docId;
+        const fields = {
+          ownerUid: { stringValue: currentMenuData.ownerUid },
+          menuId: { stringValue: currentCodeId },
+          orderNumber: { stringValue: payload.orderId },
+          shopName: { stringValue: (currentMenuData.shopName || "").slice(0, 80) },
+          customerName: { stringValue: payload.customerName.slice(0, 80) },
+          customerPhone: { stringValue: payload.customerPhone.slice(0, 32) },
+          addressOrTable: { stringValue: payload.addressOrTable.slice(0, 200) },
+          deliveryMode: { stringValue: payload.deliveryMode },
+          paymentMethod: { stringValue: payload.paymentMethod },
+          itemsCompact: { stringValue: payload.itemsCompact.slice(0, 600) },
+          itemsSummary: { stringValue: payload.itemsSummary.slice(0, 1800) },
+          itemCount: { integerValue: String(Math.max(1, Math.min(500, payload.itemCount))) },
+          totalAmount: { doubleValue: Math.round(payload.total * 100) / 100 },
+          currency: { stringValue: (payload.currency || "EGP").slice(0, 16) },
+          status: { stringValue: "pending" }
+        };
+        if (payload.notes) fields.notes = { stringValue: payload.notes.slice(0, 300) };
+
+        const res = await fetch(FS_BASE + ":commit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            writes: [{
+              currentDocument: { exists: false },
+              update: { name: docName, fields: fields },
+              updateTransforms: [
+                { fieldPath: "createdAt", setToServerValue: "REQUEST_TIME" },
+                { fieldPath: "updatedAt", setToServerValue: "REQUEST_TIME" }
+              ]
+            }]
+          })
+        });
+        return res.ok;
+      }
+
+      el.submitOrderBtn.addEventListener("click", async function () {
         const entries = getCartEntries();
         if (!entries.length || !currentMenuData) return;
         const t = I18N[currentLang];
@@ -2976,7 +3081,7 @@
         const nameValid = custName.length >= 2;
         const addrValid = tableAddr.length >= 2;
         const phoneDigits = extractDigits(custPhone).replace(/\D/g, "");
-        const phoneValid = phoneDigits.length >= 8;
+        const phoneValid = phoneDigits.length >= 6;
 
         el.orderNameInput.classList.toggle("invalid", !nameValid);
         el.orderTableInput.classList.toggle("invalid", !addrValid);
@@ -2995,6 +3100,7 @@
 
         const currency = currentMenuData.currency || "EGP";
         const orderId = "ORD-" + (1000 + Math.floor(Math.random() * 9000));
+        const orderDocId = orderId.replace(/[^a-zA-Z0-9_-]/g, "_") + "_" + Date.now().toString(36);
         const modeLabel = currentOrderType === "delivery" ? t.otypeDelivery : (currentOrderType === "takeaway" ? t.otypeTakeaway : t.otypeDineIn);
         const hasPay = Boolean(currentMenuData.paymentTarget && currentMenuData.paymentTarget.trim());
         const effectivePm = (hasPay && currentPaymentMethod === "wallet") ? "wallet" : "cash";
@@ -3002,15 +3108,18 @@
         const payLabel = effectivePm === "wallet" ? payCat.name : t.payCashLabel;
 
         let total = 0;
+        let totalItemCount = 0;
         const itemLines = [];
         const compactParts = [];
         entries.forEach(function (e) {
           const lineTotal = e.item.discountedPrice * e.qty;
           total += lineTotal;
+          totalItemCount += e.qty;
           itemLines.push("• " + e.item.name + " × " + e.qty + " = " + formatPrice(lineTotal) + " " + currency);
-          compactParts.push(e.item.name + " x" + e.qty);
+          compactParts.push(e.item.name + " × " + e.qty);
         });
 
+        const itemsCompact = compactParts.join("، ").slice(0, 580);
         const summaryLines = [
           (currentMenuData.shopName || t.brand) + " • #" + orderId,
           modeLabel + " (" + tableAddr + ")",
@@ -3022,12 +3131,39 @@
         summaryLines.push("---");
         summaryLines.push((currentLang === "ar" ? "الإجمالي: " : "Total: ") + formatPrice(total) + " " + currency);
         if (notes) summaryLines.push((currentLang === "ar" ? "ملاحظات: " : "Notes: ") + notes);
+        const itemsSummaryText = summaryLines.join("\n").slice(0, 1780);
 
         let qrPayload = "ORDER #" + orderId + " | " + (currentMenuData.shopName || "Menu") + " | " + modeLabel;
         qrPayload += " (" + tableAddr + ")";
         qrPayload += " | " + payLabel;
         qrPayload += " | " + compactParts.join(", ") + " | Total: " + formatPrice(total) + " " + currency;
         qrPayload += " | " + custName + " | " + custPhone;
+
+        el.submitOrderBtn.disabled = true;
+        el.submitOrderText.textContent = t.submittingOrder;
+        let syncedToApp = false;
+        try {
+          syncedToApp = await submitOrderToFirestore({
+            docId: orderDocId,
+            orderId: orderId,
+            customerName: custName,
+            customerPhone: custPhone,
+            addressOrTable: tableAddr,
+            deliveryMode: currentOrderType,
+            paymentMethod: effectivePm,
+            notes: notes,
+            itemsCompact: itemsCompact,
+            itemsSummary: itemsSummaryText,
+            itemCount: totalItemCount,
+            total: total,
+            currency: currency
+          });
+        } catch (_) {
+          syncedToApp = false;
+        } finally {
+          el.submitOrderBtn.disabled = false;
+          el.submitOrderText.textContent = t.submitOrder;
+        }
 
         orderQrOpen = false;
         origMenuConfirmedOpen = false;
@@ -3038,9 +3174,11 @@
           total: total,
           currency: currency,
           paymentMethod: effectivePm,
-          summary: summaryLines.join("\n"),
+          syncedToApp: syncedToApp,
+          summary: itemsSummaryText,
           qrPayload: qrPayload.slice(0, 620)
         };
+        if (syncedToApp) showToast(t.orderSyncedMsg);
         menuStage = "confirmed";
         updateCartBarAndStage();
       });
