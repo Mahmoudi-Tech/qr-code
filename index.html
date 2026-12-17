@@ -22,6 +22,7 @@
       --text-soft: #64748B;
       --accent: #059669;
       --accent-soft: rgba(5, 150, 105, 0.12);
+      --accent-contrast: #FFFFFF;
       --gold: #D97706;
       --gold-soft: rgba(217, 119, 6, 0.13);
       --success: #059669;
@@ -162,6 +163,7 @@
     }
     .hidden { display: none !important; }
 
+    /* Merchant Header */
     .merchant-header {
       display: flex;
       flex-direction: column;
@@ -216,7 +218,7 @@
       line-height: 1.3;
     }
     .badge-verified { background: var(--success-soft); color: var(--success); }
-    .badge-cat { background: var(--accent-soft); color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent); }
+    .badge-cat { background: var(--accent-soft); color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent); }
 
     .pulse-dot {
       width: 7px;
@@ -229,6 +231,7 @@
     .shop-name { margin: 0; font-size: 1.42rem; font-weight: 800; line-height: 1.25; }
     .code-title { margin: 0; font-size: 0.96rem; font-weight: 600; color: var(--text-muted); }
 
+    /* Amount & Payload Boxes */
     .amount-box {
       background: linear-gradient(135deg, var(--accent-soft), var(--gold-soft));
       border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
@@ -251,10 +254,10 @@
 
     .payload-card {
       background: var(--surface-muted);
-      border: 1px solid var(--border);
+      border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--border));
       border-radius: var(--radius-lg);
       padding: 14px 16px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -292,6 +295,7 @@
     .payload-value.ltr { direction: ltr; text-align: left; }
     .hint-note { margin: 0; font-size: 0.78rem; color: var(--text-soft); line-height: 1.5; }
 
+    /* Buttons */
     .actions { display: flex; flex-direction: column; gap: 10px; }
     .btn {
       width: 100%;
@@ -313,7 +317,7 @@
     .btn:active { transform: scale(0.985); }
     .btn-primary {
       background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 82%, #0B132B));
-      color: #FFFFFF;
+      color: var(--accent-contrast);
       box-shadow: 0 12px 26px -10px var(--accent);
     }
     .btn-primary:hover { filter: brightness(1.06); }
@@ -328,24 +332,94 @@
     }
     .btn-secondary:hover { background: var(--surface-muted); }
 
+    /* Styled Original QR Showcase */
+    .qr-showcase {
+      margin-top: 16px;
+      padding: 16px 14px;
+      border-radius: var(--radius-lg);
+      background: var(--surface-muted);
+      border: 1px solid color-mix(in srgb, var(--accent) 20%, var(--border));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      text-align: center;
+    }
+    .qr-showcase-head {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .qr-showcase-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .qr-style-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .swatch-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 1px solid rgba(15, 23, 42, 0.25);
+      display: inline-block;
+    }
+    .qr-canvas-frame {
+      width: 100%;
+      max-width: 286px;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 18px 38px -14px rgba(11, 19, 43, 0.22);
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      display: grid;
+      place-items: center;
+    }
+    .styled-qr-canvas {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .qr-showcase-actions {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .btn-compact {
+      min-height: 42px;
+      padding: 8px 12px;
+      font-size: 0.82rem;
+      border-radius: 12px;
+    }
+
     .qr-drawer {
       margin-top: 14px;
       padding: 16px;
       border-radius: var(--radius-lg);
-      background: var(--surface-solid);
+      background: var(--surface-muted);
       border: 1px dashed var(--border-strong);
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 10px;
       text-align: center;
-    }
-    .qr-canvas-box {
-      background: #FFFFFF;
-      padding: 12px;
-      border-radius: 16px;
-      border: 1px solid rgba(11, 19, 43, 0.08);
-      display: inline-flex;
     }
 
     .meta-footer {
@@ -369,6 +443,7 @@
       direction: ltr;
     }
 
+    /* Culinary Digital Menu View */
     .menu-hero {
       border-radius: 22px;
       padding: 20px 18px;
@@ -535,6 +610,7 @@
     .price-old { font-family: "JetBrains Mono", "Cairo", sans-serif; font-size: 0.82rem; font-weight: 600; color: var(--text-soft); text-decoration: line-through; }
     .menu-empty { padding: 26px 16px; text-align: center; border-radius: 16px; background: var(--surface-muted); color: var(--text-soft); font-size: 0.9rem; font-weight: 700; }
 
+    /* Portal, Loader & States */
     .portal-form { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
     .input-field {
       width: 100%;
@@ -620,7 +696,7 @@
         <div class="skel-block" style="width:150px;height:22px;"></div>
         <div class="skel-block" style="width:220px;height:18px;"></div>
         <div class="skel-block" style="width:100%;height:96px;border-radius:18px;"></div>
-        <div class="skel-block" style="width:100%;height:50px;border-radius:14px;"></div>
+        <div class="skel-block" style="width:100%;height:240px;border-radius:18px;"></div>
       </section>
 
       <section id="portalView" class="hidden">
@@ -697,14 +773,43 @@
           </a>
           <div class="btn-row">
             <button type="button" class="btn btn-secondary" id="copyMainBtn"><span id="copyMainText">نسخ البيانات</span></button>
-            <button type="button" class="btn btn-secondary" id="shareBtn"><span id="shareText">مشاركة</span></button>
+            <button type="button" class="btn btn-secondary" id="shareBtn"><span id="shareText">مشاركة الرابط / البيانات</span></button>
           </div>
-          <button type="button" class="btn btn-secondary hidden" id="toggleQrBtn"><span id="toggleQrText">عرض رمز QR للمشاركة</span></button>
         </div>
 
-        <div id="qrDrawer" class="qr-drawer hidden">
-          <div class="qr-canvas-box" id="qrCanvasBox"></div>
-          <span class="hint-note" id="qrCaption">امسح هذا الرمز من أي هاتف للوصول لنفس الصفحة فورًا</span>
+        <div id="qrShowcase" class="qr-showcase hidden">
+          <div class="qr-showcase-head">
+            <span class="qr-showcase-title">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                <rect x="3" y="14" width="7" height="7" rx="1"></rect><path d="M14 14h3v3h-3zM20 14v3M14 20h7"></path>
+              </svg>
+              <span id="qrShowcaseTitle">الباركود الأصلي بنفس الشكل واللون</span>
+            </span>
+            <span class="qr-style-pill">
+              <span class="swatch-dot" id="qrFgSwatch"></span>
+              <span id="qrStyleLabelEl">كلاسيكي</span>
+            </span>
+          </div>
+          <div class="qr-canvas-frame">
+            <canvas id="styledQrCanvas" class="styled-qr-canvas" width="760" height="760"></canvas>
+          </div>
+          <span class="hint-note" id="qrCaption">يعرض هذا الباركود بنفس الألوان والتصميم والإطار المُعد في التطبيق</span>
+          <div class="qr-showcase-actions">
+            <button type="button" class="btn btn-secondary btn-compact" id="downloadQrBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span id="downloadQrText">حفظ الصورة PNG</span>
+            </button>
+            <button type="button" class="btn btn-secondary btn-compact" id="shareQrImgBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle>
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+              </svg>
+              <span id="shareQrImgText">مشاركة الباركود</span>
+            </button>
+          </div>
         </div>
 
         <div class="meta-footer">
@@ -760,7 +865,9 @@
         </div>
 
         <div id="menuQrDrawer" class="qr-drawer hidden">
-          <div class="qr-canvas-box" id="menuQrCanvasBox"></div>
+          <div class="qr-canvas-frame">
+            <canvas id="menuStyledQrCanvas" class="styled-qr-canvas" width="760" height="760"></canvas>
+          </div>
           <span class="hint-note" id="menuQrCaption">امسح هذا الرمز من أي هاتف لفتح المنيو فورًا</span>
         </div>
 
@@ -805,8 +912,12 @@
           errorTitle: "الرابط غير متاح", errorNotFound: "هذا الرمز غير موجود أو تم إيقافه مؤقتًا من قِبل الإدارة أو صاحب المتجر.",
           errorNetwork: "تعذر الاتصال بالخادم، تأكد من اتصال الإنترنت وحاول مرة أخرى.",
           retry: "إعادة المحاولة", backPortal: "البحث برمز آخر", verified: "نشط وموثّق", amountLabel: "المبلغ المطلوب",
-          copy: "نسخ", copyData: "نسخ البيانات", copyNumber: "نسخ الرقم", share: "مشاركة",
-          showQr: "عرض رمز QR للمشاركة", hideQr: "إخفاء رمز QR", qrCaption: "امسح هذا الرمز من أي هاتف للوصول لنفس الصفحة فورًا",
+          copy: "نسخ", copyData: "نسخ البيانات", copyNumber: "نسخ الرقم",
+          shareLink: "مشاركة الرابط", shareData: "مشاركة البيانات",
+          qrShowcaseTitle: "الباركود الأصلي بنفس الشكل واللون",
+          qrCaption: "يعرض هذا الباركود بنفس الألوان والتصميم والإطار المُعد في التطبيق",
+          downloadQr: "حفظ الصورة PNG", shareQrImg: "مشاركة الباركود",
+          savedQrToast: "تم حفظ صورة الباركود",
           copiedToast: "تم النسخ بنجاح", footer: "اتصال آمن ومحدّث لحظيًا عبر باركود برو", updatedPrefix: "آخر تحديث: ",
           vodafoneHint: "اضغط على زر التحويل لطلب كود فودافون كاش مباشرة من هاتفك، أو انسخ الرقم.",
           walletHint: "انسخ رقم المحفظة وحوّل المبلغ من تطبيق محفظتك البنكية أو شركة الاتصالات.",
@@ -817,6 +928,7 @@
           menuAll: "الكل", menuOffers: "عروض وخصومات", menuEmpty: "لا توجد وجبات مطابقة حاليًا",
           menuShare: "مشاركة المنيو", menuShowQr: "عرض QR المنيو", menuHideQr: "إخفاء QR المنيو",
           menuQrCaption: "امسح هذا الرمز من أي هاتف لفتح المنيو فورًا",
+          styles: { square: "كلاسيكي", rounded: "حواف ناعمة", dots: "نقاط عصرية" },
           labels: { walletNumber: "رقم المحفظة", instapayAddr: "عنوان إنستا بي", websiteUrl: "الرابط الإلكتروني", phoneNumber: "رقم الهاتف", data: "البيانات" },
           categories: {
             vodafone_cash: { name: "فودافون كاش", color: "#E11D48", soft: "rgba(225, 29, 72, 0.12)" },
@@ -841,8 +953,12 @@
           errorTitle: "Link Unavailable", errorNotFound: "This QR code does not exist or has been deactivated by its owner or admin.",
           errorNetwork: "Unable to reach the server. Check your internet connection and retry.",
           retry: "Try Again", backPortal: "Open Another Code", verified: "Active & Verified", amountLabel: "Amount Due",
-          copy: "Copy", copyData: "Copy Data", copyNumber: "Copy Number", share: "Share",
-          showQr: "Show QR Code", hideQr: "Hide QR Code", qrCaption: "Scan from any phone to open this exact page instantly",
+          copy: "Copy", copyData: "Copy Data", copyNumber: "Copy Number",
+          shareLink: "Share Link", shareData: "Share Data",
+          qrShowcaseTitle: "Original Styled Barcode",
+          qrCaption: "Rendered with your exact app colors, pattern, frame, and logo",
+          downloadQr: "Save PNG", shareQrImg: "Share Barcode",
+          savedQrToast: "Barcode image saved",
           copiedToast: "Copied to clipboard", footer: "Secure real-time card powered by Barcode Pro", updatedPrefix: "Updated: ",
           vodafoneHint: "Tap the button to dial Vodafone Cash USSD directly, or copy the wallet number.",
           walletHint: "Copy the wallet number to transfer from your mobile wallet or banking app.",
@@ -853,6 +969,7 @@
           menuAll: "All", menuOffers: "Hot Offers", menuEmpty: "No matching meals found",
           menuShare: "Share Menu", menuShowQr: "Show Menu QR", menuHideQr: "Hide Menu QR",
           menuQrCaption: "Scan from any phone to open this menu instantly",
+          styles: { square: "Classic", rounded: "Rounded", dots: "Dots" },
           labels: { walletNumber: "Wallet Number", instapayAddr: "InstaPay Address", websiteUrl: "Website URL", phoneNumber: "Phone Number", data: "Details" },
           categories: {
             vodafone_cash: { name: "Vodafone Cash", color: "#E11D48", soft: "rgba(225, 29, 72, 0.12)" },
@@ -885,7 +1002,10 @@
         payloadValueEl: $("payloadValueEl"), hintNoteEl: $("hintNoteEl"), primaryActionBtn: $("primaryActionBtn"),
         primaryActionIcon: $("primaryActionIcon"), primaryActionText: $("primaryActionText"),
         copyMainBtn: $("copyMainBtn"), copyMainText: $("copyMainText"), shareBtn: $("shareBtn"), shareText: $("shareText"),
-        toggleQrBtn: $("toggleQrBtn"), toggleQrText: $("toggleQrText"), qrDrawer: $("qrDrawer"), qrCanvasBox: $("qrCanvasBox"), qrCaption: $("qrCaption"),
+        qrShowcase: $("qrShowcase"), qrShowcaseTitle: $("qrShowcaseTitle"), qrFgSwatch: $("qrFgSwatch"), qrStyleLabelEl: $("qrStyleLabelEl"),
+        styledQrCanvas: $("styledQrCanvas"), qrCaption: $("qrCaption"),
+        downloadQrBtn: $("downloadQrBtn"), downloadQrText: $("downloadQrText"),
+        shareQrImgBtn: $("shareQrImgBtn"), shareQrImgText: $("shareQrImgText"),
         updatedAtEl: $("updatedAtEl"), codeIdPill: $("codeIdPill"),
         menuView: $("menuView"), menuHeroEl: $("menuHeroEl"), menuLogoImg: $("menuLogoImg"), menuLogoFallback: $("menuLogoFallback"),
         menuVerifiedText: $("menuVerifiedText"), menuShopNameEl: $("menuShopNameEl"), menuTitleEl: $("menuTitleEl"),
@@ -893,15 +1013,15 @@
         menuSearchInput: $("menuSearchInput"), menuSectionPills: $("menuSectionPills"), menuMealsGrid: $("menuMealsGrid"),
         menuEmptyMeals: $("menuEmptyMeals"), menuShareBtn: $("menuShareBtn"), menuShareText: $("menuShareText"),
         menuToggleQrBtn: $("menuToggleQrBtn"), menuToggleQrText: $("menuToggleQrText"), menuQrDrawer: $("menuQrDrawer"),
-        menuQrCanvasBox: $("menuQrCanvasBox"), menuQrCaption: $("menuQrCaption"), menuUpdatedAtEl: $("menuUpdatedAtEl"), menuCodeIdPill: $("menuCodeIdPill"),
+        menuStyledQrCanvas: $("menuStyledQrCanvas"), menuQrCaption: $("menuQrCaption"), menuUpdatedAtEl: $("menuUpdatedAtEl"), menuCodeIdPill: $("menuCodeIdPill"),
         footerText: $("footerText"), toastEl: $("toastEl")
       };
 
       let currentLang = localStorage.getItem("bp_lang") === "en" ? "en" : "ar";
       let currentTheme = localStorage.getItem("bp_theme") || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-      let currentRecord = null, currentMenuData = null, currentMenuItems = [];
-      let menuActiveSection = "__ALL__", menuSearchTerm = "", currentCodeId = "", currentCopyValue = "";
-      let qrVisible = false, menuQrVisible = false, toastTimer = null;
+      let currentRecord = null, currentMenuData = null, currentMenuItems = [], currentMenuQrStyle = null;
+      let menuActiveSection = "__ALL__", menuSearchTerm = "", currentCodeId = "", currentCopyValue = "", currentShareUrl = "";
+      let menuQrVisible = false, toastTimer = null;
 
       function applyTheme(theme) {
         currentTheme = theme === "dark" ? "dark" : "light";
@@ -909,6 +1029,7 @@
         el.themeIconSun.classList.toggle("hidden", currentTheme === "light");
         el.themeIconMoon.classList.toggle("hidden", currentTheme === "dark");
         localStorage.setItem("bp_theme", currentTheme);
+        if (currentRecord) applyRecordAccent(currentRecord);
       }
 
       function applyLang(lang) {
@@ -921,7 +1042,8 @@
         el.portalInput.placeholder = t.portalPlaceholder; el.portalSubmitBtn.textContent = t.portalBtn;
         el.errorTitle.textContent = t.errorTitle; el.retryBtn.textContent = t.retry; el.backPortalBtn.textContent = t.backPortal;
         el.verifiedBadgeText.textContent = t.verified; el.amountLabelEl.textContent = t.amountLabel;
-        el.inlineCopyText.textContent = t.copy; el.shareText.textContent = t.share; el.qrCaption.textContent = t.qrCaption;
+        el.inlineCopyText.textContent = t.copy; el.qrShowcaseTitle.textContent = t.qrShowcaseTitle;
+        el.qrCaption.textContent = t.qrCaption; el.downloadQrText.textContent = t.downloadQr; el.shareQrImgText.textContent = t.shareQrImg;
         el.menuVerifiedText.textContent = t.menuVerified; el.menuSearchInput.placeholder = t.menuSearchPlaceholder;
         el.menuShareText.textContent = t.menuShare; el.menuQrCaption.textContent = t.menuQrCaption; el.footerText.textContent = t.footer;
         localStorage.setItem("bp_lang", currentLang);
@@ -931,7 +1053,7 @@
 
       function showToast(msg) {
         el.toastEl.textContent = msg; el.toastEl.classList.add("show");
-        clearTimeout(toastTimer); toastTimer = setTimeout(function () { el.toastEl.classList.remove("show"); }, 2100);
+        clearTimeout(toastTimer); toastTimer = setTimeout(function () { el.toastEl.classList.remove("show"); }, 2200);
       }
 
       function showView(name) {
@@ -962,7 +1084,49 @@
       }
       function readNum(f) { return !f ? 0 : (f.doubleValue !== undefined ? Number(f.doubleValue) || 0 : (f.integerValue !== undefined ? Number(f.integerValue) || 0 : 0)); }
       function readStr(f) { return (f && typeof f.stringValue === "string") ? f.stringValue : ""; }
+      function readHexColor(f, fallback) {
+        const v = readStr(f).trim();
+        if (/^#[0-9A-Fa-f]{6}$/.test(v)) return v.toUpperCase();
+        if (/^#[0-9A-Fa-f]{8}$/.test(v)) return "#" + v.slice(3).toUpperCase();
+        return fallback;
+      }
       function formatPrice(v) { const n = Number(v) || 0; return Number.isInteger(n) ? String(n) : String(Math.round(n * 100) / 100); }
+
+      function hexToRgb(hex) {
+        const clean = (hex || "#121419").replace("#", "");
+        const n = parseInt(clean.length === 6 ? clean : "121419", 16);
+        return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
+      }
+      function hexAlpha(hex, alpha) {
+        const c = hexToRgb(hex);
+        return "rgba(" + c.r + ", " + c.g + ", " + c.b + ", " + alpha + ")";
+      }
+      function relLuminance(hex) {
+        const c = hexToRgb(hex);
+        return 0.2126 * (c.r / 255) + 0.7152 * (c.g / 255) + 0.0722 * (c.b / 255);
+      }
+      function isLightHex(hex) { return relLuminance(hex) > 0.56; }
+
+      function applyRecordAccent(doc) {
+        const t = I18N[currentLang];
+        const cat = t.categories[doc.category] || t.categories.text;
+        const fg = doc.fgColorHex || "#121419";
+        const bg = doc.bgColorHex || "#FFFFFF";
+        const fgLum = relLuminance(fg);
+        const bgLum = relLuminance(bg);
+
+        let chosen = cat.color;
+        if (currentTheme === "light") {
+          if (fgLum <= 0.64) chosen = fg;
+          else if (bgLum <= 0.45) chosen = bg;
+        } else {
+          if (fgLum >= 0.14 && fgLum <= 0.85) chosen = fg;
+          else if (bgLum >= 0.14 && bgLum <= 0.72) chosen = bg;
+        }
+        el.html.style.setProperty("--accent", chosen);
+        el.html.style.setProperty("--accent-soft", hexAlpha(chosen, 0.13));
+        el.html.style.setProperty("--accent-contrast", isLightHex(chosen) ? "#121419" : "#FFFFFF");
+      }
 
       function normalizeWebUrl(raw) {
         const clean = (raw || "").replace(/[\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g, "").trim();
@@ -1011,20 +1175,273 @@
         return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>';
       }
 
-      function renderQrInto(btn, textEl, drawer, box, isVisible, showLabel, hideLabel) {
+      /* ===== Styled QR Canvas Renderer (Matches Android BarcodeGenerator.createStyledQrBitmap) ===== */
+      function roundRectPath(ctx, x, y, w, h, r) {
+        const radius = Math.max(0, Math.min(r, Math.min(w, h) / 2));
+        ctx.beginPath();
+        ctx.moveTo(x + radius, y);
+        ctx.arcTo(x + w, y, x + w, y + h, radius);
+        ctx.arcTo(x + w, y + h, x, y + h, radius);
+        ctx.arcTo(x, y + h, x, y, radius);
+        ctx.arcTo(x, y, x + w, y, radius);
+        ctx.closePath();
+      }
+
+      function drawRoundedLogoBadge(ctx, img, x, y, side, radius, bgHex, borderHex, strokeW) {
+        ctx.save();
+        roundRectPath(ctx, x, y, side, side, radius);
+        ctx.fillStyle = bgHex;
+        ctx.fill();
+
+        const pad = side * 0.12;
+        const innerSide = side - pad * 2;
+        ctx.save();
+        roundRectPath(ctx, x + pad, y + pad, innerSide, innerSide, radius * 0.72);
+        ctx.clip();
+        ctx.drawImage(img, x + pad, y + pad, innerSide, innerSide);
+        ctx.restore();
+
+        roundRectPath(ctx, x, y, side, side, radius);
+        ctx.strokeStyle = hexAlpha(borderHex, 0.31);
+        ctx.lineWidth = strokeW;
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawFittedText(ctx, text, cx, baselineY, maxW, fontSizePx, fontWeight, color, fontFamily) {
+        ctx.save();
+        let size = fontSizePx;
+        ctx.font = fontWeight + " " + size + "px " + (fontFamily || "Cairo, sans-serif");
+        const w = ctx.measureText(text).width;
+        if (w > maxW && maxW > 0) {
+          size = Math.max(fontSizePx * 0.58, size * (maxW / w));
+          ctx.font = fontWeight + " " + size + "px " + (fontFamily || "Cairo, sans-serif");
+        }
+        ctx.fillStyle = color;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "alphabetic";
+        ctx.fillText(text, cx, baselineY);
+        ctx.restore();
+      }
+
+      function paintStyledQrCanvas(canvas, cfg, logoImg) {
+        if (!canvas || typeof window.qrcode !== "function") return false;
+        const sizePx = 760;
+        const fgColor = cfg.fgColorHex || "#121419";
+        const bgColor = cfg.bgColorHex || "#FFFFFF";
+        const designStyle = ["square", "dots", "rounded"].indexOf(cfg.qrDesignStyle) !== -1 ? cfg.qrDesignStyle : "square";
+        const frameStyle = ["none", "card", "pay_banner", "luxury"].indexOf(cfg.frameStyle) !== -1 ? cfg.frameStyle : "card";
+        const hasFrame = frameStyle !== "none";
+        const hasValidLogo = Boolean(logoImg && logoImg.complete && logoImg.naturalWidth > 0);
+
+        if (window.qrcode.stringToBytesFuncs && window.qrcode.stringToBytesFuncs["UTF-8"]) {
+          window.qrcode.stringToBytes = window.qrcode.stringToBytesFuncs["UTF-8"];
+        }
+        const qr = window.qrcode(0, hasValidLogo ? "H" : "M");
+        qr.addData(cfg.encodedContent, "Byte");
+        qr.make();
+        const matrixSize = qr.getModuleCount();
+
+        const headerHeight = frameStyle === "none" ? 0 :
+          frameStyle === "card" ? Math.round(sizePx * 0.14) :
+          frameStyle === "pay_banner" ? Math.round(sizePx * 0.18) : Math.round(sizePx * 0.15);
+
+        const rawShop = (cfg.shopName || "").trim();
+        const displayShop = (rawShop === "الإدارة الرئيسية" || rawShop === "Admin Studio") ? "" : rawShop;
+        const rawTitle = (cfg.title || "").trim();
+        const showTitleInCode = cfg.showTitleInCode !== false;
+        const codeTitle = showTitleInCode ? rawTitle : "";
+        const amt = (cfg.amount || "").trim();
+        const hasFooterContent = Boolean(codeTitle || amt);
+
+        const footerHeight = frameStyle === "none" ? 0 :
+          frameStyle === "card" ? Math.round(sizePx * (hasFooterContent ? 0.13 : 0.055)) :
+          Math.round(sizePx * (hasFooterContent ? 0.14 : 0.055));
+
+        const canvasW = sizePx;
+        const canvasH = hasFrame ? (sizePx + headerHeight + footerHeight) : sizePx;
+        canvas.width = canvasW;
+        canvas.height = canvasH;
+
+        const ctx = canvas.getContext("2d");
+        ctx.clearRect(0, 0, canvasW, canvasH);
+        ctx.fillStyle = bgColor;
+        ctx.fillRect(0, 0, canvasW, canvasH);
+
+        const cardMargin = hasFrame ? sizePx * 0.045 : 0;
+        const cardX = cardMargin, cardY = cardMargin;
+        const cardW = canvasW - cardMargin * 2, cardH = canvasH - cardMargin * 2;
+        const corner = sizePx * 0.05;
+
+        if (hasFrame) {
+          roundRectPath(ctx, cardX, cardY, cardW, cardH, corner);
+          ctx.fillStyle = bgColor;
+          ctx.fill();
+
+          if (frameStyle === "card") {
+            ctx.strokeStyle = hexAlpha(fgColor, 55 / 255);
+            ctx.lineWidth = sizePx * 0.01;
+            ctx.stroke();
+          } else if (frameStyle === "pay_banner") {
+            ctx.strokeStyle = hexAlpha(fgColor, 220 / 255);
+            ctx.lineWidth = sizePx * 0.01;
+            ctx.stroke();
+
+            ctx.fillStyle = fgColor;
+            roundRectPath(ctx, cardX, cardY, cardW, headerHeight, corner);
+            ctx.fill();
+            ctx.fillRect(cardX, cardY + headerHeight * 0.5, cardW, headerHeight * 0.5);
+          } else if (frameStyle === "luxury") {
+            ctx.strokeStyle = hexAlpha(fgColor, 230 / 255);
+            ctx.lineWidth = sizePx * 0.012;
+            ctx.stroke();
+
+            const innerInset = sizePx * 0.022;
+            roundRectPath(ctx, cardX + innerInset, cardY + innerInset, cardW - innerInset * 2, cardH - innerInset * 2, corner * 0.7);
+            ctx.strokeStyle = hexAlpha(fgColor, 110 / 255);
+            ctx.lineWidth = sizePx * 0.004;
+            ctx.stroke();
+          }
+
+          const bannerTextColor = isLightHex(fgColor) ? "#121419" : "#FFFFFF";
+          const headerTextColor = frameStyle === "pay_banner" ? bannerTextColor : fgColor;
+          const topLabel = (displayShop || (showTitleInCode ? rawTitle : "")).trim().slice(0, 28);
+          const headerY = cardY + headerHeight * 0.58;
+
+          if (hasValidLogo) {
+            const badgeSide = headerHeight * 0.58;
+            const badgeLeft = cardX + sizePx * 0.035;
+            const badgeTop = cardY + (headerHeight - badgeSide) / 2;
+            drawRoundedLogoBadge(ctx, logoImg, badgeLeft, badgeTop, badgeSide, badgeSide * 0.24, "#FFFFFF", headerTextColor, sizePx * 0.004);
+            if (topLabel) {
+              const safeTextW = Math.max(sizePx * 0.30, cardW - (badgeSide + sizePx * 0.06) * 2);
+              drawFittedText(ctx, topLabel, canvasW / 2, headerY, safeTextW, sizePx * 0.050, "800", headerTextColor);
+            }
+          } else if (topLabel) {
+            drawFittedText(ctx, topLabel, canvasW / 2, headerY, cardW - sizePx * 0.08, sizePx * 0.050, "800", headerTextColor);
+          }
+
+          if (frameStyle === "pay_banner") {
+            ctx.save();
+            ctx.fillStyle = hexAlpha(bannerTextColor, 215 / 255);
+            ctx.font = "700 " + (sizePx * 0.030) + "px Cairo, sans-serif";
+            ctx.textAlign = "center";
+            ctx.fillText("SCAN TO PAY • امسح الكود", canvasW / 2, cardY + headerHeight * 0.88);
+            ctx.restore();
+          }
+
+          const bottomParts = [];
+          if (codeTitle) bottomParts.push(codeTitle.slice(0, 26));
+          if (amt) bottomParts.push(amt);
+          const bottomLabel = bottomParts.join(" • ");
+          if (bottomLabel) {
+            const footerY = (cardY + cardH) - footerHeight * 0.34;
+            drawFittedText(ctx, bottomLabel, canvasW / 2, footerY, cardW - sizePx * 0.08, sizePx * 0.042, "700", fgColor);
+          }
+        }
+
+        const qrZoneSide = hasFrame ? sizePx * 0.84 : sizePx * 0.90;
+        const qrLeft = (canvasW - qrZoneSide) / 2;
+        const qrTop = hasFrame
+          ? (cardY + headerHeight + ((sizePx - cardMargin * 2) - qrZoneSide) * 0.42)
+          : ((canvasH - qrZoneSide) / 2);
+
+        const quietZone = 4;
+        const totalModules = matrixSize + quietZone * 2;
+        const moduleSize = qrZoneSide / totalModules;
+
+        roundRectPath(ctx, qrLeft, qrTop, qrZoneSide, qrZoneSide, sizePx * 0.025);
+        ctx.fillStyle = bgColor;
+        ctx.fill();
+
+        let centerRect = null, clearRect = null;
+        if (hasValidLogo) {
+          const bSide = qrZoneSide * 0.19;
+          const cx = qrLeft + qrZoneSide / 2;
+          const cy = qrTop + qrZoneSide / 2;
+          centerRect = { x: cx - bSide / 2, y: cy - bSide / 2, w: bSide, h: bSide };
+          const halo = moduleSize * 0.9;
+          clearRect = { l: centerRect.x - halo, t: centerRect.y - halo, r: centerRect.x + bSide + halo, b: centerRect.y + bSide + halo };
+        }
+
+        function isFinderZone(x, y) {
+          return (x < 7 && y < 7) || (x >= matrixSize - 7 && y < 7) || (x < 7 && y >= matrixSize - 7);
+        }
+
+        ctx.fillStyle = fgColor;
+        for (let y = 0; y < matrixSize; y++) {
+          for (let x = 0; x < matrixSize; x++) {
+            if (!qr.isDark(y, x)) continue;
+            const left = qrLeft + (x + quietZone) * moduleSize;
+            const top = qrTop + (y + quietZone) * moduleSize;
+            const finder = isFinderZone(x, y);
+
+            if (clearRect && !finder) {
+              const mCx = left + moduleSize / 2;
+              const mCy = top + moduleSize / 2;
+              if (mCx >= clearRect.l && mCx <= clearRect.r && mCy >= clearRect.t && mCy <= clearRect.b) continue;
+            }
+
+            if (finder) {
+              if (designStyle === "dots") {
+                roundRectPath(ctx, left, top, moduleSize + 0.4, moduleSize + 0.4, moduleSize * 0.2);
+                ctx.fill();
+              } else {
+                ctx.fillRect(left, top, moduleSize + 0.6, moduleSize + 0.6);
+              }
+            } else if (designStyle === "square") {
+              ctx.fillRect(left, top, moduleSize + 0.5, moduleSize + 0.5);
+            } else if (designStyle === "rounded") {
+              const pad = moduleSize * 0.07;
+              roundRectPath(ctx, left + pad, top + pad, moduleSize - pad * 2, moduleSize - pad * 2, moduleSize * 0.36);
+              ctx.fill();
+            } else {
+              ctx.beginPath();
+              ctx.arc(left + moduleSize / 2, top + moduleSize / 2, moduleSize * 0.43, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+        }
+
+        if (hasValidLogo && centerRect) {
+          drawRoundedLogoBadge(ctx, logoImg, centerRect.x, centerRect.y, centerRect.w, centerRect.w * 0.24, bgColor, fgColor, sizePx * 0.005);
+        }
+        return true;
+      }
+
+      function renderStyledQrToCanvas(canvas, cfg) {
+        if (!canvas || typeof window.qrcode !== "function") return false;
+        paintStyledQrCanvas(canvas, cfg, null);
+        if (isSafeImage(cfg.logoData, 90000)) {
+          const img = new Image();
+          if (/^https:\/\//i.test(cfg.logoData.trim())) img.crossOrigin = "anonymous";
+          img.onload = function () { paintStyledQrCanvas(canvas, cfg, img); };
+          img.src = cfg.logoData.trim();
+        }
+        return true;
+      }
+
+      function renderMenuQrDrawer() {
+        const t = I18N[currentLang];
         const canQr = typeof window.qrcode === "function";
-        btn.classList.toggle("hidden", !canQr);
+        el.menuToggleQrBtn.classList.toggle("hidden", !canQr);
         if (!canQr) return;
-        textEl.textContent = isVisible ? hideLabel : showLabel;
-        drawer.classList.toggle("hidden", !isVisible);
-        if (isVisible && box.childElementCount === 0) {
-          try {
-            const qr = window.qrcode(0, "M");
-            qr.addData(window.location.href); qr.make();
-            box.innerHTML = qr.createSvgTag(5, 2);
-            const svg = box.querySelector("svg");
-            if (svg) { svg.style.width = "168px"; svg.style.height = "168px"; svg.style.display = "block"; }
-          } catch (_) { btn.classList.add("hidden"); drawer.classList.add("hidden"); }
+        el.menuToggleQrText.textContent = menuQrVisible ? t.menuHideQr : t.menuShowQr;
+        el.menuQrDrawer.classList.toggle("hidden", !menuQrVisible);
+        if (menuQrVisible && currentMenuData) {
+          const st = currentMenuQrStyle || {};
+          renderStyledQrToCanvas(el.menuStyledQrCanvas, {
+            encodedContent: window.location.href,
+            shopName: currentMenuData.shopName,
+            title: currentMenuData.menuTitle,
+            amount: currentMenuData.phone,
+            logoData: currentMenuData.logoData,
+            fgColorHex: st.fgColorHex || (MENU_THEMES[currentMenuData.themeKey] || MENU_THEMES.bistro_gold).color,
+            bgColorHex: st.bgColorHex || "#FFFFFF",
+            qrDesignStyle: st.qrDesignStyle || "square",
+            frameStyle: st.frameStyle || "card",
+            showTitleInCode: st.showTitleInCode !== false
+          });
         }
       }
 
@@ -1033,6 +1450,7 @@
         const themeCfg = MENU_THEMES[menu.themeKey] || MENU_THEMES.bistro_gold;
         el.html.style.setProperty("--accent", themeCfg.color);
         el.html.style.setProperty("--accent-soft", themeCfg.soft);
+        el.html.style.setProperty("--accent-contrast", "#FFFFFF");
         el.menuHeroEl.classList.toggle("midnight", Boolean(themeCfg.midnight));
 
         const shopTitle = (menu.shopName || "").trim() || t.brand;
@@ -1158,15 +1576,39 @@
         const formattedTime = formatUpdatedAt(menu.updatedAt);
         el.menuUpdatedAtEl.textContent = formattedTime ? (t.updatedPrefix + formattedTime) : "";
         el.menuCodeIdPill.textContent = "#" + currentCodeId;
-        renderQrInto(el.menuToggleQrBtn, el.menuToggleQrText, el.menuQrDrawer, el.menuQrCanvasBox, menuQrVisible, t.menuShowQr, t.menuHideQr);
+        renderMenuQrDrawer();
         showView("menu");
+      }
+
+      function renderShowcaseQr(doc) {
+        if (!doc || typeof window.qrcode !== "function") {
+          el.qrShowcase.classList.add("hidden");
+          return;
+        }
+        const t = I18N[currentLang];
+        const styleKey = ["square", "dots", "rounded"].indexOf(doc.qrDesignStyle) !== -1 ? doc.qrDesignStyle : "square";
+        el.qrFgSwatch.style.backgroundColor = doc.fgColorHex || "#121419";
+        el.qrStyleLabelEl.textContent = t.styles[styleKey] || t.styles.square;
+
+        const ok = renderStyledQrToCanvas(el.styledQrCanvas, {
+          encodedContent: window.location.href,
+          shopName: doc.shopName,
+          title: doc.title,
+          amount: doc.amount,
+          logoData: doc.logoData,
+          fgColorHex: doc.fgColorHex,
+          bgColorHex: doc.bgColorHex,
+          qrDesignStyle: doc.qrDesignStyle,
+          frameStyle: doc.frameStyle,
+          showTitleInCode: doc.showTitleInCode
+        });
+        el.qrShowcase.classList.toggle("hidden", !ok);
       }
 
       function renderRecord(doc) {
         const t = I18N[currentLang];
         const cat = t.categories[doc.category] || t.categories.text;
-        el.html.style.setProperty("--accent", cat.color);
-        el.html.style.setProperty("--accent-soft", cat.soft);
+        applyRecordAccent(doc);
 
         const rawShop = (doc.shopName || "").trim();
         const displayShop = (rawShop === "الإدارة الرئيسية" || rawShop === "Admin Studio") ? "" : rawShop;
@@ -1199,6 +1641,8 @@
         const isWallet = ["vodafone_cash", "etisalat_cash", "orange_cash", "we_pay", "other_wallet"].includes(doc.category);
         let displayValue = rawTarget, payloadLabel = t.labels.data, copyLabel = t.copyData;
         let hintText = "", primaryHref = "", primaryLabel = "", primaryKind = "open", isLtr = false;
+
+        currentShareUrl = webUrl || "";
 
         if (doc.category === "vodafone_cash") {
           const phone = extractVodafoneDigits(rawTarget);
@@ -1234,6 +1678,7 @@
         el.payloadValueEl.textContent = displayValue;
         el.payloadValueEl.classList.toggle("ltr", isLtr);
         el.copyMainText.textContent = copyLabel;
+        el.shareText.textContent = currentShareUrl ? t.shareLink : t.shareData;
         el.hintNoteEl.textContent = hintText;
         el.hintNoteEl.classList.toggle("hidden", !hintText);
 
@@ -1249,7 +1694,7 @@
         const formattedTime = formatUpdatedAt(doc.updatedAt);
         el.updatedAtEl.textContent = formattedTime ? (t.updatedPrefix + formattedTime) : "";
         el.codeIdPill.textContent = "#" + currentCodeId;
-        renderQrInto(el.toggleQrBtn, el.toggleQrText, el.qrDrawer, el.qrCanvasBox, qrVisible, t.showQr, t.hideQr);
+        renderShowcaseQr(doc);
         showView("content");
       }
 
@@ -1292,7 +1737,7 @@
       }
 
       async function loadDynamicLink(codeId) {
-        showView("loading"); currentRecord = null; currentMenuData = null; currentMenuItems = [];
+        showView("loading"); currentRecord = null; currentMenuData = null; currentMenuItems = []; currentMenuQrStyle = null;
         try {
           const res = await fetch(FS_BASE + "/dynamic_links/" + encodeURIComponent(codeId), { cache: "no-store" });
           if (res.ok) {
@@ -1303,14 +1748,27 @@
             const targetContent = readStr(f.targetContent);
             if (!isActive) { el.errorDesc.textContent = I18N[currentLang].errorNotFound; showView("error"); return; }
 
+            const styleCfg = {
+              fgColorHex: readHexColor(f.fgColorHex, "#121419"),
+              bgColorHex: readHexColor(f.bgColorHex, "#FFFFFF"),
+              qrDesignStyle: readStr(f.qrDesignStyle) || "square",
+              frameStyle: readStr(f.frameStyle) || "card",
+              showTitleInCode: f.showTitleInCode ? f.showTitleInCode.booleanValue !== false : true
+            };
+
             if (category === "menu") {
+              currentMenuQrStyle = styleCfg;
               const bundle = await fetchMenuBundle(codeId);
               if (bundle) { currentMenuData = bundle.menu; currentMenuItems = bundle.items; renderMenu(currentMenuData, currentMenuItems); return; }
             }
             if (!targetContent) { el.errorDesc.textContent = I18N[currentLang].errorNotFound; showView("error"); return; }
             currentRecord = {
               shopName: readStr(f.shopName), title: readStr(f.title), category: category, targetContent: targetContent,
-              amount: readStr(f.amount), logoData: readStr(f.logoData), updatedAt: (f.updatedAt && f.updatedAt.timestampValue) || ""
+              amount: readStr(f.amount), logoData: readStr(f.logoData),
+              fgColorHex: styleCfg.fgColorHex, bgColorHex: styleCfg.bgColorHex,
+              qrDesignStyle: styleCfg.qrDesignStyle, frameStyle: styleCfg.frameStyle,
+              showTitleInCode: styleCfg.showTitleInCode,
+              updatedAt: (f.updatedAt && f.updatedAt.timestampValue) || ""
             };
             renderRecord(currentRecord); return;
           }
@@ -1322,23 +1780,71 @@
         }
       }
 
+      function downloadCanvasPng(canvas, filenameBase) {
+        if (!canvas) return;
+        const safeName = (filenameBase || "BarcodePro_QR").replace(/[^\w\u0600-\u06FF\- ]+/g, "_").trim().slice(0, 40) || "BarcodePro_QR";
+        const a = document.createElement("a");
+        a.download = safeName + ".png";
+        a.href = canvas.toDataURL("image/png");
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        showToast(I18N[currentLang].savedQrToast);
+      }
+
+      function shareCanvasImage(canvas, titleText) {
+        if (!canvas) return;
+        if (canvas.toBlob && navigator.share && navigator.canShare) {
+          canvas.toBlob(function (blob) {
+            if (!blob) { downloadCanvasPng(canvas, titleText); return; }
+            const file = new File([blob], "barcode_pro_qr.png", { type: "image/png" });
+            if (navigator.canShare({ files: [file] })) {
+              navigator.share({ title: titleText, files: [file] }).catch(function () {});
+            } else {
+              downloadCanvasPng(canvas, titleText);
+            }
+          }, "image/png");
+        } else {
+          downloadCanvasPng(canvas, titleText);
+        }
+      }
+
       el.langToggleBtn.addEventListener("click", function () { applyLang(currentLang === "ar" ? "en" : "ar"); });
       el.themeToggleBtn.addEventListener("click", function () { applyTheme(currentTheme === "dark" ? "light" : "dark"); });
       el.inlineCopyBtn.addEventListener("click", function () { copyText(currentCopyValue); });
       el.copyMainBtn.addEventListener("click", function () { copyText(currentCopyValue); });
-      function triggerShare(titleText) {
+
+      el.shareBtn.addEventListener("click", function () {
+        const titleText = el.shopNameEl.textContent || I18N[currentLang].brand;
+        const payload = currentShareUrl || currentCopyValue;
+        if (!payload) return;
+        if (navigator.share) {
+          const shareData = currentShareUrl
+            ? { title: titleText, url: currentShareUrl }
+            : { title: titleText, text: currentCopyValue };
+          navigator.share(shareData).catch(function (err) {
+            if (!err || err.name !== "AbortError") copyText(payload);
+          });
+        } else {
+          copyText(payload);
+        }
+      });
+
+      el.downloadQrBtn.addEventListener("click", function () {
+        downloadCanvasPng(el.styledQrCanvas, el.shopNameEl.textContent || currentCodeId);
+      });
+      el.shareQrImgBtn.addEventListener("click", function () {
+        shareCanvasImage(el.styledQrCanvas, el.shopNameEl.textContent || I18N[currentLang].brand);
+      });
+
+      el.menuShareBtn.addEventListener("click", function () {
+        const titleText = el.menuShopNameEl.textContent || I18N[currentLang].brand;
         if (navigator.share) navigator.share({ title: titleText, url: window.location.href }).catch(function () {});
         else copyText(window.location.href);
-      }
-      el.shareBtn.addEventListener("click", function () { triggerShare(el.shopNameEl.textContent || I18N[currentLang].brand); });
-      el.menuShareBtn.addEventListener("click", function () { triggerShare(el.menuShopNameEl.textContent || I18N[currentLang].brand); });
-      el.toggleQrBtn.addEventListener("click", function () {
-        qrVisible = !qrVisible;
-        renderQrInto(el.toggleQrBtn, el.toggleQrText, el.qrDrawer, el.qrCanvasBox, qrVisible, I18N[currentLang].showQr, I18N[currentLang].hideQr);
       });
       el.menuToggleQrBtn.addEventListener("click", function () {
         menuQrVisible = !menuQrVisible;
-        renderQrInto(el.menuToggleQrBtn, el.menuToggleQrText, el.menuQrDrawer, el.menuQrCanvasBox, menuQrVisible, I18N[currentLang].menuShowQr, I18N[currentLang].menuHideQr);
+        renderMenuQrDrawer();
       });
       el.menuSearchInput.addEventListener("input", function () {
         menuSearchTerm = el.menuSearchInput.value || "";
@@ -1352,9 +1858,8 @@
         else showToast(currentLang === "ar" ? "أدخل رمزًا صحيحًا (4 أحرف أو أرقام على الأقل)" : "Enter a valid code ID (min 4 chars)");
       });
       window.addEventListener("load", function () {
-        const t = I18N[currentLang];
-        if (currentMenuData) renderQrInto(el.menuToggleQrBtn, el.menuToggleQrText, el.menuQrDrawer, el.menuQrCanvasBox, menuQrVisible, t.menuShowQr, t.menuHideQr);
-        else if (currentRecord) renderQrInto(el.toggleQrBtn, el.toggleQrText, el.qrDrawer, el.qrCanvasBox, qrVisible, t.showQr, t.hideQr);
+        if (currentMenuData) renderMenuQrDrawer();
+        else if (currentRecord) renderShowcaseQr(currentRecord);
       });
 
       applyTheme(currentTheme); applyLang(currentLang);
