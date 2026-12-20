@@ -934,31 +934,142 @@
     .zone-picker-wrap {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-    }
-    .zone-pills {
-      display: flex;
-      flex-wrap: wrap;
       gap: 7px;
+      position: relative;
     }
-    .zone-pill {
-      min-height: 40px;
-      padding: 6px 12px;
-      border-radius: 12px;
-      border: 1px solid var(--border-strong);
+    .zone-dropdown {
+      width: 100%;
+      border-radius: 14px;
+      border: 1.5px solid var(--border-strong);
       background: var(--surface-solid);
+      overflow: hidden;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .zone-dropdown.open {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .zone-dropdown-trigger {
+      width: 100%;
+      min-height: 50px;
+      padding: 10px 14px;
+      border: none;
+      background: transparent;
       color: var(--text);
       font-family: inherit;
-      font-size: 0.82rem;
+      font-size: 0.9rem;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: start;
     }
-    .zone-pill.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-      box-shadow: 0 8px 18px -8px var(--accent);
+    .zone-dropdown-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      flex: 1;
+    }
+    .zone-dropdown-pin {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      color: var(--accent);
+    }
+    .zone-dropdown-name {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-weight: 800;
+    }
+    .zone-dropdown-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .zone-dropdown-fee {
+      font-family: "JetBrains Mono", "Cairo", monospace;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+      direction: ltr;
+    }
+    .zone-chevron {
+      width: 19px;
+      height: 19px;
+      color: var(--accent);
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      flex-shrink: 0;
+    }
+    .zone-dropdown.open .zone-chevron {
+      transform: rotate(180deg);
+    }
+    .zone-dropdown-menu {
+      border-top: 1px solid var(--border);
+      background: var(--surface-solid);
+      display: flex;
+      flex-direction: column;
+      max-height: 250px;
+      overflow-y: auto;
+    }
+    .zone-option {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 14px;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: start;
+      transition: background-color 0.14s ease;
+    }
+    .zone-option:last-child { border-bottom: none; }
+    .zone-option:hover { background: var(--surface-muted); }
+    .zone-option.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 800;
+    }
+    .zone-option-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .zone-option-fee {
+      font-family: "JetBrains Mono", "Cairo", monospace;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent);
+      direction: ltr;
+    }
+    .zone-option-check {
+      width: 16px;
+      height: 16px;
+      color: var(--accent);
+    }
+    .zone-live-note {
+      font-size: 0.72rem;
+      color: var(--text-soft);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
     }
     .table-banner {
       display: inline-flex;
@@ -1558,8 +1669,26 @@
           </div>
           <div id="tableDetectedBadge" class="table-banner hidden"></div>
           <div id="checkoutZoneWrap" class="zone-picker-wrap hidden">
-            <span class="amount-label" id="checkoutZoneLabel">اختر منطقة التوصيل</span>
-            <div class="zone-pills" id="checkoutZonePills"></div>
+            <span class="field-label" id="checkoutZoneLabel">اختر منطقة التوصيل</span>
+            <div class="zone-dropdown" id="checkoutZoneDropdown">
+              <button type="button" class="zone-dropdown-trigger" id="checkoutZoneToggleBtn" aria-expanded="false" aria-controls="checkoutZoneMenu">
+                <span class="zone-dropdown-left">
+                  <svg class="zone-dropdown-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                  <span class="zone-dropdown-name" id="checkoutZoneSelectedName">-</span>
+                </span>
+                <span class="zone-dropdown-right">
+                  <span class="zone-dropdown-fee" id="checkoutZoneSelectedFee"></span>
+                  <svg class="zone-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </span>
+              </button>
+              <div class="zone-dropdown-menu hidden" id="checkoutZoneMenu" role="listbox"></div>
+            </div>
+            <span class="zone-live-note" id="checkoutZoneLiveNote"></span>
           </div>
           <div id="checkoutPayMethodWrap" class="hidden" style="display:flex;flex-direction:column;gap:6px;">
             <span class="amount-label" id="checkoutPayMethodLabel">طريقة الدفع</span>
@@ -2046,7 +2175,10 @@
         checkoutErrorBox: $("checkoutErrorBox"),
         checkoutSubtotalLabel: $("checkoutSubtotalLabel"), checkoutSubtotalValue: $("checkoutSubtotalValue"),
         checkoutDeliveryRow: $("checkoutDeliveryRow"), checkoutDeliveryLabel: $("checkoutDeliveryLabel"), checkoutDeliveryValue: $("checkoutDeliveryValue"),
-        checkoutZoneWrap: $("checkoutZoneWrap"), checkoutZoneLabel: $("checkoutZoneLabel"), checkoutZonePills: $("checkoutZonePills"),
+        checkoutZoneWrap: $("checkoutZoneWrap"), checkoutZoneLabel: $("checkoutZoneLabel"),
+        checkoutZoneDropdown: $("checkoutZoneDropdown"), checkoutZoneToggleBtn: $("checkoutZoneToggleBtn"),
+        checkoutZoneSelectedName: $("checkoutZoneSelectedName"), checkoutZoneSelectedFee: $("checkoutZoneSelectedFee"),
+        checkoutZoneMenu: $("checkoutZoneMenu"), checkoutZoneLiveNote: $("checkoutZoneLiveNote"),
         tableDetectedBadge: $("tableDetectedBadge"), openLiveTrackBtn: $("openLiveTrackBtn"), openLiveTrackText: $("openLiveTrackText"),
         trackView: $("trackView"), trackLiveBadge: $("trackLiveBadge"), trackShopName: $("trackShopName"), trackOrderNumber: $("trackOrderNumber"),
         trackCancelledBox: $("trackCancelledBox"), trackStepsWrap: $("trackStepsWrap"),
@@ -2104,6 +2236,7 @@
       let menuQrVisible = false, orderQrOpen = false, origMenuConfirmedOpen = false, payAccordionOpen = false, orderItemsOpen = false, toastTimer = null;
       let cartQuantities = {}, menuStage = "browse", currentOrderType = "dine_in", currentPaymentMethod = "cash", confirmedOrder = null;
       let selectedZoneIdx = 0, prefilledTableNum = "", currentTrackingCode = "", trackPollTimer = null;
+      let zoneDropdownOpen = false, zonesPollTimer = null, lastZonesSignature = "", isZonesPolling = false;
       let selectedInvoiceStyle = "luxury_royal", orderQrOnlyMode = false, currentTrackInvoiceOrder = null, currentTrackMenu = null;
 
       function applyTheme(theme) {
@@ -2186,6 +2319,11 @@
         el.menuView.classList.toggle("hidden", name !== "menu");
         if (el.trackView) el.trackView.classList.toggle("hidden", name !== "track");
         if (name !== "track" && trackPollTimer) { clearInterval(trackPollTimer); trackPollTimer = null; }
+        if (name === "menu" && currentCodeId) {
+          startMenuZonesLiveSync();
+        } else {
+          stopMenuZonesLiveSync();
+        }
       }
 
       function extractCodeId() {
@@ -2692,18 +2830,74 @@
             el.otypeDelivery.textContent = configuredFee > 0 ? (t.otypeDelivery + " (+" + formatPrice(configuredFee) + ")") : t.otypeDelivery;
           }
           const showZones = currentOrderType === "delivery" && zones.length > 0;
-          if (el.checkoutZoneWrap && el.checkoutZonePills) {
+          if (el.checkoutZoneWrap && el.checkoutZoneDropdown && el.checkoutZoneMenu) {
             el.checkoutZoneWrap.classList.toggle("hidden", !showZones);
-            if (el.checkoutZoneLabel) el.checkoutZoneLabel.textContent = currentLang === "ar" ? "اختر منطقة التوصيل" : "Select delivery zone";
-            el.checkoutZonePills.innerHTML = "";
-            if (showZones) {
+            if (!showZones) {
+              zoneDropdownOpen = false;
+            }
+            if (el.checkoutZoneLabel) {
+              el.checkoutZoneLabel.textContent = currentLang === "ar" ? "اختر منطقة التوصيل" : "Select delivery zone";
+            }
+            if (el.checkoutZoneLiveNote) {
+              el.checkoutZoneLiveNote.textContent = currentLang === "ar"
+                ? ("محدّث تلقائيًا • " + zones.length + " مناطق متاحة")
+                : ("Live synced • " + zones.length + " zones available");
+            }
+            el.checkoutZoneDropdown.classList.toggle("open", zoneDropdownOpen && showZones);
+            if (el.checkoutZoneToggleBtn) {
+              el.checkoutZoneToggleBtn.setAttribute("aria-expanded", (zoneDropdownOpen && showZones) ? "true" : "false");
+            }
+            el.checkoutZoneMenu.classList.toggle("hidden", !(zoneDropdownOpen && showZones));
+            el.checkoutZoneMenu.innerHTML = "";
+            if (showZones && activeZone) {
+              if (el.checkoutZoneSelectedName) el.checkoutZoneSelectedName.textContent = activeZone.name;
+              if (el.checkoutZoneSelectedFee) {
+                el.checkoutZoneSelectedFee.textContent = activeZone.fee > 0
+                  ? ("+" + formatPrice(activeZone.fee) + " " + currency)
+                  : t.deliveryFreeLabel;
+              }
               zones.forEach(function (z, idx) {
-                const btn = document.createElement("button");
-                btn.type = "button";
-                btn.className = "zone-pill" + (idx === selectedZoneIdx ? " active" : "");
-                btn.textContent = z.name + " (+" + formatPrice(z.fee) + " " + currency + ")";
-                btn.addEventListener("click", function () { selectedZoneIdx = idx; updateCartBarAndStage(); });
-                el.checkoutZonePills.appendChild(btn);
+                const isSel = idx === selectedZoneIdx;
+                const opt = document.createElement("button");
+                opt.type = "button";
+                opt.setAttribute("role", "option");
+                opt.setAttribute("aria-selected", isSel ? "true" : "false");
+                opt.className = "zone-option" + (isSel ? " active" : "");
+
+                const nameSpan = document.createElement("span");
+                nameSpan.textContent = z.name;
+                nameSpan.style.flex = "1";
+                nameSpan.style.minWidth = "0";
+                nameSpan.style.overflow = "hidden";
+                nameSpan.style.textOverflow = "ellipsis";
+                nameSpan.style.whiteSpace = "nowrap";
+
+                const rightSpan = document.createElement("span");
+                rightSpan.className = "zone-option-right";
+
+                const feeSpan = document.createElement("span");
+                feeSpan.className = "zone-option-fee";
+                feeSpan.textContent = z.fee > 0 ? ("+" + formatPrice(z.fee) + " " + currency) : t.deliveryFreeLabel;
+                rightSpan.appendChild(feeSpan);
+
+                if (isSel) {
+                  const chk = document.createElement("span");
+                  chk.className = "zone-option-check";
+                  chk.textContent = "✓";
+                  chk.style.fontWeight = "900";
+                  chk.style.display = "grid";
+                  chk.style.placeItems = "center";
+                  rightSpan.appendChild(chk);
+                }
+
+                opt.appendChild(nameSpan);
+                opt.appendChild(rightSpan);
+                opt.addEventListener("click", function () {
+                  selectedZoneIdx = idx;
+                  zoneDropdownOpen = false;
+                  updateCartBarAndStage();
+                });
+                el.checkoutZoneMenu.appendChild(opt);
               });
             }
           }
@@ -3306,12 +3500,7 @@
             address: readStr(mf.address), logoData: readStr(mf.logoData),
             themeKey: readStr(mf.themeKey) || "bistro_gold", currency: readStr(mf.currency) || "EGP",
             deliveryFee: Math.max(0, readNum(mf.deliveryFee)),
-            deliveryZones: (mf.deliveryZones && mf.deliveryZones.arrayValue && Array.isArray(mf.deliveryZones.arrayValue.values))
-              ? mf.deliveryZones.arrayValue.values.map(function (v) {
-                  const zf = (v && v.mapValue && v.mapValue.fields) || {};
-                  return { name: readStr(zf.name), fee: Math.max(0, readNum(zf.fee)) };
-                }).filter(function (z) { return z.name.trim().length > 0; })
-              : [],
+            deliveryZones: parseDeliveryZonesField(mf.deliveryZones),
             paymentBarcodeId: readStr(mf.paymentBarcodeId),
             paymentCategory: readStr(mf.paymentCategory),
             paymentTitle: readStr(mf.paymentTitle),
@@ -3328,6 +3517,83 @@
           items: itemsRes.items,
           itemsError: itemsRes.error
         };
+      }
+
+      function parseDeliveryZonesField(field) {
+        if (!field || !field.arrayValue || !Array.isArray(field.arrayValue.values)) return [];
+        return field.arrayValue.values.map(function (v) {
+          const zf = (v && v.mapValue && v.mapValue.fields) || {};
+          return { name: readStr(zf.name), fee: Math.max(0, readNum(zf.fee)) };
+        }).filter(function (z) { return z.name.trim().length > 0; });
+      }
+
+      function getZonesSignature(zones, fallbackFee) {
+        const list = Array.isArray(zones) ? zones : [];
+        return String(Number(fallbackFee || 0)) + "|" + list.map(function (z) {
+          return String(z.name || "").trim() + ":" + String(Number(z.fee || 0));
+        }).join(";");
+      }
+
+      async function refreshMenuDeliveryZonesLive(notifyIfChanged) {
+        if (!currentCodeId || !currentMenuData || isZonesPolling) return;
+        if (document.hidden && !notifyIfChanged) return;
+        if (el.menuView.classList.contains("hidden")) return;
+        isZonesPolling = true;
+        try {
+          const res = await fetch(FS_BASE + "/menus/" + encodeURIComponent(currentCodeId), { cache: "no-store" });
+          if (!res.ok) return;
+          const json = await res.json();
+          const mf = (json && json.fields) || {};
+          const freshZones = parseDeliveryZonesField(mf.deliveryZones);
+          const freshFee = Math.max(0, readNum(mf.deliveryFee));
+          const freshSig = getZonesSignature(freshZones, freshFee);
+          const prevSig = lastZonesSignature || getZonesSignature(currentMenuData.deliveryZones, currentMenuData.deliveryFee);
+          if (freshSig !== prevSig) {
+            const prevSelectedName = (Array.isArray(currentMenuData.deliveryZones) && currentMenuData.deliveryZones[selectedZoneIdx])
+              ? currentMenuData.deliveryZones[selectedZoneIdx].name
+              : "";
+            const prevCount = Array.isArray(currentMenuData.deliveryZones) ? currentMenuData.deliveryZones.length : 0;
+            currentMenuData.deliveryZones = freshZones;
+            currentMenuData.deliveryFee = freshFee;
+            lastZonesSignature = freshSig;
+            if (prevSelectedName) {
+              const foundIdx = freshZones.findIndex(function (z) { return z.name === prevSelectedName; });
+              selectedZoneIdx = foundIdx >= 0 ? foundIdx : 0;
+            } else if (selectedZoneIdx >= freshZones.length) {
+              selectedZoneIdx = 0;
+            }
+            updateCartBarAndStage();
+            if (notifyIfChanged !== false && (prevCount > 0 || freshZones.length > 0)) {
+              showToast(currentLang === "ar"
+                ? "تم تحديث مناطق التوصيل تلقائيًا"
+                : "Delivery zones updated automatically");
+            }
+          } else {
+            lastZonesSignature = freshSig;
+          }
+        } catch (_) {
+        } finally {
+          isZonesPolling = false;
+        }
+      }
+
+      function startMenuZonesLiveSync() {
+        if (zonesPollTimer) return;
+        if (currentMenuData) {
+          lastZonesSignature = getZonesSignature(currentMenuData.deliveryZones, currentMenuData.deliveryFee);
+        }
+        zonesPollTimer = setInterval(function () {
+          if (document.visibilityState === "visible") {
+            refreshMenuDeliveryZonesLive(true);
+          }
+        }, 5000);
+      }
+
+      function stopMenuZonesLiveSync() {
+        if (zonesPollTimer) {
+          clearInterval(zonesPollTimer);
+          zonesPollTimer = null;
+        }
       }
 
       async function loadDynamicLink(codeId) {
@@ -3498,11 +3764,41 @@
       [el.otypeDineIn, el.otypeTakeaway, el.otypeDelivery].forEach(function (btn) {
         btn.addEventListener("click", function () {
           currentOrderType = btn.getAttribute("data-otype") || "dine_in";
+          if (currentOrderType !== "delivery") zoneDropdownOpen = false;
           [el.otypeDineIn, el.otypeTakeaway, el.otypeDelivery].forEach(function (b) {
             b.classList.toggle("active", b === btn);
           });
           updateCartBarAndStage();
+          if (currentOrderType === "delivery") {
+            refreshMenuDeliveryZonesLive(true);
+          }
         });
+      });
+      if (el.checkoutZoneToggleBtn) {
+        el.checkoutZoneToggleBtn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          zoneDropdownOpen = !zoneDropdownOpen;
+          updateCartBarAndStage();
+          if (zoneDropdownOpen) {
+            refreshMenuDeliveryZonesLive(true);
+          }
+        });
+      }
+      document.addEventListener("click", function (e) {
+        if (zoneDropdownOpen && el.checkoutZoneDropdown && !el.checkoutZoneDropdown.contains(e.target)) {
+          zoneDropdownOpen = false;
+          updateCartBarAndStage();
+        }
+      });
+      document.addEventListener("visibilitychange", function () {
+        if (document.visibilityState === "visible" && currentMenuData && !el.menuView.classList.contains("hidden")) {
+          refreshMenuDeliveryZonesLive(true);
+        }
+      });
+      window.addEventListener("focus", function () {
+        if (currentMenuData && !el.menuView.classList.contains("hidden")) {
+          refreshMenuDeliveryZonesLive(true);
+        }
       });
       [el.pmCashBtn, el.pmWalletBtn].forEach(function (btn) {
         btn.addEventListener("click", function () {
