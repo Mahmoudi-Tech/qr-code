@@ -1668,6 +1668,17 @@
             <button type="button" class="order-type-pill" data-otype="delivery" id="otypeDelivery">دليفري</button>
           </div>
           <div id="tableDetectedBadge" class="table-banner hidden"></div>
+          <div id="checkoutPayMethodWrap" class="hidden" style="display:flex;flex-direction:column;gap:6px;">
+            <span class="amount-label" id="checkoutPayMethodLabel">طريقة الدفع</span>
+            <div class="order-type-row" style="grid-template-columns:1fr 1fr;">
+              <button type="button" class="order-type-pill active" data-pm="cash" id="pmCashBtn">كاش (عند الاستلام / الكاشير)</button>
+              <button type="button" class="order-type-pill" data-pm="wallet" id="pmWalletBtn">دفع إلكتروني / محفظة</button>
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="orderNameInput"><span id="orderNameLabelEl">الاسم الكامل</span><span class="field-req-star">*</span></label>
+            <input id="orderNameInput" class="order-input" type="text" required placeholder="أدخل الاسم بالكامل (مطلوب)" maxlength="80" />
+          </div>
           <div id="checkoutZoneWrap" class="zone-picker-wrap hidden">
             <span class="field-label" id="checkoutZoneLabel">اختر منطقة التوصيل</span>
             <div class="zone-dropdown" id="checkoutZoneDropdown">
@@ -1680,7 +1691,6 @@
                   <span class="zone-dropdown-name" id="checkoutZoneSelectedName">-</span>
                 </span>
                 <span class="zone-dropdown-right">
-                  <span class="zone-dropdown-fee" id="checkoutZoneSelectedFee"></span>
                   <svg class="zone-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <polyline points="6 9 12 15 18 9"></polyline>
                   </svg>
@@ -1689,17 +1699,6 @@
               <div class="zone-dropdown-menu hidden" id="checkoutZoneMenu" role="listbox"></div>
             </div>
             <span class="zone-live-note" id="checkoutZoneLiveNote"></span>
-          </div>
-          <div id="checkoutPayMethodWrap" class="hidden" style="display:flex;flex-direction:column;gap:6px;">
-            <span class="amount-label" id="checkoutPayMethodLabel">طريقة الدفع</span>
-            <div class="order-type-row" style="grid-template-columns:1fr 1fr;">
-              <button type="button" class="order-type-pill active" data-pm="cash" id="pmCashBtn">كاش (عند الاستلام / الكاشير)</button>
-              <button type="button" class="order-type-pill" data-pm="wallet" id="pmWalletBtn">دفع إلكتروني / محفظة</button>
-            </div>
-          </div>
-          <div class="field-group">
-            <label class="field-label" for="orderNameInput"><span id="orderNameLabelEl">الاسم الكامل</span><span class="field-req-star">*</span></label>
-            <input id="orderNameInput" class="order-input" type="text" required placeholder="أدخل الاسم بالكامل (مطلوب)" maxlength="80" />
           </div>
           <div class="field-group">
             <label class="field-label" for="orderTableInput"><span id="orderAddressLabelEl">العنوان بالتفصيل / رقم الطاولة</span><span class="field-req-star">*</span></label>
@@ -2851,11 +2850,6 @@
             el.checkoutZoneMenu.innerHTML = "";
             if (showZones && activeZone) {
               if (el.checkoutZoneSelectedName) el.checkoutZoneSelectedName.textContent = activeZone.name;
-              if (el.checkoutZoneSelectedFee) {
-                el.checkoutZoneSelectedFee.textContent = activeZone.fee > 0
-                  ? ("+" + formatPrice(activeZone.fee) + " " + currency)
-                  : t.deliveryFreeLabel;
-              }
               zones.forEach(function (z, idx) {
                 const isSel = idx === selectedZoneIdx;
                 const opt = document.createElement("button");
@@ -2872,13 +2866,7 @@
                 nameSpan.style.textOverflow = "ellipsis";
                 nameSpan.style.whiteSpace = "nowrap";
 
-                const rightSpan = document.createElement("span");
-                rightSpan.className = "zone-option-right";
-
-                const feeSpan = document.createElement("span");
-                feeSpan.className = "zone-option-fee";
-                feeSpan.textContent = z.fee > 0 ? ("+" + formatPrice(z.fee) + " " + currency) : t.deliveryFreeLabel;
-                rightSpan.appendChild(feeSpan);
+                opt.appendChild(nameSpan);
 
                 if (isSel) {
                   const chk = document.createElement("span");
@@ -2887,11 +2875,10 @@
                   chk.style.fontWeight = "900";
                   chk.style.display = "grid";
                   chk.style.placeItems = "center";
-                  rightSpan.appendChild(chk);
+                  chk.style.flexShrink = "0";
+                  opt.appendChild(chk);
                 }
 
-                opt.appendChild(nameSpan);
-                opt.appendChild(rightSpan);
                 opt.addEventListener("click", function () {
                   selectedZoneIdx = idx;
                   zoneDropdownOpen = false;
