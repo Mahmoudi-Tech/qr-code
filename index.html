@@ -3,52 +3,54 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0B132B" />
+  <meta name="theme-color" content="#181512" />
   <title>باركود برو | Barcode Pro</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #F5F6FA;
-      --bg-dot: rgba(11, 19, 43, 0.08);
-      --surface: rgba(255, 255, 255, 0.94);
+      --bg: #FAF8F4;
+      --surface: rgba(255, 255, 255, 0.98);
       --surface-solid: #FFFFFF;
-      --surface-muted: #EEF1F7;
-      --border: rgba(11, 19, 43, 0.09);
-      --border-strong: rgba(11, 19, 43, 0.16);
-      --text: #0B132B;
-      --text-muted: #475569;
-      --text-soft: #64748B;
-      --accent: #059669;
-      --accent-soft: rgba(5, 150, 105, 0.12);
+      --surface-muted: #F3EFE8;
+      --surface-elevated: #FFFDF9;
+      --border: rgba(28, 25, 23, 0.085);
+      --border-strong: rgba(28, 25, 23, 0.16);
+      --text: #18181B;
+      --text-muted: #57534E;
+      --text-soft: #78716C;
+      --accent: #0F766E;
+      --accent-soft: rgba(15, 118, 110, 0.10);
       --accent-contrast: #FFFFFF;
-      --gold: #D97706;
-      --gold-soft: rgba(217, 119, 6, 0.13);
-      --success: #059669;
-      --success-soft: rgba(5, 150, 105, 0.12);
-      --danger: #DC2626;
-      --danger-soft: rgba(220, 38, 38, 0.11);
-      --shadow-card: 0 28px 65px -16px rgba(11, 19, 43, 0.16), 0 6px 20px -6px rgba(11, 19, 43, 0.07);
-      --radius-xl: 30px;
-      --radius-lg: 20px;
-      --radius-md: 15px;
+      --gold: #B45309;
+      --gold-soft: rgba(180, 83, 9, 0.10);
+      --success: #047857;
+      --success-soft: rgba(4, 120, 87, 0.10);
+      --danger: #B91C1C;
+      --danger-soft: rgba(185, 28, 28, 0.09);
+      --shadow-card: 0 26px 64px -26px rgba(28, 25, 23, 0.16), 0 4px 18px -8px rgba(28, 25, 23, 0.06);
+      --shadow-soft: 0 10px 26px -16px rgba(28, 25, 23, 0.16);
+      --radius-xl: 26px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
     }
 
     html[data-theme="dark"] {
-      --bg: #060A13;
-      --bg-dot: rgba(148, 163, 184, 0.11);
-      --surface: rgba(15, 22, 36, 0.92);
-      --surface-solid: #0F1624;
-      --surface-muted: #162033;
-      --border: rgba(148, 163, 184, 0.14);
-      --border-strong: rgba(148, 163, 184, 0.24);
-      --text: #F8FAFC;
-      --text-muted: #CBD5E1;
-      --text-soft: #94A3B8;
-      --gold: #F3C463;
-      --gold-soft: rgba(243, 196, 99, 0.16);
-      --shadow-card: 0 30px 75px -14px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.05);
+      --bg: #0C0B0A;
+      --surface: rgba(22, 20, 18, 0.97);
+      --surface-solid: #161412;
+      --surface-muted: #201C18;
+      --surface-elevated: #1A1714;
+      --border: rgba(245, 238, 224, 0.09);
+      --border-strong: rgba(245, 238, 224, 0.17);
+      --text: #FAF8F4;
+      --text-muted: #D6D3D1;
+      --text-soft: #A8A29E;
+      --gold: #E5B95C;
+      --gold-soft: rgba(229, 185, 92, 0.14);
+      --shadow-card: 0 34px 80px -22px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(245, 238, 224, 0.05);
+      --shadow-soft: 0 12px 28px -14px rgba(0, 0, 0, 0.6);
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -57,62 +59,70 @@
       margin: 0;
       min-height: 100dvh;
       font-family: "Cairo", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-variant-numeric: tabular-nums;
       color: var(--text);
       background-color: var(--bg);
       background-image:
-        radial-gradient(720px circle at 12% 8%, var(--accent-soft), transparent 58%),
-        radial-gradient(620px circle at 88% 88%, var(--gold-soft), transparent 60%),
-        radial-gradient(var(--bg-dot) 1.25px, transparent 1.25px);
-      background-size: 100% 100%, 100% 100%, 22px 22px;
+        radial-gradient(900px circle at 15% -5%, var(--gold-soft), transparent 55%),
+        radial-gradient(820px circle at 90% 105%, var(--accent-soft), transparent 55%);
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: 18px 14px 32px;
+      justify-content: flex-start;
+      padding: 18px 14px 36px;
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     .shell {
       width: 100%;
-      max-width: 480px;
+      max-width: 500px;
+      margin: auto 0;
       display: flex;
       flex-direction: column;
       gap: 14px;
       transition: max-width 0.25s ease;
     }
-    .shell.menu-mode { max-width: 720px; }
+    .shell.menu-mode { max-width: 760px; margin: 0; }
+    .shell.invoice-mode { max-width: 560px; margin: 0; }
 
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 6px 10px;
-      border-radius: 999px;
+      padding: 8px 12px;
+      border-radius: 18px;
       background: var(--surface);
       border: 1px solid var(--border);
-      backdrop-filter: blur(14px);
+      box-shadow: 0 6px 20px -16px rgba(28, 25, 23, 0.28);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
     }
 
     .brand-mini {
       display: inline-flex;
       align-items: center;
-      gap: 9px;
-      font-size: 0.92rem;
+      gap: 10px;
+      font-size: 0.94rem;
       font-weight: 800;
+      letter-spacing: -0.01em;
       color: var(--text);
       text-decoration: none;
-      padding-inline: 4px;
+      padding-inline: 2px;
     }
 
     .brand-dot {
-      width: 30px;
-      height: 30px;
+      width: 32px;
+      height: 32px;
       border-radius: 10px;
-      background: linear-gradient(135deg, #0B132B, var(--accent));
-      color: #F3C463;
+      background: linear-gradient(145deg, #1C1917, #292524);
+      border: 1px solid rgba(229, 185, 92, 0.35);
+      color: #E5B95C;
       display: grid;
       place-items: center;
-      box-shadow: 0 6px 16px -4px var(--accent-soft);
+    }
+    html[data-theme="dark"] .brand-dot {
+      background: linear-gradient(145deg, #292524, #1C1917);
+      border-color: rgba(229, 185, 92, 0.45);
     }
 
     .topbar-actions { display: flex; align-items: center; gap: 7px; }
@@ -120,7 +130,7 @@
     .icon-pill {
       height: 36px;
       padding: 0 13px;
-      border-radius: 999px;
+      border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--surface-muted);
       color: var(--text);
@@ -132,34 +142,33 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      transition: transform 0.14s ease, border-color 0.14s ease;
+      transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
     }
-    .icon-pill:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+    .icon-pill:hover { border-color: var(--border-strong); background: var(--surface-solid); }
     .icon-pill.square { width: 36px; padding: 0; }
 
     .card {
       position: relative;
       overflow: hidden;
       background: var(--surface);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
       border: 1px solid var(--border);
       border-radius: var(--radius-xl);
       box-shadow: var(--shadow-card);
-      padding: 24px 20px 22px;
-      animation: cardEnter 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+      padding: 26px 22px 24px;
+      animation: cardEnter 0.34s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .card::before {
       content: "";
       position: absolute;
       inset: 0 0 auto 0;
-      height: 4px;
-      background: linear-gradient(90deg, var(--accent), var(--gold), var(--accent));
+      height: 2px;
+      background: linear-gradient(90deg, transparent 4%, color-mix(in srgb, var(--gold) 78%, transparent) 30%, color-mix(in srgb, var(--gold) 78%, transparent) 70%, transparent 96%);
+      opacity: 0.9;
     }
 
     @keyframes cardEnter {
-      from { opacity: 0; transform: translateY(14px) scale(0.985); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
     }
     .hidden { display: none !important; }
 
@@ -174,12 +183,12 @@
     }
 
     .logo-wrap {
-      width: 90px;
-      height: 90px;
-      border-radius: 26px;
-      padding: 4px;
-      background: linear-gradient(135deg, var(--accent), var(--gold));
-      box-shadow: 0 14px 30px -10px rgba(11, 19, 43, 0.28);
+      width: 88px;
+      height: 88px;
+      border-radius: 22px;
+      padding: 3px;
+      background: linear-gradient(145deg, var(--gold), color-mix(in srgb, var(--accent) 70%, var(--gold)));
+      box-shadow: 0 12px 26px -14px rgba(28, 25, 23, 0.32);
       display: grid;
       place-items: center;
       overflow: hidden;
@@ -187,7 +196,7 @@
     .logo-inner {
       width: 100%;
       height: 100%;
-      border-radius: 22px;
+      border-radius: 19px;
       background: var(--surface-solid);
       overflow: hidden;
       display: grid;
@@ -197,11 +206,11 @@
     .logo-fallback {
       width: 100%;
       height: 100%;
-      background: linear-gradient(135deg, #0B132B, var(--accent));
-      color: #F3C463;
+      background: linear-gradient(145deg, #1C1917, #292524);
+      color: #E5B95C;
       display: grid;
       place-items: center;
-      font-size: 1.9rem;
+      font-size: 1.85rem;
       font-weight: 800;
     }
 
@@ -214,22 +223,22 @@
       padding: 4px 12px;
       border-radius: 999px;
       font-size: 0.76rem;
-      font-weight: 800;
+      font-weight: 700;
       line-height: 1.3;
     }
-    .badge-verified { background: var(--success-soft); color: var(--success); }
-    .badge-cat { background: var(--accent-soft); color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent); }
+    .badge-verified { background: var(--success-soft); color: var(--success); border: 1px solid color-mix(in srgb, var(--success) 20%, transparent); }
+    .badge-cat { background: var(--gold-soft); color: var(--gold); border: 1px solid color-mix(in srgb, var(--gold) 24%, transparent); }
 
     .pulse-dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
       background: var(--success);
-      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.24);
+      box-shadow: 0 0 0 3px rgba(4, 120, 87, 0.22);
     }
 
-    .shop-name { margin: 0; font-size: 1.42rem; font-weight: 800; line-height: 1.25; }
-    .code-title { margin: 0; font-size: 0.96rem; font-weight: 600; color: var(--text-muted); }
+    .shop-name { margin: 0; font-size: 1.44rem; font-weight: 800; line-height: 1.28; letter-spacing: -0.015em; }
+    .code-title { margin: 0; font-size: 0.94rem; font-weight: 500; color: var(--text-muted); line-height: 1.5; }
 
     /* Amount & Payload Boxes */
     .amount-box {
@@ -316,21 +325,21 @@
     }
     .btn:active { transform: scale(0.985); }
     .btn-primary {
-      background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 82%, #0B132B));
+      background: var(--accent);
       color: var(--accent-contrast);
-      box-shadow: 0 12px 26px -10px var(--accent);
+      box-shadow: 0 10px 22px -12px color-mix(in srgb, var(--accent) 70%, #000);
     }
     .btn-primary:hover { filter: brightness(1.06); }
     .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .btn-secondary {
-      background: var(--surface-solid);
+      background: var(--surface-elevated);
       color: var(--text);
       border: 1px solid var(--border-strong);
       min-height: 46px;
       font-size: 0.88rem;
       font-weight: 700;
     }
-    .btn-secondary:hover { background: var(--surface-muted); }
+    .btn-secondary:hover { background: var(--surface-muted); border-color: var(--border-strong); }
 
     /* Styled Original QR Showcase */
     .qr-showcase {
@@ -578,44 +587,48 @@
       direction: ltr;
     }
 
-    /* Culinary Digital Menu View */
+    /* Editorial Hospitality Digital Menu View */
     .menu-hero {
       position: relative;
       overflow: hidden;
-      border-radius: 24px;
-      padding: 22px 18px;
-      background:
-        radial-gradient(circle at top left, color-mix(in srgb, var(--accent) 22%, transparent), transparent 58%),
-        linear-gradient(145deg, var(--accent-soft), var(--gold-soft));
-      border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
-      box-shadow: 0 18px 38px -22px color-mix(in srgb, var(--accent) 45%, transparent);
+      border-radius: 22px;
+      padding: 24px 20px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-soft);
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 15px;
       margin-bottom: 18px;
     }
+    .menu-hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--gold));
+      opacity: 0.7;
+    }
     .menu-hero.midnight {
-      background:
-        radial-gradient(circle at top right, rgba(243, 196, 99, 0.22), transparent 55%),
-        linear-gradient(145deg, #090E1A, #162033);
-      color: #F8FAFC;
-      border-color: rgba(243, 196, 99, 0.45);
+      background: linear-gradient(155deg, #171412, #241F1A);
+      color: #FAF8F4;
+      border-color: rgba(229, 185, 92, 0.35);
     }
     .menu-hero.midnight .code-title,
-    .menu-hero.midnight .menu-info-pill { color: #CBD5E1; }
+    .menu-hero.midnight .menu-info-pill { color: #D6D3D1; }
     .menu-hero.midnight .menu-info-pill {
-      background: rgba(255, 255, 255, 0.09);
-      border-color: rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.07);
+      border-color: rgba(245, 238, 224, 0.14);
     }
-    .menu-hero-top { display: flex; align-items: center; gap: 14px; }
+    .menu-hero-top { display: flex; align-items: center; gap: 15px; }
     .menu-logo-box {
-      width: 82px;
-      height: 82px;
-      border-radius: 24px;
+      width: 80px;
+      height: 80px;
+      border-radius: 20px;
       flex-shrink: 0;
       padding: 3px;
-      background: linear-gradient(135deg, var(--accent), var(--gold));
-      box-shadow: 0 14px 28px -10px rgba(11, 19, 43, 0.34);
+      background: linear-gradient(145deg, var(--gold), color-mix(in srgb, var(--accent) 60%, var(--gold)));
+      box-shadow: 0 10px 22px -12px rgba(28, 25, 23, 0.35);
       overflow: hidden;
     }
     .menu-hero-titles { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
@@ -716,24 +729,25 @@
     .meal-card {
       background: var(--surface-solid);
       border: 1px solid var(--border);
-      border-radius: 22px;
+      border-radius: 18px;
       overflow: hidden;
       display: flex;
-      gap: 13px;
+      gap: 14px;
       padding: 12px;
       align-items: center;
-      box-shadow: 0 10px 24px -18px rgba(11, 19, 43, 0.25);
+      box-shadow: 0 4px 16px -12px rgba(28, 25, 23, 0.22);
       transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
     }
-    .meal-card.has-offer { border-color: color-mix(in srgb, var(--accent) 44%, transparent); }
-    .meal-card:hover { transform: translateY(-2px); box-shadow: 0 16px 32px -18px rgba(11, 19, 43, 0.3); }
+    .meal-card.has-offer { border-color: color-mix(in srgb, var(--gold) 42%, transparent); }
+    .meal-card:hover { transform: translateY(-2px); border-color: var(--border-strong); box-shadow: 0 14px 28px -18px rgba(28, 25, 23, 0.28); }
 
     .meal-photo-box {
       position: relative;
-      width: 106px;
-      height: 106px;
-      border-radius: 17px;
-      background: linear-gradient(135deg, var(--surface-muted), var(--accent-soft));
+      width: 102px;
+      height: 102px;
+      border-radius: 14px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
       flex-shrink: 0;
       overflow: hidden;
       display: grid;
@@ -812,26 +826,25 @@
     .qty-val { font-family: "JetBrains Mono", monospace; font-size: 0.88rem; font-weight: 800; color: var(--accent); min-width: 18px; text-align: center; }
 
     .cart-bar {
-      position: sticky; bottom: 10px; z-index: 25;
-      margin: 12px 0; padding: 13px 16px; border-radius: 20px;
-      background: rgba(11, 19, 43, 0.94);
+      position: sticky; bottom: 12px; z-index: 25;
+      margin: 14px 0 4px; padding: 12px 15px; border-radius: 18px;
+      background: rgba(24, 21, 18, 0.96);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      color: #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 0 20px 40px -10px rgba(11, 19, 43, 0.5);
+      color: #FAF8F4;
+      border: 1px solid rgba(229, 185, 92, 0.28);
+      box-shadow: 0 18px 36px -12px rgba(24, 21, 18, 0.55);
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
     }
-    html[data-theme="dark"] .cart-bar { background: rgba(30, 41, 59, 0.95); border-color: rgba(243, 196, 99, 0.36); }
+    html[data-theme="dark"] .cart-bar { background: rgba(32, 28, 24, 0.97); border-color: rgba(229, 185, 92, 0.38); }
     .cart-bar-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-    .cart-bar-total { font-family: "JetBrains Mono", "Cairo", sans-serif; font-size: 1.06rem; font-weight: 800; color: #F3C463; }
-    .cart-bar-sub { font-size: 0.78rem; color: #CBD5E1; font-weight: 700; }
+    .cart-bar-total { font-family: "JetBrains Mono", "Cairo", sans-serif; font-size: 1.08rem; font-weight: 700; color: #E5B95C; }
+    .cart-bar-sub { font-size: 0.78rem; color: #D6D3D1; font-weight: 600; }
     .cart-bar-btn {
-      flex-shrink: 0; min-height: 46px; padding: 0 18px; border-radius: 14px; border: none;
+      flex-shrink: 0; min-height: 46px; padding: 0 18px; border-radius: 12px; border: none;
       background: var(--accent); color: #FFFFFF; font-family: inherit;
       font-size: 0.88rem; font-weight: 800; cursor: pointer;
       display: inline-flex; align-items: center; gap: 7px;
-      box-shadow: 0 8px 18px -6px var(--accent);
     }
 
     .order-panel { display: flex; flex-direction: column; gap: 14px; }
@@ -917,6 +930,114 @@
       font-size: 0.96rem;
       font-weight: 800;
       color: var(--text);
+    }
+    .zone-picker-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .zone-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .zone-pill {
+      min-height: 40px;
+      padding: 6px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-solid);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .zone-pill.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      box-shadow: 0 8px 18px -8px var(--accent);
+    }
+    .table-banner {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+      font-size: 0.84rem;
+      font-weight: 800;
+      align-self: flex-start;
+    }
+    .track-steps {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin: 10px 0 14px;
+    }
+    @media (min-width: 520px) { .track-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .track-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+      padding: 11px 8px;
+      border-radius: 14px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      font-size: 0.76rem;
+      line-height: 1.3;
+      opacity: 0.56;
+      transition: all 0.22s ease;
+    }
+    .track-step.done {
+      opacity: 1;
+      border-color: color-mix(in srgb, var(--success) 34%, transparent);
+      background: var(--success-soft);
+      color: var(--success);
+    }
+    .track-step.current {
+      opacity: 1;
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      color: var(--text);
+    }
+    .track-step-dot {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--surface-solid);
+      border: 1.5px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      font-size: 0.76rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .track-step.done .track-step-dot {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+    .track-step.current .track-step-dot {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #fff;
+    }
+    .track-cancelled-box {
+      padding: 14px;
+      border-radius: 16px;
+      background: var(--danger-soft);
+      border: 1px solid color-mix(in srgb, var(--danger) 40%, transparent);
+      color: var(--danger);
+      font-weight: 800;
+      text-align: center;
+      margin: 12px 0;
     }
     .btn-whatsapp {
       background: linear-gradient(135deg, #16A34A, #15803D);
@@ -1016,6 +1137,150 @@
       word-break: break-all;
     }
     .qr-url-link:hover { text-decoration: underline; }
+
+    /* ===== Professional Order Invoice Paper Stage & Styles ===== */
+    .invoice-style-bar {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      gap: 7px;
+      width: 100%;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+      align-items: center;
+    }
+    .invoice-style-bar::-webkit-scrollbar { display: none; }
+    .inv-style-chip {
+      flex: 0 0 auto;
+      min-height: 40px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-solid);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.16s ease;
+    }
+    .inv-style-chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+      box-shadow: 0 6px 14px -6px var(--accent);
+    }
+    .invoice-stage {
+      width: 100%;
+      border-radius: 18px;
+      background: linear-gradient(160deg, #171412, #0E0C0A);
+      padding: 14px 12px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      border: 1px solid rgba(229, 185, 92, 0.22);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 16px 36px -22px rgba(0, 0, 0, 0.55);
+    }
+    .invoice-stage.thermal {
+      background: #E7E3DC;
+      border-color: #D6D0C4;
+      box-shadow: inset 0 2px 6px rgba(28, 25, 23, 0.06);
+    }
+    .invoice-canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.45);
+    }
+    .invoice-mini-card {
+      width: 100%;
+      background: var(--surface-solid);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-align: start;
+    }
+    .invoice-mini-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--border-strong);
+    }
+    .invoice-mini-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.86rem;
+    }
+    .invoice-mini-item-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+    .invoice-qty-badge {
+      flex: 0 0 auto;
+      padding: 2px 8px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+    .invoice-mini-price {
+      flex: 0 0 auto;
+      font-family: "JetBrains Mono", "Cairo", monospace;
+      font-size: 0.82rem;
+      font-weight: 800;
+      direction: ltr;
+    }
+    .invoice-mini-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-strong);
+      font-weight: 800;
+      font-size: 0.96rem;
+    }
+    .invoice-actions-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      width: 100%;
+    }
+    #invoicePrintHost { display: none; }
+    @media print {
+      body > *:not(#invoicePrintHost) { display: none !important; }
+      body { background: #FFFFFF !important; margin: 0 !important; padding: 0 !important; min-height: 0 !important; }
+      #invoicePrintHost {
+        display: flex !important;
+        justify-content: center;
+        align-items: flex-start;
+        width: 100%;
+        padding: 12px 0;
+        background: #FFFFFF;
+      }
+      #invoicePrintImg {
+        max-width: 100%;
+        width: 480px;
+        height: auto;
+        display: block;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1291,6 +1556,11 @@
             <button type="button" class="order-type-pill" data-otype="takeaway" id="otypeTakeaway">تيك أواي</button>
             <button type="button" class="order-type-pill" data-otype="delivery" id="otypeDelivery">دليفري</button>
           </div>
+          <div id="tableDetectedBadge" class="table-banner hidden"></div>
+          <div id="checkoutZoneWrap" class="zone-picker-wrap hidden">
+            <span class="amount-label" id="checkoutZoneLabel">اختر منطقة التوصيل</span>
+            <div class="zone-pills" id="checkoutZonePills"></div>
+          </div>
           <div id="checkoutPayMethodWrap" class="hidden" style="display:flex;flex-direction:column;gap:6px;">
             <span class="amount-label" id="checkoutPayMethodLabel">طريقة الدفع</span>
             <div class="order-type-row" style="grid-template-columns:1fr 1fr;">
@@ -1349,6 +1619,9 @@
               <span id="orderSyncStatusText"></span>
             </span>
           </div>
+          <button type="button" class="btn btn-primary hidden" id="openLiveTrackBtn">
+            <span id="openLiveTrackText">تتبع حالة طلبي مباشرة</span>
+          </button>
 
           <!-- 1) Title-only by default: tap arrow to drop down Customer Order QR -->
           <div id="orderQrAccordion" class="qr-accordion" style="margin-top:0;">
@@ -1368,14 +1641,26 @@
               </svg>
             </button>
             <div id="orderQrAccordionBody" class="qr-accordion-body hidden">
-              <div class="qr-canvas-frame">
-                <canvas id="orderStyledQrCanvas" class="styled-qr-canvas" width="760" height="760"></canvas>
+              <div class="invoice-style-bar" id="orderInvoiceStyleBar">
+                <button type="button" class="inv-style-chip active" data-inv-style="luxury_royal">فاخر داكن</button>
+                <button type="button" class="inv-style-chip" data-inv-style="brand_theme">هوية المطعم</button>
+                <button type="button" class="inv-style-chip" data-inv-style="thermal_pos">طباعة حرارية</button>
+                <button type="button" class="inv-style-chip" id="toggleOrderQrOnlyBtn"><span id="toggleOrderQrOnlyText">كود المسح فقط</span></button>
               </div>
-              <span class="hint-note" id="orderQrCaption">أبرز هذا الباركود للكاشير أو النادل لتنفيذ الطلب فورًا</span>
-              <div class="qr-showcase-actions">
-                <button type="button" class="btn btn-secondary btn-compact" id="downloadOrderQrBtn"><span id="downloadOrderQrText">حفظ باركود الطلب</span></button>
-                <button type="button" class="btn btn-secondary btn-compact" id="shareOrderQrBtn"><span id="shareOrderQrText">مشاركة باركود الطلب</span></button>
+              <div class="invoice-stage" id="orderInvoiceStage">
+                <canvas id="orderInvoiceCanvas" class="invoice-canvas" width="960" height="1200"></canvas>
               </div>
+              <div id="orderQrOnlyWrap" class="hidden" style="flex-direction:column;align-items:center;gap:10px;width:100%;">
+                <div class="qr-canvas-frame">
+                  <canvas id="orderStyledQrCanvas" class="styled-qr-canvas" width="760" height="760"></canvas>
+                </div>
+              </div>
+              <span class="hint-note" id="orderQrCaption">أبرز هذه الفاتورة للكاشير أو النادل، أو امسح الكود لتتبع طلبك مباشرة</span>
+              <div class="invoice-actions-grid">
+                <button type="button" class="btn btn-primary btn-compact" id="shareOrderQrBtn"><span id="shareOrderQrText">مشاركة الفاتورة</span></button>
+                <button type="button" class="btn btn-secondary btn-compact" id="printOrderInvoiceBtn"><span id="printOrderInvoiceText">طباعة / PDF</span></button>
+              </div>
+              <button type="button" class="btn btn-secondary btn-compact" id="downloadOrderQrBtn" style="width:100%;"><span id="downloadOrderQrText">حفظ صورة الفاتورة</span></button>
             </div>
           </div>
 
@@ -1472,7 +1757,8 @@
               </svg>
             </button>
             <div id="orderItemsAccordionBody" class="qr-accordion-body hidden">
-              <pre id="orderSummaryPreEl" class="order-summary-pre"></pre>
+              <div id="orderItemsReceiptCard" class="invoice-mini-card"></div>
+              <pre id="orderSummaryPreEl" class="order-summary-pre hidden"></pre>
             </div>
           </div>
 
@@ -1492,6 +1778,61 @@
           <span class="code-id-pill" id="menuCodeIdPill"></span>
         </div>
       </section>
+
+      <section id="trackView" class="card hidden">
+        <div class="merchant-header">
+          <div class="status-row">
+            <span class="badge badge-verified"><span class="pulse-dot"></span><span id="trackLiveBadge">تحديث مباشر</span></span>
+          </div>
+          <h1 class="shop-name" id="trackShopName">-</h1>
+          <p class="code-title" id="trackOrderNumber">-</p>
+        </div>
+
+        <div id="trackCancelledBox" class="track-cancelled-box hidden">تم إلغاء هذا الطلب من المطعم</div>
+        <div id="trackStepsWrap" class="track-steps"></div>
+
+        <div class="invoice-style-bar" id="trackInvoiceStyleBar" style="margin-top:14px;">
+          <button type="button" class="inv-style-chip active" data-track-inv-style="luxury_royal">فاخر داكن</button>
+          <button type="button" class="inv-style-chip" data-track-inv-style="brand_theme">هوية المطعم</button>
+          <button type="button" class="inv-style-chip" data-track-inv-style="thermal_pos">طباعة حرارية</button>
+        </div>
+        <div class="invoice-stage" id="trackInvoiceStage" style="margin-top:10px;">
+          <canvas id="trackInvoiceCanvas" class="invoice-canvas" width="960" height="900"></canvas>
+        </div>
+        <div class="invoice-actions-grid" style="margin-top:10px;">
+          <button type="button" class="btn btn-primary btn-compact" id="trackShareInvoiceBtn"><span id="trackShareInvoiceText">مشاركة الفاتورة</span></button>
+          <button type="button" class="btn btn-secondary btn-compact" id="trackPrintInvoiceBtn"><span id="trackPrintInvoiceText">طباعة / PDF</span></button>
+        </div>
+        <button type="button" class="btn btn-secondary btn-compact" id="trackDownloadInvoiceBtn" style="width:100%;margin-top:8px;"><span id="trackDownloadInvoiceText">حفظ صورة الفاتورة</span></button>
+
+        <div class="checkout-breakdown hidden" style="margin-top:12px;">
+          <div class="checkout-breakdown-row">
+            <span id="trackTypeLabel">نوع الطلب</span>
+            <span id="trackTypeValue">-</span>
+          </div>
+          <div class="checkout-breakdown-row hidden" id="trackZoneRow">
+            <span id="trackZoneLabel">منطقة التوصيل</span>
+            <span id="trackZoneValue">-</span>
+          </div>
+          <div class="checkout-breakdown-row hidden" id="trackDeliveryRow">
+            <span id="trackDeliveryLabel">رسوم الدليفري</span>
+            <span id="trackDeliveryValue">-</span>
+          </div>
+          <div class="checkout-breakdown-row grand">
+            <span id="trackTotalLabel">الإجمالي النهائي</span>
+            <span class="amount-value" id="trackTotalValue">-</span>
+          </div>
+        </div>
+
+        <div class="actions" style="margin-top:14px;">
+          <button type="button" class="btn btn-primary" id="trackRefreshBtn"><span id="trackRefreshText">تحديث الحالة الآن</span></button>
+          <button type="button" class="btn btn-secondary" id="trackBackToMenuBtn"><span id="trackBackToMenuText">العودة إلى المنيو</span></button>
+        </div>
+        <div class="meta-footer">
+          <span id="trackUpdatedAtEl"></span>
+          <span class="code-id-pill" id="trackCodePill"></span>
+        </div>
+      </section>
     </main>
 
     <footer class="footer-note">
@@ -1502,6 +1843,7 @@
     </footer>
   </div>
 
+  <div id="invoicePrintHost" aria-hidden="true"><img id="invoicePrintImg" alt="Invoice" /></div>
   <div class="toast" id="toastEl" role="status" aria-live="polite"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
@@ -1562,9 +1904,10 @@
           orderSyncedMsg: "تم إرسال الطلب مباشرةً إلى تطبيق المطعم ✓",
           orderSyncPendingMsg: "تم تجهيز الطلب محليًا (تعذر الإرسال المباشر — أرسله عبر واتساب أو أظهر الباركود)",
           confirmedTitle: "تم تجهيز طلبك بنجاح",
-          orderQrBoxTitle: "باركود طلبك (للعميل)",
-          orderQrCaption: "أبرز هذا الباركود للكاشير أو النادل لتنفيذ الطلب فورًا",
-          downloadOrderQr: "حفظ باركود الطلب", shareOrderQr: "مشاركة باركود الطلب",
+          orderQrBoxTitle: "باركود وفاتورة طلبك (للعميل)",
+          orderQrCaption: "أبرز هذه الفاتورة للكاشير أو النادل، أو امسح الكود لتتبع طلبك مباشرة",
+          downloadOrderQr: "حفظ صورة الفاتورة", shareOrderQr: "مشاركة الفاتورة", printInvoice: "طباعة / PDF",
+          qrOnlyBtn: "كود المسح فقط",
           merchantPayTitle: "باركود الدفع الأصلي للمحل", merchantPayLabel: "بيانات الدفع / المحفظة",
           downloadPayQr: "حفظ باركود الدفع", sharePayQr: "مشاركة باركود الدفع",
           merchantOrigMenuTitle: "باركود المنيو الأصلي للمحل",
@@ -1629,9 +1972,10 @@
           orderSyncedMsg: "Order sent live to the restaurant app ✓",
           orderSyncPendingMsg: "Order prepared locally (live sync offline — send via WhatsApp or show QR)",
           confirmedTitle: "Your Order Is Ready",
-          orderQrBoxTitle: "Customer Order QR Code",
-          orderQrCaption: "Show this barcode to the cashier or waiter to fulfill your order",
-          downloadOrderQr: "Save Order QR", shareOrderQr: "Share Order QR",
+          orderQrBoxTitle: "Customer Order Invoice & QR",
+          orderQrCaption: "Show this invoice to the cashier or scan the QR to track your order live",
+          downloadOrderQr: "Save Invoice Image", shareOrderQr: "Share Invoice", printInvoice: "Print / PDF",
+          qrOnlyBtn: "QR Only",
           merchantPayTitle: "Merchant Original Payment QR", merchantPayLabel: "Wallet / Payment Data",
           downloadPayQr: "Save Payment QR", sharePayQr: "Share Payment QR",
           merchantOrigMenuTitle: "Shop Original Menu QR",
@@ -1702,15 +2046,35 @@
         checkoutErrorBox: $("checkoutErrorBox"),
         checkoutSubtotalLabel: $("checkoutSubtotalLabel"), checkoutSubtotalValue: $("checkoutSubtotalValue"),
         checkoutDeliveryRow: $("checkoutDeliveryRow"), checkoutDeliveryLabel: $("checkoutDeliveryLabel"), checkoutDeliveryValue: $("checkoutDeliveryValue"),
+        checkoutZoneWrap: $("checkoutZoneWrap"), checkoutZoneLabel: $("checkoutZoneLabel"), checkoutZonePills: $("checkoutZonePills"),
+        tableDetectedBadge: $("tableDetectedBadge"), openLiveTrackBtn: $("openLiveTrackBtn"), openLiveTrackText: $("openLiveTrackText"),
+        trackView: $("trackView"), trackLiveBadge: $("trackLiveBadge"), trackShopName: $("trackShopName"), trackOrderNumber: $("trackOrderNumber"),
+        trackCancelledBox: $("trackCancelledBox"), trackStepsWrap: $("trackStepsWrap"),
+        trackTypeLabel: $("trackTypeLabel"), trackTypeValue: $("trackTypeValue"),
+        trackZoneRow: $("trackZoneRow"), trackZoneLabel: $("trackZoneLabel"), trackZoneValue: $("trackZoneValue"),
+        trackDeliveryRow: $("trackDeliveryRow"), trackDeliveryLabel: $("trackDeliveryLabel"), trackDeliveryValue: $("trackDeliveryValue"),
+        trackTotalLabel: $("trackTotalLabel"), trackTotalValue: $("trackTotalValue"),
+        trackRefreshBtn: $("trackRefreshBtn"), trackRefreshText: $("trackRefreshText"),
+        trackBackToMenuBtn: $("trackBackToMenuBtn"), trackBackToMenuText: $("trackBackToMenuText"),
+        trackUpdatedAtEl: $("trackUpdatedAtEl"), trackCodePill: $("trackCodePill"),
         checkoutTotalLabel: $("checkoutTotalLabel"), checkoutTotalValue: $("checkoutTotalValue"),
         submitOrderBtn: $("submitOrderBtn"), submitOrderText: $("submitOrderText"),
         confirmedOrderTitleEl: $("confirmedOrderTitleEl"), confirmedOrderIdPill: $("confirmedOrderIdPill"), confirmedOrderTotalEl: $("confirmedOrderTotalEl"),
         orderSyncStatusBanner: $("orderSyncStatusBanner"), orderSyncStatusText: $("orderSyncStatusText"),
         orderQrAccordion: $("orderQrAccordion"), orderQrToggleBtn: $("orderQrToggleBtn"), orderQrAccordionBody: $("orderQrAccordionBody"),
         orderQrBoxTitle: $("orderQrBoxTitle"), orderQrSwatch: $("orderQrSwatch"), orderQrStyleText: $("orderQrStyleText"),
+        orderInvoiceStyleBar: $("orderInvoiceStyleBar"), orderInvoiceStage: $("orderInvoiceStage"), orderInvoiceCanvas: $("orderInvoiceCanvas"),
+        orderQrOnlyWrap: $("orderQrOnlyWrap"), toggleOrderQrOnlyBtn: $("toggleOrderQrOnlyBtn"), toggleOrderQrOnlyText: $("toggleOrderQrOnlyText"),
+        printOrderInvoiceBtn: $("printOrderInvoiceBtn"), printOrderInvoiceText: $("printOrderInvoiceText"),
         orderStyledQrCanvas: $("orderStyledQrCanvas"), orderQrCaption: $("orderQrCaption"),
         downloadOrderQrBtn: $("downloadOrderQrBtn"), downloadOrderQrText: $("downloadOrderQrText"),
         shareOrderQrBtn: $("shareOrderQrBtn"), shareOrderQrText: $("shareOrderQrText"),
+        orderItemsReceiptCard: $("orderItemsReceiptCard"),
+        trackInvoiceStyleBar: $("trackInvoiceStyleBar"), trackInvoiceStage: $("trackInvoiceStage"), trackInvoiceCanvas: $("trackInvoiceCanvas"),
+        trackShareInvoiceBtn: $("trackShareInvoiceBtn"), trackShareInvoiceText: $("trackShareInvoiceText"),
+        trackPrintInvoiceBtn: $("trackPrintInvoiceBtn"), trackPrintInvoiceText: $("trackPrintInvoiceText"),
+        trackDownloadInvoiceBtn: $("trackDownloadInvoiceBtn"), trackDownloadInvoiceText: $("trackDownloadInvoiceText"),
+        invoicePrintHost: $("invoicePrintHost"), invoicePrintImg: $("invoicePrintImg"),
         cashPaymentBox: $("cashPaymentBox"), cashSummaryTitleEl: $("cashSummaryTitleEl"), cashSummaryModeEl: $("cashSummaryModeEl"), cashSummaryTotalEl: $("cashSummaryTotalEl"),
         merchantPaySwatch: $("merchantPaySwatch"), merchantPayCatText: $("merchantPayCatText"),
         merchantPaymentQrCanvas: $("merchantPaymentQrCanvas"), merchantPayLabelEl: $("merchantPayLabelEl"),
@@ -1739,6 +2103,8 @@
       let menuActiveSection = "__ALL__", menuSearchTerm = "", currentCodeId = "", currentCopyValue = "", currentShareUrl = "";
       let menuQrVisible = false, orderQrOpen = false, origMenuConfirmedOpen = false, payAccordionOpen = false, orderItemsOpen = false, toastTimer = null;
       let cartQuantities = {}, menuStage = "browse", currentOrderType = "dine_in", currentPaymentMethod = "cash", confirmedOrder = null;
+      let selectedZoneIdx = 0, prefilledTableNum = "", currentTrackingCode = "", trackPollTimer = null;
+      let selectedInvoiceStyle = "luxury_royal", orderQrOnlyMode = false, currentTrackInvoiceOrder = null, currentTrackMenu = null;
 
       function applyTheme(theme) {
         currentTheme = theme === "dark" ? "dark" : "light";
@@ -1777,6 +2143,12 @@
         el.checkoutTotalLabel.textContent = t.checkoutTotal; el.submitOrderText.textContent = t.submitOrder;
         el.confirmedOrderTitleEl.textContent = t.confirmedTitle;
         el.orderQrCaption.textContent = t.orderQrCaption; el.downloadOrderQrText.textContent = t.downloadOrderQr; el.shareOrderQrText.textContent = t.shareOrderQr;
+        if (el.printOrderInvoiceText) el.printOrderInvoiceText.textContent = t.printInvoice;
+        if (el.toggleOrderQrOnlyText) el.toggleOrderQrOnlyText.textContent = t.qrOnlyBtn;
+        if (el.trackShareInvoiceText) el.trackShareInvoiceText.textContent = t.shareOrderQr;
+        if (el.trackPrintInvoiceText) el.trackPrintInvoiceText.textContent = t.printInvoice;
+        if (el.trackDownloadInvoiceText) el.trackDownloadInvoiceText.textContent = t.downloadOrderQr;
+        updateInvoiceStyleChipLabels();
         el.cashSummaryTitleEl.textContent = t.cashSummaryTitle;
         el.merchantPayLabelEl.textContent = t.merchantPayLabel;
         el.copyMerchantPayText.textContent = t.copy;
@@ -1790,6 +2162,13 @@
         localStorage.setItem("bp_lang", currentLang);
         if (currentMenuData) renderMenu(currentMenuData, currentMenuItems, currentMenuItemsError);
         else if (currentRecord) renderRecord(currentRecord);
+        else if (currentTrackInvoiceOrder && el.trackView && !el.trackView.classList.contains("hidden")) {
+          if (currentTrackingCode && !el.trackRefreshBtn.classList.contains("hidden")) {
+            fetchAndRenderTracking(currentTrackingCode, currentTrackInvoiceOrder);
+          } else {
+            renderStaticScannedInvoiceView(currentTrackInvoiceOrder, currentTrackMenu, currentTrackInvoiceOrder.menuId || currentCodeId || "");
+          }
+        }
       }
 
       function showToast(msg) {
@@ -1799,17 +2178,22 @@
 
       function showView(name) {
         el.shellEl.classList.toggle("menu-mode", name === "menu");
+        el.shellEl.classList.toggle("invoice-mode", name === "track");
         el.loadingView.classList.toggle("hidden", name !== "loading");
         el.portalView.classList.toggle("hidden", name !== "portal");
         el.errorView.classList.toggle("hidden", name !== "error");
         el.contentView.classList.toggle("hidden", name !== "content");
         el.menuView.classList.toggle("hidden", name !== "menu");
+        if (el.trackView) el.trackView.classList.toggle("hidden", name !== "track");
+        if (name !== "track" && trackPollTimer) { clearInterval(trackPollTimer); trackPollTimer = null; }
       }
 
       function extractCodeId() {
         const params = new URLSearchParams(window.location.search);
         let c = (params.get("id") || params.get("code") || params.get("q") || "").trim();
-        if (!c && window.location.hash) c = window.location.hash.replace(/^#\/?/, "").trim();
+        if (!c && window.location.hash && window.location.hash.indexOf("inv=") === -1) {
+          c = window.location.hash.replace(/^#\/?/, "").trim();
+        }
         if (!c) {
           const parts = window.location.pathname.split("/").filter(Boolean);
           if (parts.length === 1 && parts[0] !== "index.html") c = parts[0].trim();
@@ -1983,12 +2367,13 @@
         const designStyle = ["square", "dots", "rounded"].indexOf(cfg.qrDesignStyle) !== -1 ? cfg.qrDesignStyle : "square";
         const frameStyle = ["none", "card", "pay_banner", "luxury"].indexOf(cfg.frameStyle) !== -1 ? cfg.frameStyle : "card";
         const hasFrame = frameStyle !== "none";
-        const hasValidLogo = Boolean(logoImg && logoImg.complete && logoImg.naturalWidth > 0);
+        const isLongQr = String(cfg.encodedContent || "").length > 320;
+        const hasValidLogo = !isLongQr && Boolean(logoImg && logoImg.complete && logoImg.naturalWidth > 0);
 
         if (window.qrcode.stringToBytesFuncs && window.qrcode.stringToBytesFuncs["UTF-8"]) {
           window.qrcode.stringToBytes = window.qrcode.stringToBytesFuncs["UTF-8"];
         }
-        const qr = window.qrcode(0, hasValidLogo ? "H" : "M");
+        const qr = window.qrcode(0, isLongQr ? "L" : (hasValidLogo ? "H" : "M"));
         qr.addData(cfg.encodedContent, "Byte");
         qr.make();
         const matrixSize = qr.getModuleCount();
@@ -2292,10 +2677,41 @@
             row.appendChild(stepper);
             el.checkoutItemsList.appendChild(row);
           });
+          const zones = (currentMenuData && Array.isArray(currentMenuData.deliveryZones)) ? currentMenuData.deliveryZones : [];
+          if (selectedZoneIdx >= zones.length) selectedZoneIdx = 0;
+          const activeZone = zones.length ? zones[selectedZoneIdx] : null;
           const configuredFee = Math.max(0, Number((currentMenuData && currentMenuData.deliveryFee) || 0));
-          const appliedDelivery = (currentOrderType === "delivery" && configuredFee > 0) ? configuredFee : 0;
+          const appliedDelivery = currentOrderType === "delivery"
+            ? (activeZone ? Math.max(0, Number(activeZone.fee) || 0) : configuredFee)
+            : 0;
           const grandTotal = totalAmount + appliedDelivery;
-          el.otypeDelivery.textContent = configuredFee > 0 ? (t.otypeDelivery + " (+" + formatPrice(configuredFee) + ")") : t.otypeDelivery;
+          if (zones.length) {
+            const minZ = zones.reduce(function (m, z) { return Math.min(m, Number(z.fee) || 0); }, Number(zones[0].fee) || 0);
+            el.otypeDelivery.textContent = t.otypeDelivery + " (" + formatPrice(minZ) + "+)";
+          } else {
+            el.otypeDelivery.textContent = configuredFee > 0 ? (t.otypeDelivery + " (+" + formatPrice(configuredFee) + ")") : t.otypeDelivery;
+          }
+          const showZones = currentOrderType === "delivery" && zones.length > 0;
+          if (el.checkoutZoneWrap && el.checkoutZonePills) {
+            el.checkoutZoneWrap.classList.toggle("hidden", !showZones);
+            if (el.checkoutZoneLabel) el.checkoutZoneLabel.textContent = currentLang === "ar" ? "اختر منطقة التوصيل" : "Select delivery zone";
+            el.checkoutZonePills.innerHTML = "";
+            if (showZones) {
+              zones.forEach(function (z, idx) {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "zone-pill" + (idx === selectedZoneIdx ? " active" : "");
+                btn.textContent = z.name + " (+" + formatPrice(z.fee) + " " + currency + ")";
+                btn.addEventListener("click", function () { selectedZoneIdx = idx; updateCartBarAndStage(); });
+                el.checkoutZonePills.appendChild(btn);
+              });
+            }
+          }
+          if (el.tableDetectedBadge) {
+            const showTbl = currentOrderType === "dine_in" && Boolean(prefilledTableNum);
+            el.tableDetectedBadge.classList.toggle("hidden", !showTbl);
+            if (showTbl) el.tableDetectedBadge.textContent = (currentLang === "ar" ? "طاولة رقم " : "Table ") + prefilledTableNum;
+          }
           el.checkoutSubtotalValue.textContent = formatPrice(totalAmount) + " " + currency;
           const showDeliveryRow = currentOrderType === "delivery";
           el.checkoutDeliveryRow.classList.toggle("hidden", !showDeliveryRow);
@@ -2363,12 +2779,19 @@
         el.orderQrStyleText.textContent = t.styles[orderStyle] || t.styles.square;
         el.orderQrBoxTitle.textContent = t.orderQrBoxTitle + " #" + confirmedOrder.orderId;
 
-        // 1) Title-only by default: Customer Order QR opens when arrow is tapped
+        // 1) Title-only by default: Customer Order Invoice + QR opens when arrow is tapped
         el.orderQrAccordion.classList.toggle("open", orderQrOpen);
         el.orderQrToggleBtn.setAttribute("aria-expanded", orderQrOpen ? "true" : "false");
         el.orderQrAccordionBody.classList.toggle("hidden", !orderQrOpen);
+        syncInvoiceStyleButtons();
+        el.orderInvoiceStage.classList.toggle("hidden", orderQrOnlyMode);
+        el.orderQrOnlyWrap.classList.toggle("hidden", !orderQrOnlyMode);
+        el.orderQrOnlyWrap.style.display = orderQrOnlyMode ? "flex" : "none";
+        el.orderInvoiceStage.classList.toggle("thermal", selectedInvoiceStyle === "thermal_pos");
+
+        const qrScanContent = getOrderQrContent(confirmedOrder);
         renderStyledQrToCanvas(el.orderStyledQrCanvas, {
-          encodedContent: confirmedOrder.qrPayload,
+          encodedContent: qrScanContent,
           shopName: menu.shopName,
           title: confirmedOrder.orderId,
           amount: formatPrice(confirmedOrder.total) + " " + confirmedOrder.currency,
@@ -2379,6 +2802,7 @@
           frameStyle: orderFrame,
           showTitleInCode: true
         });
+        renderOrderInvoiceCanvas(el.orderInvoiceCanvas, confirmedOrder, menu, selectedInvoiceStyle);
 
         // 2) Visible immediately: Cash & Payment Summary Card
         const hasPayment = Boolean(menu.paymentTarget && menu.paymentTarget.trim());
@@ -2455,8 +2879,9 @@
           if (origMenuConfirmedOpen) renderConfirmedMenuOrigQr();
         }
 
-        // 5) Collapsed behind arrow: Order items summary
+        // 5) Collapsed behind arrow: Structured order items receipt card
         el.orderSummaryPreEl.textContent = confirmedOrder.summary;
+        renderMiniReceiptCard(el.orderItemsReceiptCard, confirmedOrder);
         el.orderItemsAccordion.classList.toggle("open", orderItemsOpen);
         el.orderItemsToggleBtn.setAttribute("aria-expanded", orderItemsOpen ? "true" : "false");
         el.orderItemsAccordionBody.classList.toggle("hidden", !orderItemsOpen);
@@ -2881,6 +3306,12 @@
             address: readStr(mf.address), logoData: readStr(mf.logoData),
             themeKey: readStr(mf.themeKey) || "bistro_gold", currency: readStr(mf.currency) || "EGP",
             deliveryFee: Math.max(0, readNum(mf.deliveryFee)),
+            deliveryZones: (mf.deliveryZones && mf.deliveryZones.arrayValue && Array.isArray(mf.deliveryZones.arrayValue.values))
+              ? mf.deliveryZones.arrayValue.values.map(function (v) {
+                  const zf = (v && v.mapValue && v.mapValue.fields) || {};
+                  return { name: readStr(zf.name), fee: Math.max(0, readNum(zf.fee)) };
+                }).filter(function (z) { return z.name.trim().length > 0; })
+              : [],
             paymentBarcodeId: readStr(mf.paymentBarcodeId),
             paymentCategory: readStr(mf.paymentCategory),
             paymentTitle: readStr(mf.paymentTitle),
@@ -3082,6 +3513,16 @@
         });
       });
 
+      function generateTrackingCode() {
+        const chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789";
+        let out = "TRK_";
+        const arr = new Uint8Array(18);
+        if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(arr);
+        else for (let i = 0; i < arr.length; i++) arr[i] = Math.floor(Math.random() * 256);
+        for (let i = 0; i < arr.length; i++) out += chars[arr[i] % chars.length];
+        return out;
+      }
+
       async function submitOrderToFirestore(payload) {
         if (!currentCodeId || !currentMenuData || !currentMenuData.ownerUid) return false;
         const docName = FS_DOC_RESOURCE_PREFIX + "/menus/" + currentCodeId + "/orders/" + payload.docId;
@@ -3105,20 +3546,50 @@
           status: { stringValue: "pending" }
         };
         if (payload.notes) fields.notes = { stringValue: payload.notes.slice(0, 300) };
+        if (payload.deliveryZone) fields.deliveryZone = { stringValue: payload.deliveryZone.slice(0, 60) };
+        if (payload.trackingCode) fields.trackingCode = { stringValue: payload.trackingCode };
+
+        const writes = [{
+          currentDocument: { exists: false },
+          update: { name: docName, fields: fields },
+          updateTransforms: [
+            { fieldPath: "createdAt", setToServerValue: "REQUEST_TIME" },
+            { fieldPath: "updatedAt", setToServerValue: "REQUEST_TIME" }
+          ]
+        }];
+
+        if (payload.trackingCode) {
+          const trackDocName = FS_DOC_RESOURCE_PREFIX + "/order_tracking/" + payload.trackingCode;
+          const trackFields = {
+            trackingCode: { stringValue: payload.trackingCode },
+            ownerUid: { stringValue: currentMenuData.ownerUid },
+            menuId: { stringValue: currentCodeId },
+            orderId: { stringValue: payload.docId },
+            orderNumber: { stringValue: payload.orderId },
+            shopName: { stringValue: (currentMenuData.shopName || "").slice(0, 80) },
+            deliveryMode: { stringValue: payload.deliveryMode },
+            itemCount: { integerValue: String(Math.max(1, Math.min(500, payload.itemCount))) },
+            subtotalAmount: { doubleValue: Math.round(payload.subtotal * 100) / 100 },
+            deliveryFee: { doubleValue: Math.round(payload.deliveryFee * 100) / 100 },
+            totalAmount: { doubleValue: Math.round(payload.total * 100) / 100 },
+            currency: { stringValue: (payload.currency || "EGP").slice(0, 16) },
+            status: { stringValue: "pending" }
+          };
+          if (payload.deliveryZone) trackFields.deliveryZone = { stringValue: payload.deliveryZone.slice(0, 60) };
+          writes.push({
+            currentDocument: { exists: false },
+            update: { name: trackDocName, fields: trackFields },
+            updateTransforms: [
+              { fieldPath: "createdAt", setToServerValue: "REQUEST_TIME" },
+              { fieldPath: "updatedAt", setToServerValue: "REQUEST_TIME" }
+            ]
+          });
+        }
 
         const res = await fetch(FS_BASE + ":commit", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            writes: [{
-              currentDocument: { exists: false },
-              update: { name: docName, fields: fields },
-              updateTransforms: [
-                { fieldPath: "createdAt", setToServerValue: "REQUEST_TIME" },
-                { fieldPath: "updatedAt", setToServerValue: "REQUEST_TIME" }
-              ]
-            }]
-          })
+          body: JSON.stringify({ writes: writes })
         });
         return res.ok;
       }
@@ -3172,8 +3643,14 @@
           itemLines.push("• " + e.item.name + " × " + e.qty + " = " + formatPrice(lineTotal) + " " + currency);
           compactParts.push(e.item.name + " × " + e.qty);
         });
+        const zones = Array.isArray(currentMenuData.deliveryZones) ? currentMenuData.deliveryZones : [];
+        const activeZone = (currentOrderType === "delivery" && zones.length) ? (zones[selectedZoneIdx] || zones[0]) : null;
         const configuredFee = Math.max(0, Number(currentMenuData.deliveryFee) || 0);
-        const deliveryFee = (currentOrderType === "delivery" && configuredFee > 0) ? configuredFee : 0;
+        const deliveryFee = currentOrderType === "delivery"
+          ? (activeZone ? Math.max(0, Number(activeZone.fee) || 0) : configuredFee)
+          : 0;
+        const deliveryZoneName = activeZone ? activeZone.name : "";
+        const trackingCode = generateTrackingCode();
         const total = subtotal + deliveryFee;
 
         const itemsCompact = compactParts.join("، ").slice(0, 580);
@@ -3183,6 +3660,7 @@
           t.payMethodLabel + ": " + payLabel,
           custName + " • " + custPhone
         ];
+        if (deliveryZoneName) summaryLines.push((currentLang === "ar" ? "المنطقة: " : "Zone: ") + deliveryZoneName);
         summaryLines.push("---");
         itemLines.forEach(function (l) { summaryLines.push(l); });
         summaryLines.push("---");
@@ -3196,6 +3674,7 @@
 
         let qrPayload = "ORDER #" + orderId + " | " + (currentMenuData.shopName || "Menu") + " | " + modeLabel;
         qrPayload += " (" + tableAddr + ")";
+        if (deliveryZoneName) qrPayload += " | Zone: " + deliveryZoneName;
         qrPayload += " | " + payLabel;
         qrPayload += " | " + compactParts.join(", ");
         if (deliveryFee > 0) qrPayload += " | Delivery: " + formatPrice(deliveryFee);
@@ -3213,6 +3692,8 @@
             customerPhone: custPhone,
             addressOrTable: tableAddr,
             deliveryMode: currentOrderType,
+            deliveryZone: deliveryZoneName,
+            trackingCode: trackingCode,
             paymentMethod: effectivePm,
             notes: notes,
             itemsCompact: itemsCompact,
@@ -3231,19 +3712,64 @@
         }
 
         orderQrOpen = false;
+        orderQrOnlyMode = false;
         origMenuConfirmedOpen = false;
         payAccordionOpen = false;
         orderItemsOpen = false;
+        const invoiceItemsList = entries.map(function (e) {
+          return { name: e.item.name, qty: e.qty, total: e.item.discountedPrice * e.qty, totalLabel: formatPrice(e.item.discountedPrice * e.qty) + " " + currency };
+        });
         confirmedOrder = {
           orderId: orderId,
+          menuId: currentCodeId || "",
+          shopName: (currentMenuData.shopName || t.brand),
+          customerName: custName,
+          customerPhone: custPhone,
+          addressOrTable: tableAddr,
+          deliveryMode: currentOrderType,
+          deliveryZone: deliveryZoneName,
+          notes: notes,
+          items: invoiceItemsList,
+          itemCount: totalItemCount,
+          subtotal: subtotal,
+          deliveryFee: deliveryFee,
           total: total,
           currency: currency,
           paymentMethod: effectivePm,
+          status: "pending",
+          createdAtIso: new Date().toISOString(),
           syncedToApp: syncedToApp,
+          trackingCode: syncedToApp ? trackingCode : "",
           summary: itemsSummaryText,
-          qrPayload: qrPayload.slice(0, 620)
+          qrPayload: ""
         };
-        if (syncedToApp) showToast(t.orderSyncedMsg);
+        confirmedOrder.qrPayload = buildInvoiceWebUrl(confirmedOrder, currentMenuData);
+        if (syncedToApp && trackingCode) {
+          try {
+            localStorage.setItem("bp_invoice_" + trackingCode, JSON.stringify({
+              order: confirmedOrder,
+              menuMeta: {
+                shopName: currentMenuData.shopName || "",
+                menuTitle: currentMenuData.menuTitle || "",
+                phone: currentMenuData.phone || "",
+                address: currentMenuData.address || "",
+                logoData: isSafeImage(currentMenuData.logoData, 90000) ? currentMenuData.logoData : "",
+                themeKey: currentMenuData.themeKey || "bistro_gold"
+              }
+            }));
+          } catch (_) {}
+        }
+        if (el.openLiveTrackBtn) {
+          el.openLiveTrackBtn.classList.toggle("hidden", !syncedToApp);
+          if (el.openLiveTrackText) {
+            el.openLiveTrackText.textContent = currentLang === "ar" ? "تتبع حالة طلبي مباشرة" : "Track Order Status Live";
+          }
+        }
+        if (syncedToApp) {
+          currentTrackingCode = trackingCode;
+          try { localStorage.setItem("bp_last_track", trackingCode); } catch (_) {}
+          showToast(t.orderSyncedMsg);
+        }
         menuStage = "confirmed";
         updateCartBarAndStage();
       });
@@ -3275,11 +3801,57 @@
       });
 
       el.downloadOrderQrBtn.addEventListener("click", function () {
-        downloadCanvasPng(el.orderStyledQrCanvas, confirmedOrder ? confirmedOrder.orderId : "Order_QR");
+        const targetCanvas = orderQrOnlyMode ? el.orderStyledQrCanvas : el.orderInvoiceCanvas;
+        const fname = (confirmedOrder ? ("Invoice_" + confirmedOrder.orderId) : "Order_Invoice");
+        downloadCanvasPng(targetCanvas, fname);
       });
       el.shareOrderQrBtn.addEventListener("click", function () {
-        shareCanvasImage(el.orderStyledQrCanvas, confirmedOrder ? confirmedOrder.orderId : I18N[currentLang].brand);
+        const targetCanvas = orderQrOnlyMode ? el.orderStyledQrCanvas : el.orderInvoiceCanvas;
+        shareCanvasImage(targetCanvas, confirmedOrder ? ("#" + confirmedOrder.orderId) : I18N[currentLang].brand);
       });
+      if (el.printOrderInvoiceBtn) {
+        el.printOrderInvoiceBtn.addEventListener("click", function () {
+          printCanvasImage(el.orderInvoiceCanvas);
+        });
+      }
+      if (el.toggleOrderQrOnlyBtn) {
+        el.toggleOrderQrOnlyBtn.addEventListener("click", function () {
+          orderQrOnlyMode = !orderQrOnlyMode;
+          renderConfirmedOrderView();
+        });
+      }
+      document.querySelectorAll("[data-inv-style]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          selectedInvoiceStyle = btn.getAttribute("data-inv-style") || "luxury_royal";
+          orderQrOnlyMode = false;
+          renderConfirmedOrderView();
+        });
+      });
+      document.querySelectorAll("[data-track-inv-style]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          selectedInvoiceStyle = btn.getAttribute("data-track-inv-style") || "luxury_royal";
+          syncInvoiceStyleButtons();
+          if (currentTrackInvoiceOrder) {
+            el.trackInvoiceStage.classList.toggle("thermal", selectedInvoiceStyle === "thermal_pos");
+            renderOrderInvoiceCanvas(el.trackInvoiceCanvas, currentTrackInvoiceOrder, currentTrackMenu, selectedInvoiceStyle);
+          }
+        });
+      });
+      if (el.trackShareInvoiceBtn) {
+        el.trackShareInvoiceBtn.addEventListener("click", function () {
+          shareCanvasImage(el.trackInvoiceCanvas, currentTrackInvoiceOrder ? ("#" + currentTrackInvoiceOrder.orderId) : I18N[currentLang].brand);
+        });
+      }
+      if (el.trackPrintInvoiceBtn) {
+        el.trackPrintInvoiceBtn.addEventListener("click", function () {
+          printCanvasImage(el.trackInvoiceCanvas);
+        });
+      }
+      if (el.trackDownloadInvoiceBtn) {
+        el.trackDownloadInvoiceBtn.addEventListener("click", function () {
+          downloadCanvasPng(el.trackInvoiceCanvas, currentTrackInvoiceOrder ? ("Invoice_" + currentTrackInvoiceOrder.orderId) : "Order_Invoice");
+        });
+      }
       el.copyMerchantPayBtn.addEventListener("click", function () {
         if (currentMenuData && currentMenuData.paymentTarget) copyText(currentMenuData.paymentTarget);
       });
@@ -3325,9 +3897,1167 @@
         }
       });
 
+      /* ===== Full Professional Invoice Paper Canvas Renderer (Matches Android OrderReceiptRenderer.kt) ===== */
+      const CODE128_PATTERNS = [
+        "11011001100","11001101100","11001100110","10010011000","10010001100","10001001100","10011001000","10011000100","10001100100","11001001000",
+        "11001000100","11000100100","10110011100","10011011100","10011001110","10111001100","10011101100","10011100110","11001110010","11001011100",
+        "11001001110","11011100100","11001110100","11101101110","11101001100","11100101100","11100100110","11101100100","11100110100","11100110010",
+        "11011011000","11011000110","11000110110","10100011000","10001011000","10001000110","10110001000","10001101000","10001100010","11010001000",
+        "11000101000","11000100010","10110111000","10110001110","10001101110","10111011000","10111000110","10001110110","11101110110","11010001110",
+        "11000101110","11011101000","11011100010","11011101110","11101011000","11101000110","11100010110","11101101000","11101100010","11100011010",
+        "11101111010","11001000010","11110001010","10100110000","10100001100","10010110000","10010000110","10000101100","10000100110","10110010000",
+        "10110000100","10011010000","10011000010","10000110100","10000110010","11000010010","11001010000","11110111010","11000010100","10001111010",
+        "10100111100","10010111100","10010011110","10111100100","10011110100","10011110010","11110100100","11110010100","11110010010","11011011110",
+        "11011110110","11110110110","10101111000","10100011110","10001011110","10111101000","10111100010","11110101000","11110100010","10111011110",
+        "10111101110","11101011110","11110101110","11010000100","11010010000","11010011100","1100011101011"
+      ];
+      const invLogoCache = {};
+
+      function encodeCode128B(text) {
+        const clean = String(text || "").replace(/[^\x20-\x7E]/g, "").trim();
+        if (!clean) return "";
+        const codes = [104]; // START B
+        let sum = 104;
+        for (let i = 0; i < clean.length; i++) {
+          const val = clean.charCodeAt(i) - 32;
+          codes.push(val);
+          sum += val * (i + 1);
+        }
+        codes.push(sum % 103);
+        codes.push(106); // STOP
+        return codes.map(function (c) { return CODE128_PATTERNS[c] || ""; }).join("");
+      }
+
+      function drawCode128ToCanvas(ctx, text, cx, topY, maxW, h, color) {
+        const bits = encodeCode128B(text);
+        if (!bits) return 0;
+        const barW = Math.min(3.4, maxW / bits.length);
+        const totalW = bits.length * barW;
+        let x = cx - totalW / 2;
+        ctx.fillStyle = color;
+        for (let i = 0; i < bits.length; i++) {
+          if (bits[i] === "1") ctx.fillRect(x, topY, barW + 0.35, h);
+          x += barW;
+        }
+        return h;
+      }
+
+      function hexToRgbObj(hex) {
+        const clean = String(hex || "#047857").replace("#", "");
+        const num = parseInt(clean.length === 6 ? clean : "047857", 16);
+        return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
+      }
+
+      function blendHex(hexA, hexB, ratio) {
+        const a = hexToRgbObj(hexA), b = hexToRgbObj(hexB);
+        const mix = function (x, y) { return Math.round(x + (y - x) * ratio); };
+        const toHex = function (n) { return Math.max(0, Math.min(255, n)).toString(16).padStart(2, "0"); };
+        return "#" + toHex(mix(a.r, b.r)) + toHex(mix(a.g, b.g)) + toHex(mix(a.b, b.b));
+      }
+
+      function getInvoicePalette(styleKey, menu) {
+        if (styleKey === "thermal_pos") {
+          return {
+            outerBg: "#FFFFFF", paperBg: "#FFFFFF", paperBorder: "#0F172A", isThermal: true,
+            headerStart: "#FFFFFF", headerEnd: "#FFFFFF", headerText: "#000000", headerSub: "#1E293B",
+            headerAccent: "#000000", headerBadgeBg: "#F1F5F9", headerBadgeText: "#000000",
+            primaryText: "#000000", secondaryText: "#111827", mutedText: "#374151",
+            cardBg: "#FFFFFF", cardBorder: "#000000", tableHeaderBg: "#000000", tableHeaderText: "#FFFFFF",
+            zebraBg: "#F3F4F6", qtyPillBg: "#E5E7EB", qtyPillText: "#000000", divider: "#000000",
+            notesBg: "#F3F4F6", notesAccent: "#000000", notesText: "#000000",
+            totalStart: "#000000", totalEnd: "#000000", totalText: "#FFFFFF", totalAmount: "#FFFFFF", totalSub: "#D1D5DB",
+            qrFg: "#000000", qrFrameBg: "#FFFFFF", qrFrameBorder: "#000000", barcodeColor: "#000000"
+          };
+        }
+        if (styleKey === "brand_theme") {
+          const themeCfg = MENU_THEMES[(menu && menu.themeKey) || "bistro_gold"] || MENU_THEMES.bistro_gold;
+          const accent = themeCfg.color || "#047857";
+          const isMidnight = Boolean(themeCfg.midnight);
+          const deepStart = isMidnight ? "#0F172A" : blendHex(accent, "#0B132B", 0.56);
+          const deepEnd = isMidnight ? "#1E293B" : blendHex(accent, "#0B132B", 0.30);
+          const softTint = blendHex(accent, "#FFFFFF", 0.92);
+          const borderTint = blendHex(accent, "#FFFFFF", 0.72);
+          return {
+            outerBg: blendHex(accent, "#EEF2F6", 0.90), paperBg: "#FFFFFF", paperBorder: borderTint, isThermal: false,
+            headerStart: deepStart, headerEnd: deepEnd, headerText: "#FFFFFF", headerSub: "#E2E8F0",
+            headerAccent: isMidnight ? "#F59E0B" : blendHex(accent, "#FFFFFF", 0.45),
+            headerBadgeBg: "rgba(255,255,255,0.16)", headerBadgeText: "#FFFFFF",
+            primaryText: "#0F172A", secondaryText: "#334155", mutedText: "#64748B",
+            cardBg: softTint, cardBorder: borderTint, tableHeaderBg: deepStart, tableHeaderText: "#FFFFFF",
+            zebraBg: softTint, qtyPillBg: blendHex(accent, "#FFFFFF", 0.84), qtyPillText: blendHex(accent, "#000000", 0.25),
+            divider: borderTint, notesBg: "#FFFBEB", notesAccent: "#D97706", notesText: "#78350F",
+            totalStart: deepStart, totalEnd: deepEnd, totalText: "#F1F5F9", totalAmount: "#FFFFFF", totalSub: "#CBD5E1",
+            qrFg: deepStart, qrFrameBg: softTint, qrFrameBorder: borderTint, barcodeColor: deepStart
+          };
+        }
+        return {
+          outerBg: "#E8ECF2", paperBg: "#FFFFFF", paperBorder: "#CBD5E1", isThermal: false,
+          headerStart: "#0B132B", headerEnd: "#1C2541", headerText: "#FFFFFF", headerSub: "#CBD5E1",
+          headerAccent: "#F59E0B", headerBadgeBg: "rgba(245,158,11,0.18)", headerBadgeText: "#FCD34D",
+          primaryText: "#0F172A", secondaryText: "#334155", mutedText: "#64748B",
+          cardBg: "#F8FAFC", cardBorder: "#E2E8F0", tableHeaderBg: "#0F172A", tableHeaderText: "#FFFFFF",
+          zebraBg: "#F8FAFC", qtyPillBg: "#FEF3C7", qtyPillText: "#92400E", divider: "#CBD5E1",
+          notesBg: "#FFFBEB", notesAccent: "#D97706", notesText: "#78350F",
+          totalStart: "#0B132B", totalEnd: "#1E293B", totalText: "#E2E8F0", totalAmount: "#FBBF24", totalSub: "#94A3B8",
+          qrFg: "#0B132B", qrFrameBg: "#F8FAFC", qrFrameBorder: "#CBD5E1", barcodeColor: "#0F172A"
+        };
+      }
+
+      function getInvoiceStatusMeta(statusKey, isAr, isThermal) {
+        const map = {
+          pending: { ar: "طلب جديد", en: "New Order", color: "#F59E0B" },
+          preparing: { ar: "جاري التحضير", en: "Preparing", color: "#3B82F6" },
+          ready: { ar: "جاهز للاستلام", en: "Ready", color: "#10B981" },
+          completed: { ar: "مكتمل", en: "Completed", color: "#059669" },
+          cancelled: { ar: "ملغي", en: "Cancelled", color: "#EF4444" }
+        };
+        const m = map[statusKey] || map.pending;
+        return { label: isAr ? m.ar : m.en, color: isThermal ? "#000000" : m.color };
+      }
+
+      function encodeBase64UrlUtf8(str) {
+        const bytes = new TextEncoder().encode(String(str || ""));
+        let bin = "";
+        for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+        return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+      }
+
+      function decodeBase64UrlUtf8(b64) {
+        const clean = String(b64 || "").replace(/-/g, "+").replace(/_/g, "/");
+        const pad = clean.length % 4 === 0 ? "" : "=".repeat(4 - (clean.length % 4));
+        const bin = atob(clean + pad);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return new TextDecoder().decode(bytes);
+      }
+
+      function buildInvoiceWebUrl(order, menu) {
+        const base = "https://qr-code.wasmer.app/";
+        if (!order) return base;
+        const m = menu || currentMenuData || {};
+        const track = (order.trackingCode && order.trackingCode.length >= 12) ? order.trackingCode.trim() : "";
+        const menuId = (order.menuId || currentCodeId || "").trim();
+        const params = [];
+        if (track) params.push("track=" + encodeURIComponent(track));
+        if (menuId) params.push("id=" + encodeURIComponent(menuId));
+        const qs = params.length ? ("?" + params.join("&")) : "";
+
+        const ts = order.createdAtIso ? Math.floor(new Date(order.createdAtIso).getTime() / 1000) : Math.floor(Date.now() / 1000);
+        const itemsArr = Array.isArray(order.items) ? order.items.slice(0, 24).map(function (it) {
+          return [String(it.name || "").slice(0, 48), Math.max(1, Math.round(Number(it.qty) || 1)), String(it.totalLabel || (it.total ? formatPrice(it.total) : "")).slice(0, 24)];
+        }) : [];
+
+        function makeObj(maxItems, includeExtras) {
+          const obj = {
+            o: String(order.orderId || "").slice(0, 24),
+            s: String(order.shopName || m.shopName || "").slice(0, 60),
+            cn: String(order.customerName || "").slice(0, 50),
+            d: String(order.deliveryMode || "dine_in"),
+            pm: String(order.paymentMethod || "cash"),
+            ic: Math.max(1, Math.round(Number(order.itemCount) || itemsArr.length || 1)),
+            sub: Number(order.subtotal || 0),
+            df: Number(order.deliveryFee || 0),
+            t: Number(order.total || 0),
+            c: String(order.currency || "EGP").slice(0, 8),
+            st: String(order.status || "pending"),
+            ts: isFinite(ts) ? ts : Math.floor(Date.now() / 1000),
+            i: itemsArr.slice(0, maxItems)
+          };
+          if (includeExtras) {
+            if (m.menuTitle) obj.m = String(m.menuTitle).slice(0, 48);
+            if (m.phone) obj.ph = String(m.phone).slice(0, 24);
+            if (m.address) obj.ad = String(m.address).slice(0, 72);
+            if (m.themeKey) obj.th = String(m.themeKey).slice(0, 24);
+            if (order.customerPhone) obj.cp = String(order.customerPhone).slice(0, 24);
+            if (order.addressOrTable) obj.at = String(order.addressOrTable).slice(0, 80);
+            if (order.deliveryZone) obj.z = String(order.deliveryZone).slice(0, 40);
+            if (order.notes) obj.n = String(order.notes).slice(0, 120);
+          }
+          return obj;
+        }
+
+        let url = base + qs + "#inv=" + encodeBase64UrlUtf8(JSON.stringify(makeObj(itemsArr.length, true)));
+        if (url.length > 1450) url = base + qs + "#inv=" + encodeBase64UrlUtf8(JSON.stringify(makeObj(12, true)));
+        if (url.length > 1450) url = base + qs + "#inv=" + encodeBase64UrlUtf8(JSON.stringify(makeObj(8, false)));
+        return url;
+      }
+
+      function parseInvoiceFromHash() {
+        const hash = String(window.location.hash || "");
+        const idx = hash.indexOf("inv=");
+        if (idx === -1) return null;
+        let raw = hash.slice(idx + 4);
+        const amp = raw.indexOf("&");
+        if (amp !== -1) raw = raw.slice(0, amp);
+        if (!raw || raw.length > 3500) return null;
+        try {
+          const obj = JSON.parse(decodeBase64UrlUtf8(raw));
+          if (!obj || typeof obj !== "object") return null;
+          const items = Array.isArray(obj.i) ? obj.i.map(function (row) {
+            if (!Array.isArray(row)) return null;
+            return {
+              name: String(row[0] || "").slice(0, 80),
+              qty: Math.max(1, Math.round(Number(row[1]) || 1)),
+              totalLabel: String(row[2] || "").slice(0, 32)
+            };
+          }).filter(Boolean) : [];
+          const tsSec = Number(obj.ts || 0);
+          const createdAtIso = tsSec > 0 ? new Date(tsSec * 1000).toISOString() : new Date().toISOString();
+          const urlParams = new URLSearchParams(window.location.search);
+          const track = (urlParams.get("track") || "").trim();
+          const menuId = (urlParams.get("id") || "").trim();
+          return {
+            order: {
+              orderId: String(obj.o || "ORD").slice(0, 32),
+              menuId: menuId,
+              shopName: String(obj.s || "").slice(0, 80),
+              customerName: String(obj.cn || "").slice(0, 80),
+              customerPhone: String(obj.cp || "").slice(0, 36),
+              addressOrTable: String(obj.at || "").slice(0, 120),
+              deliveryMode: String(obj.d || "dine_in"),
+              deliveryZone: String(obj.z || "").slice(0, 60),
+              paymentMethod: String(obj.pm || "cash"),
+              notes: String(obj.n || "").slice(0, 200),
+              items: items,
+              itemCount: Math.max(1, Math.round(Number(obj.ic) || items.length || 1)),
+              subtotal: Math.max(0, Number(obj.sub || 0)),
+              deliveryFee: Math.max(0, Number(obj.df || 0)),
+              total: Math.max(0, Number(obj.t || 0)),
+              currency: String(obj.c || "EGP").slice(0, 10),
+              status: String(obj.st || "pending"),
+              createdAtIso: createdAtIso,
+              syncedToApp: Boolean(track && track.length >= 12),
+              trackingCode: track,
+              qrPayload: ""
+            },
+            menuMeta: {
+              shopName: String(obj.s || "").slice(0, 80),
+              menuTitle: String(obj.m || "").slice(0, 80),
+              phone: String(obj.ph || "").slice(0, 36),
+              address: String(obj.ad || "").slice(0, 120),
+              themeKey: String(obj.th || "bistro_gold"),
+              logoData: ""
+            }
+          };
+        } catch (_) {
+          return null;
+        }
+      }
+
+      async function hydrateTrackMenuBranding(menuId) {
+        if (!menuId || !/^[a-zA-Z0-9_-]{4,64}$/.test(menuId)) return;
+        try {
+          const res = await fetch(FS_BASE + "/menus/" + encodeURIComponent(menuId), { cache: "no-store" });
+          if (!res.ok) return;
+          const doc = await res.json();
+          const f = (doc && doc.fields) || {};
+          const logo = readStr(f.logoData);
+          currentTrackMenu = Object.assign({}, currentTrackMenu || {}, {
+            shopName: readStr(f.shopName) || (currentTrackMenu && currentTrackMenu.shopName) || "",
+            menuTitle: readStr(f.menuTitle) || (currentTrackMenu && currentTrackMenu.menuTitle) || "",
+            phone: readStr(f.phone) || (currentTrackMenu && currentTrackMenu.phone) || "",
+            address: readStr(f.address) || (currentTrackMenu && currentTrackMenu.address) || "",
+            themeKey: readStr(f.themeKey) || (currentTrackMenu && currentTrackMenu.themeKey) || "bistro_gold",
+            logoData: isSafeImage(logo, 90000) ? logo : ((currentTrackMenu && currentTrackMenu.logoData) || "")
+          });
+          if (currentTrackInvoiceOrder && el.trackInvoiceCanvas) {
+            renderOrderInvoiceCanvas(el.trackInvoiceCanvas, currentTrackInvoiceOrder, currentTrackMenu, selectedInvoiceStyle);
+          }
+        } catch (_) {}
+      }
+
+      function getOrderQrContent(order) {
+        if (!order) return "";
+        return buildInvoiceWebUrl(order, currentMenuData || currentTrackMenu);
+      }
+
+      function wrapCanvasLines(ctx, text, maxW) {
+        const str = String(text || "").trim();
+        if (!str) return [];
+        const words = str.split(/\s+/);
+        const lines = [];
+        let cur = "";
+        for (let i = 0; i < words.length; i++) {
+          const w = words[i];
+          const test = cur ? (cur + " " + w) : w;
+          if (ctx.measureText(test).width <= maxW || !cur) {
+            cur = test;
+          } else {
+            lines.push(cur);
+            cur = w;
+          }
+        }
+        if (cur) lines.push(cur);
+        return lines;
+      }
+
+      function rrPath(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.lineTo(x + w - r, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+        ctx.lineTo(x + w, y + h - r);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        ctx.lineTo(x + r, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+        ctx.lineTo(x, y + r);
+        ctx.quadraticCurveTo(x, y, x + r, y);
+        ctx.closePath();
+      }
+
+      function traceTicketPath(ctx, left, top, right, bottom, serrated) {
+        const r = serrated ? 8 : 28;
+        ctx.beginPath();
+        ctx.moveTo(left + r, top);
+        ctx.lineTo(right - r, top);
+        ctx.quadraticCurveTo(right, top, right, top + r);
+        if (serrated) {
+          const toothW = 24, toothH = 14, base = bottom - toothH;
+          ctx.lineTo(right, base);
+          let x = right;
+          while (x > left) {
+            const mid = Math.max(left, x - toothW / 2);
+            const next = Math.max(left, x - toothW);
+            ctx.lineTo(mid, bottom);
+            ctx.lineTo(next, base);
+            x = next;
+          }
+          ctx.lineTo(left, top + r);
+        } else {
+          ctx.lineTo(right, bottom - r);
+          ctx.quadraticCurveTo(right, bottom, right - r, bottom);
+          ctx.lineTo(left + r, bottom);
+          ctx.quadraticCurveTo(left, bottom, left, bottom - r);
+          ctx.lineTo(left, top + r);
+        }
+        ctx.quadraticCurveTo(left, top, left + r, top);
+        ctx.closePath();
+      }
+
+      function updateInvoiceStyleChipLabels() {
+        const isAr = currentLang === "ar";
+        const labels = {
+          luxury_royal: isAr ? "فاخر داكن" : "Luxury Dark",
+          brand_theme: isAr ? "هوية المطعم" : "Brand Theme",
+          thermal_pos: isAr ? "طباعة حرارية" : "Thermal POS"
+        };
+        document.querySelectorAll("[data-inv-style]").forEach(function (btn) {
+          const k = btn.getAttribute("data-inv-style");
+          if (labels[k]) btn.textContent = labels[k];
+        });
+        document.querySelectorAll("[data-track-inv-style]").forEach(function (btn) {
+          const k = btn.getAttribute("data-track-inv-style");
+          if (labels[k]) btn.textContent = labels[k];
+        });
+      }
+
+      function syncInvoiceStyleButtons() {
+        document.querySelectorAll("[data-inv-style]").forEach(function (btn) {
+          btn.classList.toggle("active", !orderQrOnlyMode && btn.getAttribute("data-inv-style") === selectedInvoiceStyle);
+        });
+        if (el.toggleOrderQrOnlyBtn) el.toggleOrderQrOnlyBtn.classList.toggle("active", orderQrOnlyMode);
+        document.querySelectorAll("[data-track-inv-style]").forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-track-inv-style") === selectedInvoiceStyle);
+        });
+      }
+
+      function renderMiniReceiptCard(container, order) {
+        if (!container || !order) return;
+        const isAr = currentLang === "ar";
+        container.innerHTML = "";
+        const head = document.createElement("div");
+        head.className = "invoice-mini-head";
+        const nameEl = document.createElement("strong");
+        nameEl.textContent = order.customerName || "-";
+        const numEl = document.createElement("span");
+        numEl.className = "code-id-pill";
+        numEl.textContent = "#" + order.orderId;
+        head.appendChild(nameEl);
+        head.appendChild(numEl);
+        container.appendChild(head);
+
+        const meta = document.createElement("div");
+        meta.style.cssText = "font-size:0.78rem;color:var(--text-muted);font-weight:600;";
+        const metaParts = [];
+        if (order.customerPhone) metaParts.push(order.customerPhone);
+        if (order.deliveryZone) metaParts.push(order.deliveryZone);
+        if (order.addressOrTable) metaParts.push(order.addressOrTable);
+        meta.textContent = metaParts.join(" • ");
+        container.appendChild(meta);
+
+        (order.items || []).forEach(function (it) {
+          const row = document.createElement("div");
+          row.className = "invoice-mini-row";
+          const left = document.createElement("div");
+          left.className = "invoice-mini-item-left";
+          const qty = document.createElement("span");
+          qty.className = "invoice-qty-badge";
+          qty.textContent = "×" + it.qty;
+          const nm = document.createElement("span");
+          nm.style.fontWeight = "700";
+          nm.textContent = it.name;
+          left.appendChild(qty);
+          left.appendChild(nm);
+          const pr = document.createElement("span");
+          pr.className = "invoice-mini-price";
+          pr.textContent = it.totalLabel || (formatPrice(it.total) + " " + order.currency);
+          row.appendChild(left);
+          row.appendChild(pr);
+          container.appendChild(row);
+        });
+
+        if (order.deliveryFee > 0) {
+          const subR = document.createElement("div");
+          subR.className = "invoice-mini-row";
+          subR.style.color = "var(--text-muted)";
+          const sL = document.createElement("span"); sL.textContent = isAr ? "إجمالي الأصناف" : "Subtotal";
+          const sV = document.createElement("span"); sV.className = "invoice-mini-price"; sV.textContent = formatPrice(order.subtotal) + " " + order.currency;
+          subR.appendChild(sL); subR.appendChild(sV); container.appendChild(subR);
+          const delR = document.createElement("div");
+          delR.className = "invoice-mini-row";
+          delR.style.color = "var(--text-muted)";
+          const dL = document.createElement("span"); dL.textContent = isAr ? "رسوم الدليفري" : "Delivery Fee";
+          const dV = document.createElement("span"); dV.className = "invoice-mini-price"; dV.textContent = formatPrice(order.deliveryFee) + " " + order.currency;
+          delR.appendChild(dL); delR.appendChild(dV); container.appendChild(delR);
+        }
+
+        const tot = document.createElement("div");
+        tot.className = "invoice-mini-total";
+        const tL = document.createElement("span"); tL.textContent = isAr ? "الإجمالي النهائي" : "Grand Total";
+        const tV = document.createElement("span");
+        tV.className = "amount-value";
+        tV.textContent = formatPrice(order.total) + " " + order.currency;
+        tot.appendChild(tL); tot.appendChild(tV);
+        container.appendChild(tot);
+      }
+
+      function printCanvasImage(canvas) {
+        if (!canvas || !el.invoicePrintImg) return;
+        try {
+          el.invoicePrintImg.src = canvas.toDataURL("image/png");
+          setTimeout(function () { window.print(); }, 120);
+        } catch (_) {
+          downloadCanvasPng(canvas, "Order_Invoice");
+        }
+      }
+
+      function renderOrderInvoiceCanvas(canvas, order, menu, styleKey) {
+        if (!canvas || !order) return;
+        const isAr = currentLang === "ar";
+        const p = getInvoicePalette(styleKey || "luxury_royal", menu);
+        const stMeta = getInvoiceStatusMeta(order.status || "pending", isAr, p.isThermal);
+        const W = 960, OUTER = 26, CARD_L = OUTER, CARD_R = W - OUTER, CARD_W = W - OUTER * 2, PAD = 42, CW = CARD_W - PAD * 2;
+        const ctx = canvas.getContext("2d");
+        const sans = '"Cairo", system-ui, sans-serif';
+        const mono = '"JetBrains Mono", "Cairo", monospace';
+
+        const shopName = (order.shopName || (menu && menu.shopName) || I18N[currentLang].brand).trim();
+        const contactParts = [];
+        if (menu && menu.menuTitle) contactParts.push(menu.menuTitle);
+        if (menu && menu.phone) contactParts.push(menu.phone);
+        if (menu && menu.address) contactParts.push(menu.address);
+        const contactLine = contactParts.join("  •  ");
+
+        const dt = order.createdAtIso ? new Date(order.createdAtIso) : new Date();
+        const dateStr = dt.getFullYear() + "/" + String(dt.getMonth() + 1).padStart(2, "0") + "/" + String(dt.getDate()).padStart(2, "0");
+        const timeStr = dt.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" });
+        const modeLabel = order.deliveryMode === "delivery" ? (isAr ? "توصيل دليفري" : "Delivery")
+          : (order.deliveryMode === "takeaway" ? (isAr ? "استلام من الفرع" : "Takeaway") : (isAr ? "داخل الصالة" : "Dine-In"));
+        const payLabel = order.paymentMethod === "wallet" ? (isAr ? "محفظة إلكترونية" : "E-Wallet") : (isAr ? "كاش عند الاستلام" : "Cash on Delivery");
+
+        // Pre-measure wrapped texts
+        ctx.font = "700 44px " + sans;
+        const shopLines = wrapCanvasLines(ctx, shopName, CW - 36);
+        ctx.font = "500 21px " + sans;
+        const contactLines = contactLine ? wrapCanvasLines(ctx, contactLine, CW - 36) : [];
+        const logoD = 118;
+        const heroH = 38 + 44 + 22 + logoD + 18 + (shopLines.length * 54) + (contactLines.length ? 8 + contactLines.length * 30 : 0) + 24 + 58 + 34;
+
+        // Metadata cards measurement
+        const colGap = 20, colW = (CW - colGap) / 2, innerW = colW - 36;
+        const custRows = [[isAr ? "الاسم" : "Name", order.customerName || "-"]];
+        if (order.customerPhone) custRows.push([isAr ? "الهاتف" : "Phone", order.customerPhone]);
+        if (order.deliveryZone) custRows.push([isAr ? "المنطقة" : "Zone", order.deliveryZone]);
+        custRows.push([isAr ? "العنوان / الطاولة" : "Address / Table", order.addressOrTable || "-"]);
+
+        const orderRows = [
+          [isAr ? "التاريخ" : "Date", dateStr],
+          [isAr ? "الوقت" : "Time", timeStr],
+          [isAr ? "نوع الطلب" : "Order Type", modeLabel],
+          [isAr ? "طريقة الدفع" : "Payment", payLabel]
+        ];
+
+        ctx.font = "700 22px " + sans;
+        function measureMeta(rows) {
+          let h = 22 + 28 + 12;
+          const out = rows.map(function (r) {
+            const vl = wrapCanvasLines(ctx, r[1], innerW);
+            const rh = 24 + 2 + vl.length * 29;
+            h += rh + 12;
+            return { label: r[0], lines: vl, h: rh };
+          });
+          return { items: out, h: h + 10 };
+        }
+        const custM = measureMeta(custRows), ordM = measureMeta(orderRows);
+        const infoH = Math.max(custM.h, ordM.h);
+
+        // Items table measurement
+        const qtyColW = 104, priceColW = 200, itemPadH = 18;
+        const nameColW = CW - qtyColW - priceColW - itemPadH * 2 - 24;
+        ctx.font = "700 23px " + sans;
+        const measuredItems = (order.items || []).map(function (it) {
+          const nl = wrapCanvasLines(ctx, it.name, nameColW);
+          const ch = Math.max(42, nl.length * 32);
+          return { nameLines: nl, qty: String(it.qty || 1), price: it.totalLabel || (formatPrice(it.total || 0) + " " + order.currency), h: ch + 26 };
+        });
+        const tableHeaderH = 52;
+        const tableRowsH = measuredItems.length ? measuredItems.reduce(function (a, b) { return a + b.h; }, 0) : 64;
+
+        // Notes
+        ctx.font = "700 22px " + sans;
+        const notesLines = order.notes ? wrapCanvasLines(ctx, order.notes, CW - 58) : [];
+        const notesH = notesLines.length ? (20 + 26 + 6 + notesLines.length * 31 + 20) : 0;
+
+        // Ledger
+        const ledgerRows = [];
+        if (order.deliveryFee > 0 || order.deliveryMode === "delivery") {
+          ledgerRows.push([isAr ? "إجمالي الأصناف" : "Items Subtotal", formatPrice(order.subtotal || 0) + " " + order.currency]);
+          const delTitle = order.deliveryZone ? (isAr ? "التوصيل (" + order.deliveryZone + ")" : "Delivery (" + order.deliveryZone + ")") : (isAr ? "رسوم التوصيل" : "Delivery Fee");
+          ledgerRows.push([delTitle, order.deliveryFee > 0 ? (formatPrice(order.deliveryFee) + " " + order.currency) : (isAr ? "مجاني" : "FREE")]);
+        }
+        const ledgerH = ledgerRows.length * 44;
+        const totalBannerH = 112;
+
+        // QR & Barcode
+        const qrContent = getOrderQrContent(order);
+        const hasLiveTrack = Boolean(order.trackingCode && order.trackingCode.length >= 12);
+        const hasQr = Boolean(qrContent && typeof window.qrcode === "function");
+        const qrSize = 220;
+        const barcodeH = 86;
+        let verifH = 0;
+        if (hasQr) verifH += qrSize + 48 + 46;
+        if (verifH > 0) verifH += 24;
+        verifH += barcodeH + 46;
+
+        const topPad = p.isThermal ? 18 : 28;
+        const bottomPad = p.isThermal ? 34 : 38;
+        let cardH = heroH + 30 + infoH + 34 + 34 + 14 + tableHeaderH + tableRowsH + 10;
+        if (notesH > 0) cardH += 24 + notesH;
+        cardH += 30;
+        if (ledgerH > 0) cardH += ledgerH + 14;
+        cardH += totalBannerH + 34;
+        cardH += 30 + verifH + 20;
+        cardH += 22 + 32 + 8 + 26 + 34;
+
+        canvas.width = W;
+        canvas.height = topPad + cardH + bottomPad;
+
+        ctx.fillStyle = p.outerBg;
+        ctx.fillRect(0, 0, W, canvas.height);
+
+        const cardTop = topPad, cardBottom = topPad + cardH;
+        if (!p.isThermal) {
+          ctx.save();
+          traceTicketPath(ctx, CARD_L, cardTop + 8, CARD_R, cardBottom + 10, false);
+          ctx.fillStyle = "rgba(15,23,42,0.10)";
+          ctx.fill();
+          ctx.restore();
+        }
+
+        ctx.save();
+        traceTicketPath(ctx, CARD_L, cardTop, CARD_R, cardBottom, p.isThermal);
+        ctx.clip();
+        ctx.fillStyle = p.paperBg;
+        ctx.fillRect(CARD_L, cardTop, CARD_W, cardH);
+
+        // === 1. HERO HEADER BAND ===
+        const heroBottom = cardTop + heroH;
+        if (!p.isThermal) {
+          const hg = ctx.createLinearGradient(CARD_L, cardTop, CARD_R, heroBottom);
+          hg.addColorStop(0, p.headerStart);
+          hg.addColorStop(1, p.headerEnd);
+          ctx.fillStyle = hg;
+          ctx.fillRect(CARD_L, cardTop, CARD_W, heroH);
+
+          ctx.strokeStyle = p.headerAccent;
+          ctx.globalAlpha = 0.14;
+          ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.arc(CARD_R - 40, cardTop + 40, 160, 0, Math.PI * 2); ctx.stroke();
+          ctx.beginPath(); ctx.arc(CARD_R - 40, cardTop + 40, 220, 0, Math.PI * 2); ctx.stroke();
+          ctx.beginPath(); ctx.arc(CARD_L + 30, heroBottom - 20, 130, 0, Math.PI * 2); ctx.stroke();
+          ctx.globalAlpha = 1;
+
+          ctx.fillStyle = p.headerAccent;
+          ctx.fillRect(CARD_L, cardTop, CARD_W, 10);
+          ctx.fillRect(CARD_L, heroBottom - 6, CARD_W, 6);
+        } else {
+          ctx.fillStyle = "#000000";
+          ctx.fillRect(CARD_L, cardTop, CARD_W, 10);
+        }
+
+        let y = cardTop + 38;
+        // Invoice Tag Pill
+        const tagW = 420, tagH = 44;
+        rrPath(ctx, (W - tagW) / 2, y, tagW, tagH, 22);
+        ctx.fillStyle = p.headerBadgeBg; ctx.fill();
+        if (p.isThermal) { ctx.strokeStyle = "#000000"; ctx.lineWidth = 2; ctx.stroke(); }
+        ctx.font = "700 19px " + sans;
+        ctx.fillStyle = p.headerBadgeText;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.direction = isAr ? "rtl" : "ltr";
+        ctx.fillText(isAr ? "فاتورة طلب  •  ORDER INVOICE" : "ORDER INVOICE  •  RECEIPT", W / 2, y + tagH / 2 + 1);
+        y += tagH + 22;
+
+        // Logo / Monogram
+        const lcx = W / 2, lcy = y + logoD / 2, lr = logoD / 2;
+        ctx.beginPath(); ctx.arc(lcx, lcy, lr + 4, 0, Math.PI * 2);
+        ctx.strokeStyle = p.headerAccent; ctx.lineWidth = 4.5; ctx.stroke();
+        ctx.beginPath(); ctx.arc(lcx, lcy, lr - 2, 0, Math.PI * 2);
+        ctx.fillStyle = p.isThermal ? "#000000" : "#FFFFFF"; ctx.fill();
+
+        const logoData = (menu && menu.logoData) || "";
+        const cachedLogo = logoData ? invLogoCache[logoData] : null;
+        if (cachedLogo && cachedLogo.complete && cachedLogo.naturalWidth > 0) {
+          ctx.save();
+          ctx.beginPath(); ctx.arc(lcx, lcy, lr - 5, 0, Math.PI * 2); ctx.clip();
+          const sc = Math.max((lr * 2) / cachedLogo.naturalWidth, (lr * 2) / cachedLogo.naturalHeight);
+          const dw = cachedLogo.naturalWidth * sc, dh = cachedLogo.naturalHeight * sc;
+          ctx.drawImage(cachedLogo, lcx - dw / 2, lcy - dh / 2, dw, dh);
+          ctx.restore();
+        } else {
+          const initials = shopName.split(/\s+/).slice(0, 2).map(function (w) { return w ? w[0].toUpperCase() : ""; }).join("") || "R";
+          ctx.font = "800 " + (initials.length === 1 ? 52 : 42) + "px " + sans;
+          ctx.fillStyle = p.isThermal ? "#FFFFFF" : p.headerStart;
+          ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          ctx.fillText(initials, lcx, lcy + 2);
+          if (logoData && isSafeImage(logoData, 90000) && !invLogoCache[logoData]) {
+            const img = new Image();
+            invLogoCache[logoData] = img;
+            img.onload = function () { renderOrderInvoiceCanvas(canvas, order, menu, styleKey); };
+            img.src = logoData;
+          }
+        }
+        y += logoD + 18;
+
+        // Shop Name
+        ctx.font = "800 44px " + sans;
+        ctx.fillStyle = p.headerText;
+        ctx.textAlign = "center"; ctx.textBaseline = "top";
+        shopLines.forEach(function (ln) { ctx.fillText(ln, W / 2, y); y += 54; });
+        if (contactLines.length) {
+          y += 8;
+          ctx.font = "500 21px " + sans;
+          ctx.fillStyle = p.headerSub;
+          contactLines.forEach(function (ln) { ctx.fillText(ln, W / 2, y); y += 30; });
+        }
+        y += 24;
+
+        // Order # Pill + Status Pill
+        const ordLabel = "#" + (order.orderId || "0000");
+        ctx.font = "700 26px " + mono;
+        const ordPillW = Math.max(210, ctx.measureText(ordLabel).width + 64);
+        ctx.font = "700 22px " + sans;
+        const stPillW = Math.max(180, ctx.measureText(stMeta.label).width + 74);
+        const pillH = 56, pillGap = 18;
+        const pStartX = (W - (ordPillW + pillGap + stPillW)) / 2;
+
+        rrPath(ctx, pStartX, y, ordPillW, pillH, 28);
+        ctx.fillStyle = p.isThermal ? "#000000" : "#FFFFFF"; ctx.fill();
+        ctx.font = "700 26px " + mono;
+        ctx.fillStyle = p.isThermal ? "#FFFFFF" : p.headerStart;
+        ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.direction = "ltr";
+        ctx.fillText(ordLabel, pStartX + ordPillW / 2, y + pillH / 2 + 1);
+
+        const stX = pStartX + ordPillW + pillGap;
+        rrPath(ctx, stX, y, stPillW, pillH, 28);
+        ctx.fillStyle = p.isThermal ? "#FFFFFF" : (stMeta.color + "33"); ctx.fill();
+        ctx.strokeStyle = stMeta.color; ctx.lineWidth = 2.5; ctx.stroke();
+        ctx.beginPath(); ctx.arc(isAr ? stX + stPillW - 26 : stX + 26, y + pillH / 2, 7, 0, Math.PI * 2);
+        ctx.fillStyle = stMeta.color; ctx.fill();
+        ctx.font = "700 22px " + sans;
+        ctx.fillStyle = p.isThermal ? "#000000" : "#FFFFFF";
+        ctx.direction = isAr ? "rtl" : "ltr";
+        ctx.fillText(stMeta.label, stX + stPillW / 2 + (isAr ? -10 : 10), y + pillH / 2 + 1);
+
+        y = heroBottom + 30;
+
+        function drawPerf(py) {
+          ctx.save();
+          ctx.strokeStyle = p.divider;
+          if (p.isThermal) {
+            ctx.lineWidth = 2.5;
+            ctx.beginPath(); ctx.moveTo(CARD_L + PAD, py - 3); ctx.lineTo(CARD_R - PAD, py - 3); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(CARD_L + PAD, py + 3); ctx.lineTo(CARD_R - PAD, py + 3); ctx.stroke();
+          } else {
+            ctx.setLineDash([14, 10]); ctx.lineWidth = 2.5;
+            ctx.beginPath(); ctx.moveTo(CARD_L + 30, py); ctx.lineTo(CARD_R - 30, py); ctx.stroke();
+            ctx.setLineDash([]);
+            ctx.fillStyle = p.outerBg;
+            ctx.beginPath(); ctx.arc(CARD_L, py, 16, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.arc(CARD_R, py, 16, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = p.paperBorder; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.arc(CARD_L, py, 16, -Math.PI / 2, Math.PI / 2); ctx.stroke();
+            ctx.beginPath(); ctx.arc(CARD_R, py, 16, Math.PI / 2, -Math.PI / 2); ctx.stroke();
+          }
+          ctx.restore();
+        }
+
+        // === 2. 2-COLUMN METADATA CARDS ===
+        const leftX = CARD_L + PAD, rightX = leftX + colW + colGap;
+        const custX = isAr ? rightX : leftX, ordX = isAr ? leftX : rightX;
+        [custX, ordX].forEach(function (cx) {
+          rrPath(ctx, cx, y, colW, infoH, 18);
+          ctx.fillStyle = p.cardBg; ctx.fill();
+          ctx.strokeStyle = p.cardBorder; ctx.lineWidth = p.isThermal ? 2.5 : 2; ctx.stroke();
+          rrPath(ctx, cx + 18, y, colW - 36, 5, 3);
+          ctx.fillStyle = p.isThermal ? "#000000" : p.headerStart; ctx.fill();
+        });
+        function drawMetaBox(cx, title, data) {
+          let my = y + 22;
+          ctx.direction = isAr ? "rtl" : "ltr";
+          ctx.textAlign = isAr ? "right" : "left";
+          ctx.textBaseline = "top";
+          const tx = isAr ? cx + colW - 18 : cx + 18;
+          ctx.font = "700 20px " + sans; ctx.fillStyle = p.mutedText; ctx.fillText(title, tx, my);
+          my += 28 + 12;
+          data.items.forEach(function (it) {
+            ctx.font = "500 17px " + sans; ctx.fillStyle = p.mutedText; ctx.fillText(it.label, tx, my);
+            my += 24 + 2;
+            ctx.font = "700 21px " + sans; ctx.fillStyle = p.primaryText;
+            it.lines.forEach(function (ln) { ctx.fillText(ln, tx, my); my += 29; });
+            my += 12;
+          });
+        }
+        drawMetaBox(custX, isAr ? "بيانات العميل" : "CUSTOMER DETAILS", custM);
+        drawMetaBox(ordX, isAr ? "تفاصيل الطلب" : "ORDER INFO", ordM);
+
+        y += infoH + 17;
+        drawPerf(y);
+        y += 17;
+
+        // === 3. ITEMS TABLE ===
+        ctx.direction = isAr ? "rtl" : "ltr";
+        ctx.textAlign = isAr ? "right" : "left"; ctx.textBaseline = "middle";
+        ctx.font = "700 24px " + sans; ctx.fillStyle = p.primaryText;
+        ctx.fillText(isAr ? "ملخص الأصناف المطلوبة" : "ORDERED ITEMS", isAr ? CARD_R - PAD : leftX, y + 17);
+
+        const cntTxt = (order.itemCount || 1) + (isAr ? " قطعة" : " items");
+        ctx.font = "700 19px " + sans;
+        const cntW = Math.max(110, ctx.measureText(cntTxt).width + 34);
+        const cntX = isAr ? leftX : CARD_R - PAD - cntW;
+        rrPath(ctx, cntX, y - 2, cntW, 38, 19);
+        ctx.fillStyle = p.qtyPillBg; ctx.fill();
+        ctx.fillStyle = p.qtyPillText; ctx.textAlign = "center";
+        ctx.fillText(cntTxt, cntX + cntW / 2, y + 17);
+        y += 34 + 14;
+
+        const tL = leftX, tR = CARD_R - PAD;
+        rrPath(ctx, tL, y, CW, tableHeaderH, 12);
+        ctx.fillStyle = p.tableHeaderBg; ctx.fill();
+        const priceColX = isAr ? tL + itemPadH : tR - itemPadH - priceColW;
+        const qtyColX = isAr ? priceColX + priceColW + 12 : priceColX - 12 - qtyColW;
+        const nameStartX = isAr ? tR - itemPadH : tL + itemPadH;
+
+        ctx.font = "700 20px " + sans; ctx.fillStyle = p.tableHeaderText; ctx.textBaseline = "middle";
+        ctx.textAlign = isAr ? "right" : "left";
+        ctx.fillText(isAr ? "الصنف" : "ITEM", nameStartX, y + tableHeaderH / 2);
+        ctx.textAlign = "center";
+        ctx.fillText(isAr ? "الكمية" : "QTY", qtyColX + qtyColW / 2, y + tableHeaderH / 2);
+        ctx.textAlign = isAr ? "left" : "right";
+        ctx.fillText(isAr ? "الإجمالي" : "AMOUNT", isAr ? priceColX : priceColX + priceColW, y + tableHeaderH / 2);
+        y += tableHeaderH;
+
+        if (!measuredItems.length) {
+          ctx.font = "500 22px " + sans; ctx.fillStyle = p.mutedText; ctx.textAlign = "center";
+          ctx.fillText(isAr ? "لا توجد أصناف مسجلة" : "No items recorded", W / 2, y + 32);
+          y += 64;
+        } else {
+          measuredItems.forEach(function (row, idx) {
+            if (idx % 2 === 1) { ctx.fillStyle = p.zebraBg; ctx.fillRect(tL, y, CW, row.h); }
+            const midY = y + row.h / 2;
+            ctx.font = "700 23px " + sans; ctx.fillStyle = p.primaryText;
+            ctx.textAlign = isAr ? "right" : "left"; ctx.textBaseline = "top";
+            ctx.direction = isAr ? "rtl" : "ltr";
+            let ny = midY - (row.nameLines.length * 32) / 2 + 4;
+            row.nameLines.forEach(function (ln) { ctx.fillText(ln, nameStartX, ny); ny += 32; });
+
+            const pqW = 64, pqH = 38;
+            rrPath(ctx, qtyColX + (qtyColW - pqW) / 2, midY - pqH / 2, pqW, pqH, 12);
+            ctx.fillStyle = p.qtyPillBg; ctx.fill();
+            ctx.font = "700 20px " + mono; ctx.fillStyle = p.qtyPillText;
+            ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.direction = "ltr";
+            ctx.fillText("×" + row.qty, qtyColX + qtyColW / 2, midY + 1);
+
+            ctx.font = "700 21px " + mono; ctx.fillStyle = p.primaryText;
+            ctx.textAlign = isAr ? "left" : "right"; ctx.textBaseline = "middle";
+            ctx.fillText(row.price, isAr ? priceColX : priceColX + priceColW, midY + 1);
+
+            y += row.h;
+            if (idx < measuredItems.length - 1) {
+              ctx.strokeStyle = p.cardBorder; ctx.lineWidth = p.isThermal ? 2 : 1.5;
+              ctx.beginPath(); ctx.moveTo(tL + 8, y); ctx.lineTo(tR - 8, y); ctx.stroke();
+            }
+          });
+        }
+        ctx.strokeStyle = p.tableHeaderBg; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(tL, y + 2); ctx.lineTo(tR, y + 2); ctx.stroke();
+        y += 10;
+
+        // === 4. NOTES ===
+        if (notesLines.length) {
+          y += 24;
+          rrPath(ctx, tL, y, CW, notesH, 14);
+          ctx.fillStyle = p.notesBg; ctx.fill();
+          rrPath(ctx, isAr ? tR - 9 : tL, y, 9, notesH, 4);
+          ctx.fillStyle = p.notesAccent; ctx.fill();
+          const ntx = isAr ? tR - 24 : tL + 26;
+          ctx.direction = isAr ? "rtl" : "ltr"; ctx.textAlign = isAr ? "right" : "left"; ctx.textBaseline = "top";
+          ctx.font = "700 18px " + sans; ctx.fillStyle = p.notesAccent;
+          ctx.fillText(isAr ? "ملاحظات العميل" : "CUSTOMER NOTES", ntx, y + 18);
+          let nly = y + 48;
+          ctx.font = "700 22px " + sans; ctx.fillStyle = p.notesText;
+          notesLines.forEach(function (ln) { ctx.fillText(ln, ntx, nly); nly += 31; });
+          y += notesH;
+        }
+
+        y += 15; drawPerf(y); y += 15;
+
+        // === 5. LEDGER & GRAND TOTAL VAULT ===
+        if (ledgerRows.length) {
+          ledgerRows.forEach(function (lrw) {
+            ctx.direction = isAr ? "rtl" : "ltr";
+            ctx.textAlign = isAr ? "right" : "left"; ctx.textBaseline = "middle";
+            ctx.font = "500 22px " + sans; ctx.fillStyle = p.secondaryText;
+            ctx.fillText(lrw[0], isAr ? tR - 8 : tL + 8, y + 22);
+            ctx.direction = "ltr"; ctx.textAlign = isAr ? "left" : "right";
+            ctx.font = "700 22px " + mono; ctx.fillStyle = p.primaryText;
+            ctx.fillText(lrw[1], isAr ? tL + 8 : tR - 8, y + 22);
+            y += 44;
+          });
+          y += 14;
+        }
+
+        rrPath(ctx, tL, y, CW, totalBannerH, 20);
+        const bg = ctx.createLinearGradient(tL, y, tR, y + totalBannerH);
+        bg.addColorStop(0, p.totalStart); bg.addColorStop(1, p.totalEnd);
+        ctx.fillStyle = bg; ctx.fill();
+        if (!p.isThermal) { ctx.strokeStyle = p.headerAccent; ctx.lineWidth = 3; ctx.stroke(); }
+
+        ctx.direction = isAr ? "rtl" : "ltr";
+        ctx.textAlign = isAr ? "right" : "left"; ctx.textBaseline = "middle";
+        const totLabelX = isAr ? tR - 28 : tL + 28;
+        ctx.font = "700 25px " + sans; ctx.fillStyle = p.totalText;
+        ctx.fillText(isAr ? "الإجمالي النهائي المطلوب" : "GRAND TOTAL DUE", totLabelX, y + totalBannerH / 2 - 14);
+        ctx.font = "500 17px " + sans; ctx.fillStyle = p.totalSub;
+        ctx.fillText(isAr ? "شامل جميع الأصناف والرسوم" : "Includes all items & fees", totLabelX, y + totalBannerH / 2 + 18);
+
+        const amtStr = formatPrice(order.total || 0);
+        let amtSize = 48;
+        ctx.font = "700 " + amtSize + "px " + mono;
+        const measuredW = ctx.measureText(amtStr).width;
+        if (measuredW > 260) amtSize = Math.max(30, 48 * (260 / measuredW));
+        ctx.font = "700 " + amtSize + "px " + mono;
+        ctx.fillStyle = p.totalAmount; ctx.direction = "ltr";
+        ctx.textAlign = isAr ? "left" : "right"; ctx.textBaseline = "middle";
+        const amtX = isAr ? tL + 28 : tR - 28;
+        ctx.fillText(amtStr, amtX, y + totalBannerH / 2 - 8);
+        ctx.font = "700 20px " + mono; ctx.fillStyle = p.totalText;
+        ctx.fillText(order.currency || "EGP", amtX, y + totalBannerH / 2 + 28);
+        y += totalBannerH + 34;
+
+        // === 6. VERIFICATION FOOTER (QR + CODE-128 BARCODE) ===
+        drawPerf(y); y += 30;
+        if (hasQr) {
+          const fw = qrSize + 48, fh = qrSize + 48, fx = (W - fw) / 2;
+          rrPath(ctx, fx, y, fw, fh, 20);
+          ctx.fillStyle = p.qrFrameBg; ctx.fill();
+          ctx.strokeStyle = p.qrFrameBorder; ctx.lineWidth = 2.5; ctx.stroke();
+          rrPath(ctx, fx + 12, y + 12, fw - 24, fh - 24, 12);
+          ctx.fillStyle = "#FFFFFF"; ctx.fill();
+
+          try {
+            const qr = window.qrcode(0, qrContent.length > 320 ? "L" : "M");
+            qr.addData(qrContent, "Byte");
+            qr.make();
+            const count = qr.getModuleCount();
+            const modSize = qrSize / count;
+            ctx.fillStyle = p.qrFg;
+            for (let r = 0; r < count; r++) {
+              for (let c = 0; c < count; c++) {
+                if (qr.isDark(r, c)) {
+                  ctx.fillRect(fx + 24 + c * modSize, y + 24 + r * modSize, modSize + 0.35, modSize + 0.35);
+                }
+              }
+            }
+          } catch (_) {}
+          y += fh + 12;
+          ctx.direction = isAr ? "rtl" : "ltr"; ctx.textAlign = "center"; ctx.textBaseline = "top";
+          ctx.font = "700 19px " + sans; ctx.fillStyle = p.secondaryText;
+          const cap = hasLiveTrack
+            ? (isAr ? "امسح الكود لفتح الفاتورة وتتبع حالة الطلب مباشرة" : "Scan QR to open full invoice & live tracking")
+            : (isAr ? "امسح الكود لفتح الفاتورة الرقمية الكاملة في الموقع" : "Scan QR to open full digital invoice on web");
+          ctx.fillText(cap, W / 2, y);
+          y += 34 + 24;
+        }
+
+        drawCode128ToCanvas(ctx, order.orderId || "ORD0000", W / 2, y, 560, barcodeH, p.barcodeColor);
+        y += barcodeH + 12;
+        ctx.font = "700 20px " + mono; ctx.fillStyle = p.mutedText;
+        ctx.textAlign = "center"; ctx.textBaseline = "top"; ctx.direction = "ltr";
+        ctx.fillText((order.orderId || "ORD-0000").split("").join(" "), W / 2, y);
+        y += 34 + 16;
+
+        // Footer thanks
+        ctx.strokeStyle = p.cardBorder; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(tL + 80, y); ctx.lineTo(tR - 80, y); ctx.stroke();
+        y += 22;
+        ctx.direction = isAr ? "rtl" : "ltr"; ctx.textAlign = "center"; ctx.textBaseline = "top";
+        ctx.font = "700 21px " + sans; ctx.fillStyle = p.primaryText;
+        ctx.fillText(isAr ? ("شكرًا لاختياركم " + shopName + " — يسعدنا خدمتكم دائمًا!") : ("Thank you for ordering from " + shopName + "!"), W / 2, y);
+        y += 32 + 8;
+        ctx.font = "500 18px " + sans; ctx.fillStyle = p.mutedText;
+        ctx.fillText(isAr ? "احتفظ بهذه الفاتورة للمراجعة أو عند الاستلام" : "Please keep this invoice for your order reference", W / 2, y);
+
+        ctx.restore();
+        traceTicketPath(ctx, CARD_L, cardTop, CARD_R, cardBottom, p.isThermal);
+        ctx.strokeStyle = p.paperBorder; ctx.lineWidth = 2.5; ctx.stroke();
+      }
+
+      function renderStaticScannedInvoiceView(orderObj, menuMeta, menuIdForBack) {
+        const isAr = currentLang === "ar";
+        currentTrackInvoiceOrder = orderObj;
+        currentTrackMenu = menuMeta || { shopName: orderObj.shopName || I18N[currentLang].brand, themeKey: "bistro_gold" };
+        if (menuIdForBack && !currentCodeId) currentCodeId = menuIdForBack;
+
+        document.title = (orderObj.shopName || I18N[currentLang].brand) + " — #" + (orderObj.orderId || "");
+        el.trackLiveBadge.textContent = isAr ? "فاتورة رقمية موثّقة" : "Verified Digital Invoice";
+        el.trackShopName.textContent = orderObj.shopName || I18N[currentLang].brand;
+        el.trackOrderNumber.textContent = (isAr ? "فاتورة طلب رقم #" : "Invoice #") + (orderObj.orderId || "-");
+        el.trackCodePill.textContent = "#" + (orderObj.orderId || "-");
+        el.trackCancelledBox.classList.add("hidden");
+        el.trackStepsWrap.innerHTML = "";
+        el.trackStepsWrap.classList.add("hidden");
+        el.trackRefreshBtn.classList.add("hidden");
+        el.trackBackToMenuBtn.classList.toggle("hidden", !currentCodeId);
+        el.trackBackToMenuText.textContent = isAr ? "تصفح المنيو الرقمي" : "Browse Digital Menu";
+        el.trackUpdatedAtEl.textContent = isAr ? "تم فتح الفاتورة بالكامل عبر رمز QR" : "Full invoice opened via QR code";
+        syncInvoiceStyleButtons();
+        if (el.trackInvoiceStage) {
+          el.trackInvoiceStage.classList.toggle("thermal", selectedInvoiceStyle === "thermal_pos");
+          renderOrderInvoiceCanvas(el.trackInvoiceCanvas, currentTrackInvoiceOrder, currentTrackMenu, selectedInvoiceStyle);
+        }
+        showView("track");
+        if (currentCodeId && !(currentTrackMenu && currentTrackMenu.logoData)) {
+          hydrateTrackMenuBranding(currentCodeId);
+        }
+      }
+
+      async function fetchAndRenderTracking(code, hashInvFallback) {
+        if (!code || code.length < 12) {
+          if (hashInvFallback && hashInvFallback.order) {
+            renderStaticScannedInvoiceView(hashInvFallback.order, hashInvFallback.menuMeta, hashInvFallback.order.menuId);
+            return;
+          }
+          showView("error");
+          return;
+        }
+        const isAr = currentLang === "ar";
+        try {
+          const res = await fetch(FS_BASE + "/order_tracking/" + encodeURIComponent(code), { cache: "no-store" });
+          if (!res.ok) {
+            if (hashInvFallback && hashInvFallback.order) {
+              renderStaticScannedInvoiceView(hashInvFallback.order, hashInvFallback.menuMeta, hashInvFallback.order.menuId);
+              return;
+            }
+            el.errorDesc.textContent = isAr ? "لم يتم العثور على سجل تتبع لهذا الطلب." : "Tracking record not found for this order.";
+            showView("error");
+            return;
+          }
+          const json = await res.json();
+          const f = (json && json.fields) || {};
+          const status = readStr(f.status) || "pending";
+          const mode = readStr(f.deliveryMode) || "dine_in";
+          const zone = readStr(f.deliveryZone);
+          const delFee = Math.max(0, readNum(f.deliveryFee));
+          const total = Math.max(0, readNum(f.totalAmount));
+          const currency = readStr(f.currency) || "EGP";
+          const menuId = readStr(f.menuId) || (hashInvFallback && hashInvFallback.order && hashInvFallback.order.menuId) || "";
+          if (menuId && !currentCodeId) currentCodeId = menuId;
+
+          el.trackStepsWrap.classList.remove("hidden");
+          el.trackRefreshBtn.classList.remove("hidden");
+          el.trackBackToMenuBtn.classList.toggle("hidden", !currentCodeId);
+          el.trackLiveBadge.textContent = isAr ? "فاتورة وتحديث مباشر" : "Invoice & Live Status";
+          el.trackShopName.textContent = readStr(f.shopName) || (hashInvFallback && hashInvFallback.order.shopName) || I18N[currentLang].brand;
+          el.trackOrderNumber.textContent = (isAr ? "طلب رقم #" : "Order #") + (readStr(f.orderNumber) || (hashInvFallback && hashInvFallback.order.orderId) || "-");
+          el.trackCodePill.textContent = code.slice(0, 12);
+          el.trackTypeLabel.textContent = isAr ? "نوع الطلب" : "Order type";
+          el.trackTypeValue.textContent = mode === "delivery" ? I18N[currentLang].otypeDelivery : (mode === "takeaway" ? I18N[currentLang].otypeTakeaway : I18N[currentLang].otypeDineIn);
+          el.trackZoneRow.classList.toggle("hidden", !zone);
+          if (zone) { el.trackZoneLabel.textContent = isAr ? "المنطقة" : "Zone"; el.trackZoneValue.textContent = zone; }
+          el.trackDeliveryRow.classList.toggle("hidden", delFee <= 0);
+          if (delFee > 0) { el.trackDeliveryLabel.textContent = isAr ? "رسوم الدليفري" : "Delivery fee"; el.trackDeliveryValue.textContent = formatPrice(delFee) + " " + currency; }
+          el.trackTotalLabel.textContent = isAr ? "الإجمالي النهائي" : "Total";
+          el.trackTotalValue.textContent = formatPrice(total) + " " + currency;
+          el.trackRefreshText.textContent = isAr ? "تحديث الحالة الآن" : "Refresh status";
+          el.trackBackToMenuText.textContent = isAr ? "العودة إلى المنيو" : "Back to menu";
+
+          const isCancelled = status === "cancelled";
+          el.trackCancelledBox.classList.toggle("hidden", !isCancelled);
+          if (isCancelled) {
+            el.trackCancelledBox.textContent = isAr ? "تم إلغاء هذا الطلب من المطعم" : "This order was cancelled by the restaurant";
+          }
+          const steps = [
+            { key: "pending", ar: "تم الاستلام", en: "Received" },
+            { key: "preparing", ar: "جاري التحضير", en: "Preparing" },
+            { key: "ready", ar: mode === "delivery" ? "خرج للتوصيل" : "جاهز للاستلام", en: mode === "delivery" ? "On the way" : "Ready" },
+            { key: "completed", ar: "تم التسليم", en: "Completed" }
+          ];
+          const orderIdx = Math.max(0, steps.findIndex(function (s) { return s.key === status; }));
+          el.trackStepsWrap.innerHTML = "";
+          if (!isCancelled) {
+            steps.forEach(function (st, idx) {
+              const row = document.createElement("div");
+              const isDone = idx < orderIdx || status === "completed";
+              const isCurrent = idx === orderIdx && status !== "completed";
+              row.className = "track-step" + (isDone ? " done" : (isCurrent ? " current" : ""));
+              const dot = document.createElement("span");
+              dot.className = "track-step-dot";
+              dot.textContent = isDone ? "✓" : String(idx + 1);
+              const txt = document.createElement("span");
+              txt.style.fontWeight = (isDone || isCurrent) ? "800" : "600";
+              txt.textContent = isAr ? st.ar : st.en;
+              row.appendChild(dot);
+              row.appendChild(txt);
+              el.trackStepsWrap.appendChild(row);
+            });
+          }
+
+          const updatedAt = f.updatedAt && f.updatedAt.timestampValue ? new Date(f.updatedAt.timestampValue) : new Date();
+          el.trackUpdatedAtEl.textContent = (isAr ? "آخر تحديث: " : "Updated: ") + updatedAt.toLocaleTimeString(isAr ? "ar-EG" : "en-US", { hour: "2-digit", minute: "2-digit" });
+
+          // Priority: 1) Full invoice from #inv= URL hash (works on ANY device!), 2) localStorage cache, 3) Firestore summary
+          let cachedFull = null;
+          if (hashInvFallback && hashInvFallback.order) {
+            cachedFull = hashInvFallback;
+          } else {
+            try {
+              const rawSaved = localStorage.getItem("bp_invoice_" + code);
+              if (rawSaved) cachedFull = JSON.parse(rawSaved);
+            } catch (_) {}
+          }
+          if (cachedFull && cachedFull.order) {
+            currentTrackInvoiceOrder = Object.assign({}, cachedFull.order, {
+              status: status,
+              trackingCode: code,
+              menuId: menuId || cachedFull.order.menuId || ""
+            });
+            currentTrackMenu = cachedFull.menuMeta || currentMenuData || { shopName: readStr(f.shopName) };
+          } else {
+            const itemCountVal = Math.max(1, Math.round(readNum(f.itemCount) || 1));
+            const subVal = Math.max(0, total - delFee);
+            currentTrackInvoiceOrder = {
+              orderId: readStr(f.orderNumber) || code.slice(0, 8),
+              menuId: menuId,
+              shopName: readStr(f.shopName) || I18N[currentLang].brand,
+              customerName: isAr ? "طلب عميل موثّق" : "Verified Customer Order",
+              customerPhone: "",
+              addressOrTable: zone || (mode === "delivery" ? (isAr ? "توصيل دليفري" : "Delivery") : (mode === "takeaway" ? (isAr ? "استلام من الفرع" : "Takeaway") : (isAr ? "داخل الصالة" : "Dine-In"))),
+              deliveryMode: mode,
+              deliveryZone: zone,
+              notes: "",
+              items: [{ name: isAr ? "إجمالي أصناف الطلب المسجلة" : "Verified order items bundle", qty: itemCountVal, total: subVal, totalLabel: formatPrice(subVal) + " " + currency }],
+              itemCount: itemCountVal,
+              subtotal: subVal,
+              deliveryFee: delFee,
+              total: total,
+              currency: currency,
+              paymentMethod: "cash",
+              status: status,
+              createdAtIso: updatedAt.toISOString(),
+              syncedToApp: true,
+              trackingCode: code,
+              qrPayload: ""
+            };
+            currentTrackMenu = currentMenuData && currentMenuData.shopName ? currentMenuData : { shopName: readStr(f.shopName) || I18N[currentLang].brand, themeKey: "bistro_gold" };
+          }
+          document.title = (currentTrackInvoiceOrder.shopName || I18N[currentLang].brand) + " — #" + currentTrackInvoiceOrder.orderId;
+          syncInvoiceStyleButtons();
+          if (el.trackInvoiceStage) {
+            el.trackInvoiceStage.classList.toggle("thermal", selectedInvoiceStyle === "thermal_pos");
+            renderOrderInvoiceCanvas(el.trackInvoiceCanvas, currentTrackInvoiceOrder, currentTrackMenu, selectedInvoiceStyle);
+          }
+          showView("track");
+          if (menuId && !(currentTrackMenu && currentTrackMenu.logoData)) {
+            hydrateTrackMenuBranding(menuId);
+          }
+
+          if (status === "completed" || status === "cancelled") {
+            if (trackPollTimer) { clearInterval(trackPollTimer); trackPollTimer = null; }
+          } else if (!trackPollTimer) {
+            trackPollTimer = setInterval(function () { fetchAndRenderTracking(code, hashInvFallback); }, 6000);
+          }
+        } catch (_) {
+          if (hashInvFallback && hashInvFallback.order) {
+            renderStaticScannedInvoiceView(hashInvFallback.order, hashInvFallback.menuMeta, hashInvFallback.order.menuId);
+            return;
+          }
+          el.errorDesc.textContent = isAr ? "تعذر الاتصال بالخادم لتتبع الطلب." : "Network error while tracking order.";
+          showView("error");
+        }
+      }
+
+      if (el.openLiveTrackBtn) {
+        el.openLiveTrackBtn.addEventListener("click", function () {
+          if (confirmedOrder && confirmedOrder.trackingCode) {
+            currentTrackingCode = confirmedOrder.trackingCode;
+            const fullUrl = buildInvoiceWebUrl(confirmedOrder, currentMenuData);
+            const hashPart = fullUrl.indexOf("#inv=") !== -1 ? fullUrl.slice(fullUrl.indexOf("#inv=")) : "";
+            window.history.replaceState({}, "", "?track=" + encodeURIComponent(currentTrackingCode) + (currentCodeId ? "&id=" + encodeURIComponent(currentCodeId) : "") + hashPart);
+            fetchAndRenderTracking(currentTrackingCode, parseInvoiceFromHash());
+          }
+        });
+      }
+      if (el.trackRefreshBtn) {
+        el.trackRefreshBtn.addEventListener("click", function () { if (currentTrackingCode) fetchAndRenderTracking(currentTrackingCode, parseInvoiceFromHash()); });
+      }
+      if (el.trackBackToMenuBtn) {
+        el.trackBackToMenuBtn.addEventListener("click", function () {
+          if (currentCodeId) {
+            window.history.replaceState({}, "", "?id=" + encodeURIComponent(currentCodeId));
+            loadDynamicLink(currentCodeId);
+          } else showView("portal");
+        });
+      }
+
       applyTheme(currentTheme); applyLang(currentLang);
+      const urlParams = new URLSearchParams(window.location.search);
+      const tableParam = (urlParams.get("table") || "").trim();
+      if (/^[a-zA-Z0-9_-]{1,12}$/.test(tableParam)) {
+        prefilledTableNum = tableParam;
+        currentOrderType = "dine_in";
+        el.orderTableInput.value = (currentLang === "ar" ? "طاولة " : "Table ") + tableParam;
+      }
+      const hashInv = parseInvoiceFromHash();
+      const trackParam = (urlParams.get("track") || "").trim();
       currentCodeId = extractCodeId();
-      if (currentCodeId) loadDynamicLink(currentCodeId); else showView("portal");
+      if (/^[a-zA-Z0-9_-]{12,48}$/.test(trackParam)) {
+        currentTrackingCode = trackParam;
+        if (hashInv && hashInv.order) {
+          // Immediately show full invoice from QR hash while refreshing live status
+          renderStaticScannedInvoiceView(hashInv.order, hashInv.menuMeta, currentCodeId || hashInv.order.menuId);
+        } else {
+          showView("loading");
+        }
+        fetchAndRenderTracking(trackParam, hashInv);
+      } else if (hashInv && hashInv.order) {
+        renderStaticScannedInvoiceView(hashInv.order, hashInv.menuMeta, currentCodeId || hashInv.order.menuId);
+      } else if (currentCodeId) {
+        loadDynamicLink(currentCodeId);
+      } else {
+        showView("portal");
+      }
     })();
   </script>
 </body>
